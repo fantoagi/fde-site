@@ -1,0 +1,52 @@
+:root {
+      --bg-base: #060913;
+      --bg-card: rgba(15, 23, 42, 0.78);
+    }
+    html, body {
+      background-color: var(--bg-base);
+      color: #e2e8f0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      overflow-x: hidden;
+    }
+    .tech-grid-bg {
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(6, 182, 212, 0.13), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(99, 102, 241, 0.13), transparent 38%),
+        linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+    }
+    .glass-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .glass-card:hover {
+      border-color: rgba(6, 182, 212, 0.4);
+      box-shadow: 0 10px 28px -12px rgba(6, 182, 212, 0.22);
+    }
+    .nav-btn.active {
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.2), rgba(99, 102, 241, 0.24));
+      border-color: rgba(6, 182, 212, 0.55);
+      color: #67e8f9;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #060913; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #334155; }
+.md-prose h1, .md-prose h2, .md-prose h3 { color: #f8fafc; font-weight: 700; margin-top: 1.1em; margin-bottom: 0.45em; }
+.md-prose h1 { font-size: 1.15rem; }
+.md-prose h2 { font-size: 1rem; color: #67e8f9; border-bottom: 1px solid rgba(148,163,184,0.16); padding-bottom: 0.25rem; }
+.md-prose h3 { font-size: 0.9rem; color: #a5b4fc; }
+.md-prose p { margin: 0.55em 0; color: #cbd5e1; line-height: 1.7; font-size: 0.8rem; }
+.md-prose ul, .md-prose ol { margin: 0.5em 0; padding-left: 1.25rem; color: #cbd5e1; font-size: 0.8rem; }
+.md-prose ul { list-style: disc; }
+.md-prose ol { list-style: decimal; }
+.md-prose li { margin: 0.25em 0; line-height: 1.6; }
+.md-prose blockquote { border-left: 3px solid #06b6d4; padding: 0.4rem 0.75rem; background: rgba(6,182,212,0.08); border-radius: 0 0.5rem 0.5rem 0; margin: 0.6em 0; }
+.md-prose table { width: 100%; border-collapse: collapse; margin: 0.7em 0; font-size: 0.75rem; display: block; overflow-x: auto; }
+.md-prose th, .md-prose td { border: 1px solid rgba(148,163,184,0.2); padding: 0.4rem 0.6rem; text-align: left; }
+.md-prose th { background: rgba(15,23,42,0.9); color: #67e8f9; }
+.md-prose code { background: rgba(30,41,59,0.9); padding: 0.1rem 0.35rem; border-radius: 0.3rem; color: #67e8f9; font-size: 0.75rem; }
+.md-prose a { color: #38bdf8; text-decoration: underline; }
