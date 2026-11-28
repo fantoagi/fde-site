@@ -1,44 +1,814 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" class="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="FDE 全景学习站：综合范冰书、腾讯研究院报告与一线圆桌，建立可追溯的前线部署工程知识体系。">
-  <title>FDE 全景学习站</title>
-  <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FDE 探索与实践指挥台 · 概念厘清 × 产业演进 × AI 落地引擎</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="css/app.css" />
 </head>
-<body data-theme="light">
-  <div id="app">
-    <header id="topbar">
-      <button id="btn-sidebar" class="icon-btn" aria-label="切换目录" title="目录">☰</button>
-      <div id="topbar-title">FDE 全景学习站</div>
-      <div id="topbar-actions">
-        <button id="btn-search" class="icon-btn" aria-label="搜索知识站" title="搜索 (/)" data-label="搜索">⌕</button>
-        <button id="btn-font-down" class="icon-btn" aria-label="减小字号" title="减小字号">A−</button>
-        <button id="btn-font-up" class="icon-btn" aria-label="增大字号" title="增大字号">A＋</button>
-        <button id="btn-theme" class="icon-btn" aria-label="切换深色/浅色模式" title="切换主题">◐</button>
+<body class="tech-grid-bg min-h-screen flex flex-col">
+
+  <!-- Top Bar -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-[#060913]/92 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-cyan-500/20 shrink-0">
+          <i data-lucide="cpu" class="w-5 h-5 text-white"></i>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="font-bold text-white tracking-tight truncate">FDE 探索与实践指挥台</span>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 text-[11px] font-medium rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">v2.0 融合重构版</span>
+          </div>
+          <p class="text-[11px] text-slate-400 truncate">概念厘清 · 产业演进 · AI 落地探索</p>
+        </div>
       </div>
-    </header>
 
-    <div id="progressbar"><div id="progressbar-inner"></div></div>
-    <aside id="sidebar" aria-label="知识站目录"><div id="sidebar-inner"></div></aside>
-    <main id="main"></main>
-    <div id="backdrop" hidden></div>
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-1" aria-label="主导航">
+        <button data-tab="concept" class="nav-btn active px-3 py-1.5 rounded-lg text-sm font-medium border border-transparent text-slate-300 hover:text-white flex items-center gap-1.5 transition">
+          <i data-lucide="sparkles" class="w-4 h-4"></i>概念厘清
+        </button>
+        <button data-tab="landscape" class="nav-btn px-3 py-1.5 rounded-lg text-sm font-medium border border-transparent text-slate-300 hover:text-white flex items-center gap-1.5 transition">
+          <i data-lucide="globe" class="w-4 h-4"></i>格局与方向
+        </button>
+        <button data-tab="cases" class="nav-btn px-3 py-1.5 rounded-lg text-sm font-medium border border-transparent text-slate-300 hover:text-white flex items-center gap-1.5 transition">
+          <i data-lucide="radar" class="w-4 h-4"></i>可核验实践库
+        </button>
+        <button data-tab="playbook" class="nav-btn px-3 py-1.5 rounded-lg text-sm font-medium border border-transparent text-slate-300 hover:text-white flex items-center gap-1.5 transition">
+          <i data-lucide="book-open" class="w-4 h-4"></i>实战体系
+        </button>
+        <button data-tab="workbench" class="nav-btn px-3 py-1.5 rounded-lg text-sm font-medium border border-transparent text-slate-300 hover:text-white flex items-center gap-1.5 transition">
+          <i data-lucide="sliders" class="w-4 h-4"></i>经济学与工具
+        </button>
+      </nav>
 
-    <div id="search-overlay" hidden role="dialog" aria-modal="true" aria-label="搜索">
-      <div id="search-box">
-        <input id="search-input" type="search" placeholder="搜索问题、方法、案例或术语…" autocomplete="off" spellcheck="false">
-        <div id="search-filters" aria-label="搜索范围"></div>
-        <div id="search-hint">综合答案优先 · 回车打开第一项 · Esc 关闭</div>
-        <div id="search-results"></div>
+      <button id="mobileMenuBtn" type="button" class="md:hidden p-2 rounded-lg border border-slate-700 text-slate-300 hover:text-white" aria-label="展开菜单">
+        <i data-lucide="menu" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Nav -->
+    <div id="mobileNav" class="hidden md:hidden border-t border-slate-800 bg-[#080d1a] px-4 py-3 grid grid-cols-2 gap-2">
+      <button data-tab="concept" class="nav-btn active px-3 py-2 rounded-lg text-sm font-medium border border-slate-800 text-slate-300 flex items-center gap-1.5"><i data-lucide="sparkles" class="w-4 h-4"></i>概念厘清</button>
+      <button data-tab="landscape" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium border border-slate-800 text-slate-300 flex items-center gap-1.5"><i data-lucide="globe" class="w-4 h-4"></i>格局与方向</button>
+      <button data-tab="cases" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium border border-slate-800 text-slate-300 flex items-center gap-1.5"><i data-lucide="radar" class="w-4 h-4"></i>可核验实践库</button>
+      <button data-tab="playbook" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium border border-slate-800 text-slate-300 flex items-center gap-1.5"><i data-lucide="book-open" class="w-4 h-4"></i>实战体系</button>
+      <button data-tab="workbench" class="nav-btn col-span-2 px-3 py-2 rounded-lg text-sm font-medium border border-slate-800 text-slate-300 flex items-center gap-1.5"><i data-lucide="sliders" class="w-4 h-4"></i>经济学推演与实战工具箱</button>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 1: 概念厘清 (CONCEPT CLARIFICATION) -->
+    <!-- ===================================================================== -->
+    <section id="view-concept" class="space-y-6">
+      <!-- Hero -->
+      <div class="glass-card rounded-2xl p-6 sm:p-7 relative overflow-hidden">
+        <div class="absolute -right-20 -top-20 w-72 h-72 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="space-y-4">
+          <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs font-medium">
+            <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+            双主线架构：先厘清 FDE 本质边界 → 再探索 AI 真实落地实践与演进方向
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-bold text-white tracking-tight leading-snug">
+            什么是真正的 FDE？为何大模型越强，企业反而越需要前线部署工程师？
+          </h1>
+          <p class="text-sm text-slate-300 leading-relaxed max-w-4xl">
+            FDE（Forward Deployed Engineer，前线部署工程师）起源于 Palantir 的「嵌入式产品发现与工程交付」范式，并非「高价驻场外包」或「换皮售前」。当企业级 AI 迈向自主执行智能体（Agentic AI），<strong>「模型能力越强、通用 API 越难开箱即用」的能力—部署剪刀差（Deployment Gap）</strong>，使 FDE 在 2026 年跃升为百亿美元级产业基础设施。
+          </p>
+          <div class="flex flex-wrap gap-2.5">
+            <button data-jump="landscape" class="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white text-sm font-semibold flex items-center gap-2 transition">
+              <i data-lucide="globe" class="w-4 h-4"></i>看 2026 全球与中国演进格局
+            </button>
+            <button data-jump="cases" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-sm font-medium flex items-center gap-2 transition">
+              <i data-lucide="radar" class="w-4 h-4 text-cyan-400"></i>浏览 A/B/C 分级可核验案例
+            </button>
+            <button data-jump="workbench" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-emerald-300 border border-emerald-500/30 text-sm font-medium flex items-center gap-2 transition">
+              <i data-lucide="calculator" class="w-4 h-4"></i>测算中美 FDE 单位经济学
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 Verified 2026 Telemetry Anchors -->
+        <div class="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="p-4 rounded-xl bg-slate-950/75 border border-slate-800">
+            <div class="text-xs text-slate-400">2026.3–10 四大巨头资本承诺</div>
+            <div class="mt-1 text-2xl font-extrabold text-cyan-400">$93.5 亿</div>
+            <div class="mt-1 text-[11px] text-slate-400">OpenAI / 微软 / Anthropic / AWS</div>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-950/75 border border-slate-800">
+            <div class="text-xs text-slate-400">中国国家级政策首次正名</div>
+            <div class="mt-1 text-lg font-extrabold text-indigo-300">工信部 414 号文</div>
+            <div class="mt-1 text-[11px] text-slate-400">懂业务 · 通模型 · 知安全 · 能交付</div>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-950/75 border border-slate-800">
+            <div class="text-xs text-slate-400">标杆财务实证（Palantir 26Q3）</div>
+            <div class="mt-1 text-2xl font-extrabold text-emerald-400">NDR 165%</div>
+            <div class="mt-1 text-[11px] text-slate-400">营收 +96% · Rule of 40 = 158%</div>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-950/75 border border-slate-800">
+            <div class="text-xs text-slate-400">冷静预警（Gartner 2028 预测）</div>
+            <div class="mt-1 text-2xl font-extrabold text-amber-400">70% 弃用风险</div>
+            <div class="mt-1 text-[11px] text-slate-400">无产品回流与客户自走即陷服务陷阱</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Core Mechanisms: Dev-Delta-Echo & Bidirectional Distillation -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+              <i data-lucide="git-branch" class="w-5 h-5 text-cyan-400"></i>内核一：「Dev—Delta—Echo」三角协同与刻意张力
+            </h2>
+            <span class="text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-300">Palantir 组织底座</span>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Shyam Sankar（Palantir CTO）指出：“好点子诞生于作战室与工厂车间，而非总部会议室。”为避免前线工程师沦为被动外包，Palantir 刻意设计了完全对称的三角协同：
+          </p>
+          <div class="space-y-2.5 text-xs">
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 flex items-start gap-3">
+              <span class="px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 font-bold shrink-0">Dev 核心研发</span>
+              <p class="text-slate-300"><strong class="text-white">一项能力，服务众多客户</strong>（One capability, many customers）。专攻底层平台架构与跨客户通用抽象。</p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-cyan-500/30 flex items-start gap-3">
+              <span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-bold shrink-0">Delta（FDE）</span>
+              <p class="text-slate-300"><strong class="text-white">一个客户，整合多项能力</strong>（One customer, many capabilities）。25%–50% 时间深入现场，像“微型 CTO”般打通数据、写生产代码并推动上线。</p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-emerald-500/30 flex items-start gap-3">
+              <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold shrink-0">Echo 策略师</span>
+              <p class="text-slate-300"><strong class="text-white">行业专家与业务靶心</strong>。不强求写代码，专注梳理真实流程、协调利益博弈并对 ROI 负责。与 Delta 形成「刻意张力」，防止沉迷技术或脱离落地。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+              <i data-lucide="repeat" class="w-5 h-5 text-emerald-400"></i>内核二：砂利道 → 高速公路的「双向蒸馏」飞轮
+            </h2>
+            <span class="text-[11px] px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300">商业分水岭</span>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            决定一个 FDE 组织最终跑出高毛利软件估值、还是沦为低毛利人力外包的分水岭，在于<strong>现场知识能否系统性回流并沉淀为核心产品资产</strong>：
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="p-3.5 rounded-xl bg-cyan-500/10 border border-cyan-500/25 space-y-1.5">
+              <div class="font-bold text-cyan-300">① 面向客户侧蒸馏（铺砂利道）</div>
+              <p class="text-slate-300 leading-relaxed">深入混乱业务流，把资深员工头脑中的隐性「部落知识」与例外规则，转化为 AI 可调用的上下文、工作流与评测集。</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25 space-y-1.5">
+              <div class="font-bold text-emerald-300">② 面向平台侧蒸馏（修高速路）</div>
+              <p class="text-slate-300 leading-relaxed">严格剥离客户敏感数据后，把跨客户共性抽象回流为底层本体（Ontology）、连接器、MCP 与标准 Skills，让第 5、10 家客户交付工时骤降。</p>
+            </div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-xs text-amber-200/90">
+            <strong>四项真伪判据：</strong>① 对业务结果负责 ② 拥有核心产品改权/反馈通道 ③ 产出跨客户可复用资产 ④ 客户可独立接棒撤场。长期缺两项以上即非 FDE。
+          </div>
+        </div>
+      </div>
+
+      <!-- Why Stronger Models Need More FDE (4 Drivers) -->
+      <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+        <div>
+          <h2 class="text-lg font-bold text-white">大模型时代的「能力—部署悖论」：为何模型越强，越需要 FDE？</h2>
+          <p class="text-xs text-slate-400 mt-1">基础模型能力跃升越快，切入的企业核心流程越重越深，四股底层力量共同放大了现场工程需求</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3.5 text-xs">
+          <div class="p-4 rounded-xl bg-slate-950/80 border border-slate-800 space-y-2">
+            <span class="px-2 py-0.5 rounded bg-rose-500/15 text-rose-300 font-semibold">01 · 确定性 → 概率性</span>
+            <h3 class="text-sm font-bold text-white">试点—生产鸿沟爆发</h3>
+            <p class="text-slate-400 leading-relaxed">LLM 智能体具有概率性，长程执行易出现幻觉与静默失效。行业调研普遍显示绝大多数企业级生成式 AI 项目难以跨越概念验证、兑现可衡量的损益表回报。</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-950/80 border border-slate-800 space-y-2">
+            <span class="px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300 font-semibold">02 · 上下文与驾驭工程</span>
+            <h3 class="text-sm font-bold text-white">部落知识无法靠通用 RAG 凭空生成</h3>
+            <p class="text-slate-400 leading-relaxed">Claude 自主执行上限已从几分钟跃升至 12 小时，但可靠性取决于权重外的运行时控制层（Harness、权限、Evals）与现场按需蒸馏的隐性规则。</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-950/80 border border-slate-800 space-y-2">
+            <span class="px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-300 font-semibold">03 · Service-as-Software</span>
+            <h3 class="text-sm font-bold text-white">切入 4.6 万亿美元劳动力预算</h3>
+            <p class="text-slate-400 leading-relaxed">企业每在软件花 1 美元，就在人力服务花 6 美元。要从“卖计算器”跃迁到“交付完成的成果”，必须先靠 FDE 打通遗留 ERP/CRM 与审批流。</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-950/80 border border-slate-800 space-y-2">
+            <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-semibold">04 · 以毛利换护城河</span>
+            <h3 class="text-sm font-bold text-white">资本重估嵌入式交付复利</h3>
+            <p class="text-slate-400 leading-relaxed">复杂企业软件往往经历「早期让渡毛利换取核心工作流入口」的阶段；借助 FDE 锁牢高价值场景并叠加 AI 编程压缩交付工时，可构筑极高转换成本。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3-Stage Evolution Timeline -->
+      <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg font-bold text-white">二十年演进脉络：从国防孤例到智能体时代标准接口</h2>
+            <p class="text-xs text-slate-400 mt-0.5">FDE 并非大模型催生的短期热词，而是历经三阶段代际跃迁形成的企业级交付范式</p>
+          </div>
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">2006 — 2026</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-xs">
+          <div class="p-4 rounded-xl bg-slate-950/80 border border-cyan-500/25 space-y-2 relative">
+            <div class="flex items-center justify-between">
+              <span class="font-mono font-bold text-cyan-300">阶段一 · 2006–2017</span>
+              <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[10px]">体系成型</span>
+            </div>
+            <h3 class="text-sm font-bold text-white">Palantir 内部体系化与工业破壁</h3>
+            <p class="text-slate-400 leading-relaxed">在涉密情报与防务场景打磨出 Delta/Echo 双轨协同，借空客 A350 制造项目延伸至民用工业并抽象孵化 Foundry，在传统 PLG 黄金期逆势验证重交付复利。</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-950/80 border border-indigo-500/25 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-mono font-bold text-indigo-300">阶段二 · 2018–2022</span>
+              <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[10px]">跨界外溢</span>
+            </div>
+            <h3 class="text-sm font-bold text-white">防务科技与数据基础设施外溢</h3>
+            <p class="text-slate-400 leading-relaxed">Palantir 系创业者将 FDE 基因带入 Anduril；Scale AI 将嵌入式现场工程制度化并承接大模型 RLHF 对齐浪潮，资本市场首次重估「嵌入式数据工程」护城河。</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-950/80 border border-emerald-500/25 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-mono font-bold text-emerald-300">阶段三 · 2023–2026</span>
+              <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[10px]">全面制度化</span>
+            </div>
+            <h3 class="text-sm font-bold text-white">大模型与智能体触发全行业采纳</h3>
+            <p class="text-slate-400 leading-relaxed">5 天实战训练营（Bootcamp）放量叠加前沿模型跨越自主执行门槛，全球大模型实验室、云巨头与中国产业生态集体将 FDE 确立为企业 AI 落地标准配置。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6-Dimension Boundary Comparison Table -->
+      <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg font-bold text-white">概念边界硬核对照：真 FDE vs 四类邻近岗位</h2>
+            <p class="text-xs text-slate-400 mt-0.5">穿透 2026 年招聘市场的「职衔通胀」与「换皮售前」包装</p>
+          </div>
+          <span class="text-xs text-cyan-400">可横向滑动查看完整 6 维矩阵</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs min-w-[760px]">
+            <thead>
+              <tr class="border-b border-slate-700 text-slate-300 bg-slate-950/80">
+                <th class="p-3 font-semibold">对比维度</th>
+                <th class="p-3 font-bold text-cyan-300 bg-cyan-500/10">真 FDE（前线部署工程师）</th>
+                <th class="p-3 font-semibold">核心研发（Dev / SWE）</th>
+                <th class="p-3 font-semibold">售前 / 架构师（SA / SE）</th>
+                <th class="p-3 font-semibold">管理 / IT 咨询顾问</th>
+                <th class="p-3 font-semibold">传统驻场实施 / 外包</th>
+              </tr>
+            </thead>
+            <tbody id="boundaryTableBody" class="divide-y divide-slate-800/80 text-slate-300"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 2: 格局与方向 (LANDSCAPE, TRENDS & DEBATES) -->
+    <!-- ===================================================================== -->
+    <section id="view-landscape" class="hidden space-y-6">
+      <!-- Global $9.35B Capital Arms Race -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-5 glass-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between space-y-4">
+          <div>
+            <span class="text-xs font-semibold text-cyan-400 uppercase tracking-wider">2026.3 – 2026.10 产业制度化</span>
+            <h2 class="text-lg font-bold text-white mt-1">全球四大巨头 $93.5 亿资本军备竞赛</h2>
+            <p class="text-xs text-slate-400 mt-1 leading-relaxed">竞争主战场已从模型跑分全面转向争夺企业核心工作流的落地入口。四大巨头在 7 个月内分化出截然不同的组织与生态路径。</p>
+          </div>
+          <div class="relative h-56">
+            <canvas id="landscapeCapitalChart"></canvas>
+          </div>
+          <div class="text-[11px] text-slate-500">完整口径与出处可前往「可核验实践库 → 参考资料与说明」查看。</div>
+        </div>
+
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs">
+          <div class="glass-card rounded-2xl p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-white text-sm">OpenAI · 控股部署子公司</span>
+              <span class="px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300 font-semibold">$40B+</span>
+            </div>
+            <p class="text-slate-300 leading-relaxed">联合 TPG、麦肯锡、贝恩、凯捷等 19 家机构成立 <strong>DeployCo</strong>，收购 Tomoro（150 名资深 FDE）与 Northslope。</p>
+            <p class="text-amber-300/90 text-[11px]">⚠️ 风险信号：中立咨询巨头直接入股，企业选型面临现实利益冲突。</p>
+          </div>
+          <div class="glass-card rounded-2xl p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-white text-sm">微软 · 多模型千人军团</span>
+              <span class="px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-300 font-semibold">$25B / 6,000人</span>
+            </div>
+            <p class="text-slate-300 leading-relaxed">成立 <strong>Microsoft Frontier Company</strong>，首批标杆含 LSEG、联合利华、诺和诺德。明确主打<strong>多模型可切换 + 客户 IP 独占</strong>，直击实验室单栈锁定痛点。</p>
+          </div>
+          <div class="glass-card rounded-2xl p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-white text-sm">Anthropic · 中端合资 + 万人学院</span>
+              <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-semibold">~$17B 体系</span>
+            </div>
+            <p class="text-slate-300 leading-relaxed">联合黑石/高盛设 <strong>Ode</strong> 主攻中型企业；另投 $2 亿建伙伴网络与 <strong>Frontier Academy</strong>（模拟部署+真实考核，2027 年底培育 10,000 名认证 FDE）。</p>
+          </div>
+          <div class="glass-card rounded-2xl p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-white text-sm">AWS / Google Cloud / 数据与垂直</span>
+              <span class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 font-semibold">$10B+ 生态</span>
+            </div>
+            <p class="text-slate-300 leading-relaxed">AWS 投 $10 亿覆盖 15 国强调客户自走移交；Google Cloud 联手埃森哲（1,000 名 FDE）与高知特；Databricks 在招 FDE 达 95 席反超 Palantir（73）。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- China Policy & 4 Schools -->
+      <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 class="text-lg font-bold text-white">中国本土生态：政策正名与四大演化流派</h2>
+              <span class="px-2.5 py-0.5 rounded-full text-xs bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">工信厅科函〔2026〕414 号</span>
+            </div>
+            <p class="text-xs text-slate-400 mt-1">2026 年 8 月 27 日工信部首次正式鼓励服务商组建 FDE 团队，目标 2026 年底服务商池破 2,000 家、2027 年底不少于 3,000 家；江苏、上海已跟进建档与地方标准。</p>
+          </div>
+        </div>
+        <div id="chinaSchoolsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
+      </div>
+
+      <!-- 3 Debates & Oracle AI Empirical Boundary -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-6 space-y-4">
+          <div class="glass-card rounded-2xl p-5 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-base font-bold text-white">路线辩论一：Decagon「反常驻 FDE 宣言」</h3>
+              <span class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 text-[11px] font-semibold">供给侧反例</span>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              客服 AI 独角兽 Decagon（ARR 破 $1 亿、估值 $45 亿）CEO Jesse Zhang 公开反击：“长期依赖嵌入式工程师，恰恰是软件难用、产品力薄弱的证据。”通过允许非技术人员用自然语言配置流程的 <strong>AOPs</strong> 系统，把「快速产品化以退出人力」立为铁律——划清了标准高频场景与复杂深水区场景的适用边界。
+            </p>
+          </div>
+          <div class="glass-card rounded-2xl p-5 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-base font-bold text-white">路线辩论二：Gartner 70% 弃用预警与 CIO 检验</h3>
+              <span class="px-2 py-0.5 rounded bg-rose-500/15 text-rose-300 text-[11px] font-semibold">买方锁定警报</span>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Gartner 预测到 2028 年 70% 由 FDE 主导的企业智能体项目将因高昂维保与内部缺技能而被弃用；一线专家因担忧被替代而隐瞒真实变通技巧（Workarounds）是隐蔽杀手。<strong>「CIO 检验标准」</strong>：FDE 撤场后，甲方团队能否独立运行、监控、质疑并安全修改这套工作流？英国国防部与 NHS 的深度锁定案例已敲响警钟。
+            </p>
+          </div>
+        </div>
+
+        <!-- Oracle AI arXiv:2611.03551 Empirical Benchmark -->
+        <div class="lg:col-span-6 glass-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-base font-bold text-white">终极边界实证：AI 智能体能否取代人类 FDE？</h3>
+              <span class="px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300 text-[11px] font-medium">端到端实证基准</span>
+            </div>
+            <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+              针对真实企业 Text-to-SQL 场景的端到端实测显示：前沿模型在需求发现阶段能通过多轮追问找回 75%–81.7% 隐藏约束，但<strong>生产综合验收 8 次仅 2 次达标且均劣于人类 FDE 基线</strong>。
+            </p>
+          </div>
+          <div class="relative h-48">
+            <canvas id="oracleBenchChart"></canvas>
+          </div>
+          <div class="p-3 rounded-xl bg-indigo-500/10 border border-indigo-500/25 text-xs text-indigo-200 leading-relaxed">
+            <strong>未来演进结论：</strong>AI 正在迅速压缩 <strong>Delta（编码与胶水集成）</strong> 的人力成本（如 Nubank 用 Devin 迁移 600 万行代码提效 8–12 倍），却令 <strong>Echo（需求甄别、破解组织政治、界定生产红线与业务 P&amp;L 操盘）</strong> 空前稀缺。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 3: 可核验实践库 (UNIFIED VERIFIED PRACTICE TRACKER) -->
+    <!-- ===================================================================== -->
+    <section id="view-cases" class="hidden space-y-6">
+      <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 class="text-xl font-bold text-white">FDE 可核验 AI 落地实践库</h2>
+              <span class="px-2 py-0.5 rounded-full text-xs bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">A/B/C 三级核验</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">集中沉淀全球与中国真实落地案例、一线访谈观察；全站参考资料、核验口径与应用说明统一归集于右侧切换页。</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <div class="inline-flex rounded-xl bg-slate-950 p-1 border border-slate-800 text-xs" id="casesSubNav">
+              <button data-csub="list" type="button" class="csub-btn px-3 py-1.5 rounded-lg bg-cyan-500/20 text-cyan-300 font-semibold">实践案例库</button>
+              <button data-csub="refs" type="button" class="csub-btn px-3 py-1.5 rounded-lg text-slate-400 hover:text-white font-medium">参考资料与应用说明</button>
+            </div>
+            <button id="btnOpenAddCase" type="button" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white text-sm font-semibold flex items-center gap-1.5 transition">
+              <i data-lucide="plus" class="w-4 h-4"></i>记录新探索
+            </button>
+            <button id="btnExportCases" type="button" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-sm font-medium flex items-center gap-1.5 transition">
+              <i data-lucide="download" class="w-4 h-4 text-cyan-400"></i>导出 JSON
+            </button>
+          </div>
+        </div>
+
+        <!-- Filters -->
+        <div id="casesFilterArea" class="space-y-4">
+        <!-- 4 Deployment Paradigms Interactive Strip -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-semibold text-slate-300">四大典型 AI 落地范式（点击可按范式联动筛选下方案例）</span>
+            <button id="btnClearParadigm" type="button" class="hidden text-cyan-400 hover:text-cyan-300 text-xs">清除范式筛选</button>
+          </div>
+          <div id="paradigmCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+          <div class="relative">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input id="caseSearchInput" type="text" placeholder="搜索企业、技术打法、量化效果..." class="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-950/90 border border-slate-700 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-cyan-500" />
+          </div>
+          <select id="caseGradeSelect" class="px-3 py-2 rounded-xl bg-slate-950/90 border border-slate-700 text-sm text-slate-200 focus:outline-none focus:border-cyan-500">
+            <option value="all">全部核验等级 (A / B / C)</option>
+            <option value="A">A 级 · 强核验（财报/客户实名）</option>
+            <option value="B">B 级 · 中度核验（联合声明/工程复盘）</option>
+            <option value="C">C 级 · 辅助参考（一手自述/访谈）</option>
+          </select>
+          <select id="caseIndustrySelect" class="px-3 py-2 rounded-xl bg-slate-950/90 border border-slate-700 text-sm text-slate-200 focus:outline-none focus:border-cyan-500">
+            <option value="all">全部行业</option>
+            <option value="制造与工业">制造与工业</option>
+            <option value="金融与法律">金融与法律</option>
+            <option value="医疗与政务">医疗与政务</option>
+            <option value="消费零售与营销">消费零售与营销</option>
+            <option value="科技电信与企服">科技电信与企服</option>
+            <option value="跨境与外贸">跨境与外贸</option>
+            <option value="综合方法论">综合方法论</option>
+          </select>
+          <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-950/70 border border-slate-800 text-xs">
+            <span class="text-slate-400">当前匹配</span>
+            <span id="caseCountLabel" class="font-bold text-cyan-400">0 条</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2" id="caseCatPills">
+          <button data-cat="all" class="case-cat-pill px-3 py-1 rounded-full text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">全部类型</button>
+          <button data-cat="verified" class="case-cat-pill px-3 py-1 rounded-full text-xs font-medium bg-slate-900 text-slate-300 border border-slate-700">全球与中国标杆</button>
+          <button data-cat="china" class="case-cat-pill px-3 py-1 rounded-full text-xs font-medium bg-slate-900 text-slate-300 border border-slate-700">中国一线实操</button>
+          <button data-cat="interview" class="case-cat-pill px-3 py-1 rounded-full text-xs font-medium bg-slate-900 text-slate-300 border border-slate-700">深度访谈观察</button>
+          <button data-cat="custom" class="case-cat-pill px-3 py-1 rounded-full text-xs font-medium bg-slate-900 text-slate-300 border border-slate-700">我的追踪记录</button>
+        </div>
+        </div>
+      </div>
+
+      <div id="casesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+      <!-- Unified References, Verification Notes & App Usage Guide alongside Case Library -->
+      <div id="casesRefsPanel" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-5 space-y-4">
+          <div class="glass-card rounded-2xl p-5 space-y-3 text-xs">
+            <h3 class="text-base font-bold text-white flex items-center gap-2"><i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i>核验等级与数据口径说明</h3>
+            <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-slate-200 leading-relaxed">
+              <strong class="text-emerald-300">A 级（强核验）：</strong>源自上市公司定期财报（SEC 10-K/10-Q、港交所业绩公告）、客户方财报电话会或客户实名官方新闻稿。
+            </div>
+            <div class="p-3 rounded-xl bg-cyan-500/10 border border-cyan-500/25 text-slate-200 leading-relaxed">
+              <strong class="text-cyan-300">B 级（中度核验）：</strong>源自客户与厂商联合声明、或厂商官方工程博客公开的详细技术部署复盘。
+            </div>
+            <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/25 text-slate-200 leading-relaxed">
+              <strong class="text-amber-300">C 级（辅助参考）：</strong>源自未上市独角兽经营披露、一线从业者访谈自述（部分数据经脱敏）或社区实操分享。
+            </div>
+            <p class="text-slate-400 leading-relaxed">注：2026 全球四大巨头 $93.5 亿资本承诺含媒体披露的 Anthropic 合资规模（约 $15 亿）+ 伙伴网络（$1 亿）+ Frontier Academy（$1 亿）；单位经济学推演模型为参数化敏感性测算，非单一公司审计报表。</p>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5 space-y-2.5 text-xs">
+            <h3 class="text-base font-bold text-white flex items-center gap-2"><i data-lucide="info" class="w-4 h-4 text-cyan-400"></i>应用说明与数据管理</h3>
+            <ul class="space-y-1.5 text-slate-300 leading-relaxed">
+              <li>▸ <strong>本地持久化：</strong>你的学习进度、随堂测验记录与手动新增的实践案例均保存在当前浏览器本地存储中，刷新页面不丢失。</li>
+              <li>▸ <strong>持续扩展：</strong>在「实践案例库」点击「记录新探索」即可随时录入新发现的 AI 落地案例，并支持一键导出完整 JSON 备份或同步回知识库。</li>
+              <li>▸ <strong>工具测算：</strong>「经济学与工具」中的滑块与评分器均实时在本地计算，可直接用于真实客户立项与 PoV 评审。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 glass-card rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-bold text-white flex items-center gap-2"><i data-lucide="book-marked" class="w-4 h-4 text-indigo-400"></i>全站核心参考资料与文献索引</h3>
+            <span class="text-[11px] text-slate-400">统一归集 · 点击直达出处</span>
+          </div>
+          <div id="referencesList" class="space-y-2 text-xs"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 4: 实战体系与三方决策 (PLAYBOOK & ROLE FRAMEWORKS) -->
+    <!-- ===================================================================== -->
+    <section id="view-playbook" class="hidden space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-bold text-white">从入门到精通：全生命周期课程 × 三方角色决策框架</h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-0.5">系统通关 4 阶段 14 大核心专题，或一键切换「AI 厂商 / 企业买方 CIO / 从业者」三方实操清单</p>
+        </div>
+        <div class="flex gap-2" id="playbookModeBtns">
+          <button data-pmode="curriculum" class="pmode-btn px-3.5 py-2 rounded-xl text-sm font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">4 阶段进阶路径 (14 课)</button>
+          <button data-pmode="roles" class="pmode-btn px-3.5 py-2 rounded-xl text-sm font-medium bg-slate-900 text-slate-300 border border-slate-700">三方角色决策清单</button>
+        </div>
+      </div>
+
+      <!-- Sub-view A: Curriculum -->
+      <div id="playbook-curriculum" class="space-y-5">
+        <div class="glass-card rounded-2xl p-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-5 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-slate-400 uppercase">学习掌握进度</span>
+              <span id="overallProgressBadge" class="text-sm font-bold text-cyan-400">0 / 14 (0%)</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+              <div id="overallProgressBar" class="h-full bg-gradient-to-r from-cyan-400 via-indigo-400 to-emerald-400 transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <button id="btnContinueLearning" type="button" class="px-3.5 py-1.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-200 border border-cyan-500/40 text-xs font-semibold flex items-center gap-1.5">
+                <i data-lucide="play-circle" class="w-3.5 h-3.5"></i>继续推荐课程
+              </button>
+              <button id="btnResetProgress" type="button" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-400 border border-slate-700 text-xs">重置进度</button>
+            </div>
+          </div>
+          <div class="lg:col-span-7 relative h-36">
+            <canvas id="masteryChart"></canvas>
+          </div>
+        </div>
+        <div id="curriculumContainer" class="space-y-6"></div>
+      </div>
+
+      <!-- Sub-view B: 3-Role Operational Frameworks -->
+      <div id="playbook-roles" class="hidden space-y-5">
+        <div class="flex flex-wrap gap-2" id="roleSelectorBtns">
+          <button data-role="vendor" class="role-btn px-4 py-2 rounded-xl text-sm font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">AI 厂商 / 创业者决策清单</button>
+          <button data-role="buyer" class="role-btn px-4 py-2 rounded-xl text-sm font-medium bg-slate-900 text-slate-300 border border-slate-700">企业买方（CIO）采购避坑指南</button>
+          <button data-role="talent" class="role-btn px-4 py-2 rounded-xl text-sm font-medium bg-slate-900 text-slate-300 border border-slate-700">工程师 / 转型从业者入局指南</button>
+        </div>
+        <div id="roleContentContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 5: 经济学与评估工具箱 (ECONOMICS & WORKBENCH) -->
+    <!-- ===================================================================== -->
+    <section id="view-workbench" class="hidden space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-bold text-white">商业经济学推演与 FDE 实战评估引擎</h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-0.5">量化测算「产品化飞轮 vs 服务陷阱」，并用交互式评估器校验真实项目资格与灯塔客户</p>
+        </div>
+        <div class="flex flex-wrap gap-2" id="wbTabs">
+          <button data-wb="econ" class="wb-tab px-3.5 py-2 rounded-xl text-sm font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">1. 中美单位经济学推演</button>
+          <button data-wb="eval" class="wb-tab px-3.5 py-2 rounded-xl text-sm font-medium bg-slate-900 text-slate-300 border border-slate-700">2. 资格门与灯塔评分</button>
+          <button data-wb="sandbox" class="wb-tab px-3.5 py-2 rounded-xl text-sm font-medium bg-slate-900 text-slate-300 border border-slate-700">3. 现场决策沙盘</button>
+          <button data-wb="ref" class="wb-tab px-3.5 py-2 rounded-xl text-sm font-medium bg-slate-900 text-slate-300 border border-slate-700">4. 指标 · 黑话 · 证据台账</button>
+        </div>
+      </div>
+
+      <!-- WB 1: Unit Economics Simulator -->
+      <div id="wb-panel-econ" class="space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-5 glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-bold text-white">参数设置（透明推演模型）</h3>
+            <div class="flex rounded-lg overflow-hidden border border-slate-700 text-xs">
+              <button id="btnMarketCN" type="button" class="px-3 py-1 bg-cyan-500/25 text-cyan-200 font-semibold">中国市场 (¥万)</button>
+              <button id="btnMarketUS" type="button" class="px-3 py-1 bg-slate-900 text-slate-400">美国市场 ($k)</button>
+            </div>
+          </div>
+
+          <div class="space-y-3.5 text-xs">
+            <div>
+              <div class="flex justify-between mb-1"><span class="text-slate-300">单客首年合约额 (ACV)</span><span id="econAcvLabel" class="font-bold text-cyan-400">¥80 万</span></div>
+              <input id="econAcvSlider" type="range" min="30" max="300" step="10" value="80" class="w-full accent-cyan-400 cursor-pointer" />
+            </div>
+            <div>
+              <div class="flex justify-between mb-1"><span class="text-slate-300">资深 FDE 全口径年成本（含差旅）</span><span id="econCostLabel" class="font-bold text-indigo-300">¥70 万</span></div>
+              <input id="econCostSlider" type="range" min="40" max="120" step="5" value="70" class="w-full accent-indigo-400 cursor-pointer" />
+            </div>
+            <div>
+              <div class="flex justify-between mb-1"><span class="text-slate-300">首年单客投入人力 (FTE)</span><span id="econFteLabel" class="font-bold text-amber-300">0.35 FTE</span></div>
+              <input id="econFteSlider" type="range" min="0.10" max="1.00" step="0.05" value="0.35" class="w-full accent-amber-400 cursor-pointer" />
+            </div>
+            <div>
+              <div class="flex justify-between mb-1"><span class="text-slate-300">模型推理与云算力 COGS 占比</span><span id="econCogsLabel" class="font-bold text-slate-200">15%</span></div>
+              <input id="econCogsSlider" type="range" min="5" max="35" step="1" value="15" class="w-full accent-slate-400 cursor-pointer" />
+            </div>
+          </div>
+
+          <div id="econVerdictBox" class="p-3.5 rounded-xl border text-xs leading-relaxed"></div>
+        </div>
+
+        <div class="lg:col-span-7 glass-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base font-bold text-white">第 1–3 年单客毛利率分化：产品化飞轮 vs 服务陷阱</h3>
+              <p class="text-xs text-slate-400">路径 A：平台复用使第 3 年维护降为 0.08–0.10 FTE 且 NDR 120%–130%；路径 B：无沉淀仍需重维保且无扩购</p>
+            </div>
+          </div>
+          <div class="relative h-64">
+            <canvas id="econChart"></canvas>
+          </div>
+          <div id="econMetricsStrip" class="grid grid-cols-3 gap-3 text-center text-xs"></div>
+        </div>
+      </div>
+
+      <!-- Real-world Financial Anchor: Palantir 2020-2026 Operating Leverage Reversal -->
+      <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base font-bold text-white">现实财务实证锚点：Palantir 2020–2026 经营杠杆大逆转</h3>
+            <p class="text-xs text-slate-400 mt-0.5">从长期被质疑「披着软件外衣的咨询外包」，到本体层与训练营放量跑出非线性软件杠杆</p>
+          </div>
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">实证对照</span>
+        </div>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 space-y-1">
+            <div class="text-slate-400">GAAP 毛利率跃升</div>
+            <div class="text-lg font-extrabold text-cyan-400">67.7% → 83.4%</div>
+            <div class="text-[11px] text-slate-500">2020 上市初期 → 2026 Q3</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 space-y-1">
+            <div class="text-slate-400">GAAP 营业利润率</div>
+            <div class="text-lg font-extrabold text-emerald-400">-8.5% → 46.9%</div>
+            <div class="text-[11px] text-slate-500">2022 深度亏损 → 2026 Q3</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 space-y-1">
+            <div class="text-slate-400">人均年化创收</div>
+            <div class="text-lg font-extrabold text-indigo-300">$44.8万 → ~$200万</div>
+            <div class="text-[11px] text-slate-500">美国商业营收 +148% 反超政府</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-950/80 border border-amber-500/25 space-y-1">
+            <div class="text-amber-300 font-semibold">理性波动边界</div>
+            <div class="text-sm font-bold text-slate-200">大单节奏仍有波动</div>
+            <div class="text-[11px] text-slate-400">26Q3 TCV 增速由 49% 回落至 6%，且云托管成本推高局部毛利波动</div>
+          </div>
+        </div>
+      </div>
+      </div>
+
+      <!-- WB 2: Qualification + Lighthouse -->
+      <div id="wb-panel-eval" class="hidden space-y-5">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-8 glass-card rounded-2xl p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-base font-bold text-white">FDE 场景资格检查器（0–12 分）</h3>
+              <span class="text-xs text-slate-400">0=不具备 · 1=部分 · 2=明确</span>
+            </div>
+            <div id="qualDimensionsContainer" class="space-y-2.5"></div>
+          </div>
+          <div class="lg:col-span-4 glass-card rounded-2xl p-5 flex flex-col justify-between space-y-3">
+            <div class="space-y-2">
+              <span class="text-xs text-slate-400 uppercase font-semibold">资格门放行判定</span>
+              <div class="text-4xl font-extrabold text-cyan-400"><span id="qualTotalScore">8</span> <span class="text-sm font-normal text-slate-400">/ 12</span></div>
+              <div id="qualVerdictBox" class="p-3.5 rounded-xl border text-xs leading-relaxed"></div>
+            </div>
+            <div class="text-[11px] text-slate-400 bg-slate-950/70 p-3 rounded-xl border border-slate-800">
+              「数据可达」或「组织承诺」为 0 → 一票否决；&lt;7 不进入 MVD；7–9 时间盒发现；≥10 签署 PoV 验证契约。
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-8 glass-card rounded-2xl p-5 space-y-4">
+            <h3 class="text-base font-bold text-white">灯塔客户加权评分卡（满分 100 分）</h3>
+            <div id="lighthouseSlidersContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+            <div class="pt-3 border-t border-slate-800 space-y-2">
+              <div class="text-xs font-semibold text-rose-300">红线一票否决项（勾选表示触发）</div>
+              <div id="lighthouseRedlinesContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+            </div>
+          </div>
+          <div class="lg:col-span-4 glass-card rounded-2xl p-5 flex flex-col justify-between space-y-3">
+            <div class="space-y-2">
+              <span class="text-xs text-slate-400 uppercase font-semibold">灯塔综合得分</span>
+              <div class="text-4xl font-extrabold text-indigo-400"><span id="lighthouseTotalScore">72</span> <span class="text-sm font-normal text-slate-400">/ 100</span></div>
+              <div id="lighthouseVerdictBox" class="p-3.5 rounded-xl border text-xs leading-relaxed"></div>
+            </div>
+            <div class="text-[11px] text-slate-400 bg-slate-950/70 p-3 rounded-xl border border-slate-800">
+              灯塔客户的价值不在品牌最大，而在问题代表性、数据可达性与跨客户复用潜力。
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WB 3: Decision Sandbox -->
+      <div id="wb-panel-sandbox" class="hidden">
+        <div id="sandboxScenariosContainer" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+      </div>
+
+      <!-- WB 4: Glossary, Metrics & Evidence -->
+      <div id="wb-panel-ref" class="hidden space-y-6">
+        <div class="glass-card rounded-2xl p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="text-base font-bold text-white">FDE 高频黑话与核心指标速查（22 词）</h3>
+              <p class="text-xs text-slate-400">覆盖 FDE 交付、架构、商业与治理高频术语</p>
+            </div>
+            <input id="glossarySearchInput" type="text" placeholder="搜索术语（如 Ontology, MVD, NDR）..." class="sm:w-64 px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-slate-100 focus:outline-none focus:border-cyan-500" />
+          </div>
+          <div id="glossaryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base font-bold text-white">证据台账治理中心（精选 13 主题主张）</h3>
+              <p class="text-xs text-slate-400">遵循「文档进参考库 → 主张进台账 → 复核进综合主题 → 验证进工具」的知识治理原则</p>
+            </div>
+            <select id="evidenceConfFilter" class="px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-slate-200">
+              <option value="all">全部置信度</option>
+              <option value="high">高置信度 (High)</option>
+              <option value="medium">中置信度 (Medium)</option>
+            </select>
+          </div>
+          <div id="evidenceGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-800/80 py-5 px-4 text-center text-xs text-slate-500">
+    FDE 探索与实践指挥台 · 概念厘清 × 产业演进 × AI 落地实践 · 参考资料与应用说明详见「可核验实践库」
+  </footer>
+
+  <!-- LESSON MODAL -->
+  <div id="lessonModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-[#0b1121] border border-cyan-500/30 rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <div id="modalStageTag" class="text-xs font-semibold text-cyan-400"></div>
+          <h3 id="modalTitle" class="text-lg font-bold text-white truncate"></h3>
+        </div>
+        <button id="btnCloseLessonModal" type="button" class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div id="modalBody" class="p-5 sm:p-6 overflow-y-auto space-y-4 text-sm"></div>
+      <div class="px-5 py-3.5 border-t border-slate-800 bg-slate-950/60 flex flex-wrap items-center justify-between gap-3">
+        <button id="btnToggleCompleteModal" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold flex items-center gap-2 transition"></button>
+        <button id="btnNextLessonModal" type="button" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-medium flex items-center gap-1.5">下一节 <i data-lucide="arrow-right" class="w-4 h-4"></i></button>
       </div>
     </div>
   </div>
 
-  <script src="js/marked.min.js"></script>
-  <script src="js/content.js"></script>
+  <!-- ADD CASE MODAL -->
+  <div id="addCaseModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-[#0b1121] border border-cyan-500/30 rounded-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold text-white">录入新的 AI / FDE 落地实践</h3>
+        <button id="btnCloseAddCase" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form id="addCaseForm" class="space-y-3 text-sm">
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">案例标题 *</label>
+          <input id="newCaseTitle" required type="text" placeholder="如：某头部制造企业图纸报价智能体落地" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-slate-100 focus:outline-none focus:border-cyan-500" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">客户 / 厂商或来源 *</label>
+            <input id="newCaseOrg" required type="text" placeholder="如：客户 × 厂商" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-slate-100" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">核验等级</label>
+            <select id="newCaseGrade" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-slate-100">
+              <option value="A">A 级（财报/客户实名）</option>
+              <option value="B">B 级（联合声明/工程复盘）</option>
+              <option value="C" selected>C 级（一线自述/观察）</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">行业</label>
+            <select id="newCaseIndustry" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-slate-100">
+              <option value="制造与工业">制造与工业</option>
+              <option value="金融与法律">金融与法律</option>
+              <option value="医疗与政务">医疗与政务</option>
+              <option value="消费零售与营销">消费零售与营销</option>
+              <option value="科技电信与企服">科技电信与企服</option>
+              <option value="跨境与外贸">跨境与外贸</option>
+              <option value="综合方法论">综合方法论</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">日期</label>
+            <input id="newCaseDate" type="date" value="2026-11-28" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-slate-100" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">FDE 介入机制与核心打法 *</label>
+          <textarea id="newCaseApproach" required rows="2" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-slate-100"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">量化落地效果 / 观察 *</label>
+          <input id="newCaseOutcome" required type="text" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-slate-100" />
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">原始链接（可选）</label>
+          <input id="newCaseUrl" type="url" placeholder="https://..." class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-slate-100" />
+        </div>
+        <div class="pt-2 flex justify-end gap-2">
+          <button id="btnCancelAddCase" type="button" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300">取消</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 text-white font-semibold">保存到实践库</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-slate-900 border border-cyan-500/50 text-cyan-200 text-sm shadow-xl flex items-center gap-2"></div>
+
+  <script src="js/data.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
-

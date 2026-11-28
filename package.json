@@ -1,17 +1,12 @@
 {
   "name": "fde-site",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "FDE 全景学习站 - 纯静态网站",
+  "description": "FDE 探索与实践指挥台 — 概念厘清 × 产业演进 × 可核验 AI 落地实践平台",
   "scripts": {
-    "build": "python scripts/build_content.py",
-    "build:strict": "python scripts/build_content.py --strict",
-    "test": "python scripts/content_validation_test.py && node scripts/smoke_test.js",
-    "qa": "node scripts/qa_site.js",
-    "qa:fde": "node scripts/qa_fde_page.js"
-  },
-  "devDependencies": {
-    "jsdom": "^24.0.0",
-    "playwright": "^1.40.0"
+    "dev": "python3 -m http.server 8000",
+    "validate": "python3 scripts/validate_v2.py",
+    "check:js": "node --check js/data.js && node --check js/app.js",
+    "test": "npm run check:js && npm run validate"
   }
 }
