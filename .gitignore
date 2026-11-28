@@ -1,0 +1,14 @@
+node_modules/
+.qa-screenshots/
+__pycache__/
+content/evidence/build-report.json
+*.pyc
+.DS_Store
+
+# 本地临时/草稿文件
+_table_xml.json
+draft_*/
+.qa-desktop.png
+.qa-mobile.png
+audit_extract.txt
+scripts/_*.py

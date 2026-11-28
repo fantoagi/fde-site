@@ -1,0 +1,17 @@
+{
+  "name": "fde-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "FDE 全景学习站 - 纯静态网站",
+  "scripts": {
+    "build": "python scripts/build_content.py",
+    "build:strict": "python scripts/build_content.py --strict",
+    "test": "python scripts/content_validation_test.py && node scripts/smoke_test.js",
+    "qa": "node scripts/qa_site.js",
+    "qa:fde": "node scripts/qa_fde_page.js"
+  },
+  "devDependencies": {
+    "jsdom": "^24.0.0",
+    "playwright": "^1.40.0"
+  }
+}

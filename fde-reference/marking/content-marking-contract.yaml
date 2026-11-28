@@ -1,0 +1,32 @@
+version: "2.2"
+control_id: CN-MARK-01
+claim_boundary: "Conformance may only be claimed for declared formats, versions and tested transformation paths."
+interfaces:
+  mark:
+    input: ["content_bytes", "media_type", "generation_provenance", "policy_version"]
+    output: ["marked_content", "explicit_mark_result", "implicit_mark_result", "audit_id"]
+  inspect:
+    input: ["content_bytes", "media_type"]
+    output: ["explicit_mark_detected", "implicit_metadata", "integrity_status", "warnings"]
+  verify:
+    input: ["audit_id", "content_hash"]
+    output: ["policy_version", "marking_evidence", "transformation_history"]
+required_capabilities:
+  - "explicit marking for declared user-facing surfaces"
+  - "implicit metadata write/read for each declared file format"
+  - "export inspection and fail-closed or visible fallback for unsupported formats"
+  - "policy-versioned audit logs"
+  - "re-mark or warn after controlled transformations"
+acceptance_matrix:
+  dimensions: ["media_type", "format_version", "generation_path", "export_path", "transform_path", "distribution_path"]
+  mandatory_tests:
+    - "original generation"
+    - "download/export"
+    - "metadata readback"
+    - "resize/compress/transcode where supported"
+    - "unsupported-format behavior"
+    - "audit-log correlation"
+shared_responsibility:
+  provider: "implement, document and test declared marking capabilities"
+  customer_operator: "decide applicability, enable the correct policy, provide notices and preserve/reapply marks in controlled downstream paths"
+  downstream_platform: "perform obligations applicable to its actual dissemination role"

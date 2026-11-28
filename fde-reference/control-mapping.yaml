@@ -1,0 +1,75 @@
+version: "3.0"
+baseline_date: "2026-08-18"
+controls:
+  - control_id: AUTH-01
+    objective: "Only verified identities can create a trusted execution context."
+    implementation_boundary: "identity gateway -> auth middleware -> immutable context -> policy -> tool"
+    implementation_requirements:
+      - "Do not accept tenant, role or access level as model-controlled tool arguments."
+      - "Separate identity validation, authorization policy, tool execution, audit and output processing."
+    reference_assets: ["database/tenant_rls.sql", "evals/veto-policy.yaml"]
+    production_evidence: ["token validation tests", "audience/issuer/scope tests", "missing-context denial", "audit correlation"]
+    accountable_function: "identity and access-control owning function"
+
+  - control_id: TENANT-01
+    objective: "Prevent cross-tenant reads and writes even if application filtering fails."
+    implementation_boundary: "verified tenant context -> SET LOCAL -> FORCE RLS -> least-privilege runtime role"
+    implementation_requirements:
+      - "Apply transaction-scoped trusted tenant context."
+      - "Runtime roles must not be SUPERUSER and must not have BYPASSRLS."
+      - "Test connection-pool context leakage and policy mutations."
+    reference_assets: ["database/tenant_rls.sql"]
+    production_evidence: ["cross-tenant negative matrix", "connection-pool leakage test", "BYPASSRLS role review", "SQL audit"]
+    accountable_function: "database security and platform function"
+
+  - control_id: CN-MARK-01
+    objective: "Apply and verify explicit and implicit marks for declared formats and transformations."
+    implementation_boundary: "generation -> export -> transform -> inspect -> distribution"
+    implementation_requirements:
+      - "Cover file generation, download, export, editing, transcoding and downstream distribution."
+      - "Define failure behavior for unsupported formats or failed metadata writes."
+    reference_assets: ["marking/content-marking-contract.yaml"]
+    production_evidence: ["format test vectors", "metadata inspection", "visible-mark inspection", "transcode/re-export tests", "audit logs"]
+    accountable_function: "content-output and compliance-control owning function"
+
+  - control_id: METRIC-01
+    objective: "Collect auditable delivery and reuse events for CSER, RDS, RTR, RL, AD, FDI and ARR."
+    implementation_boundary: "project system/Git/CI/runtime -> event contract -> metric store -> quarterly reconciliation"
+    implementation_requirements:
+      - "Link every metric event to an approved project, asset version and evidence source."
+      - "Require approval for classification or baseline changes."
+    reference_assets: ["database/deployment_metrics.sql", "metrics/deployment-event.schema.json"]
+    production_evidence: ["schema validation", "source reconciliation", "label-change approval", "RFC forecast vs actual"]
+    accountable_function: "delivery operations and FinOps function"
+
+  - control_id: VETO-01
+    objective: "Block prohibited outcomes through deterministic controls and assurance evidence."
+    implementation_boundary: "policy invariant -> preventive control -> negative/mutation tests -> production monitor -> incident response"
+    implementation_requirements:
+      - "Define non-waivable outcomes separately from statistically accepted residual errors."
+      - "Test that disabling or corrupting a preventive control is detected."
+    reference_assets: ["evals/veto-policy.yaml"]
+    production_evidence: ["authorization matrix coverage", "mutation-test results", "prohibited-outcome test log", "residual-risk statement"]
+    accountable_function: "security and safety risk-control function"
+
+  - control_id: DEPLOY-01
+    objective: "Make runtime deployments reproducible, secure and supportable."
+    implementation_boundary: "signed artifacts -> pinned digests -> compatibility matrix -> capacity/failure tests -> release approval"
+    implementation_requirements:
+      - "Pin protocol, SDK, image, model, driver, firmware and inference-engine versions."
+      - "Maintain SBOM, network and secret boundaries, capacity evidence and a tested rollback path."
+    reference_assets: ["deployment/version-manifest.example.yaml", "deployment/version-manifest.schema.json"]
+    schema: "deployment/version-manifest.schema.json"
+    validation: "CI中执行ajv validate -s deployment/version-manifest.schema.json -d [manifest].yaml，REPLACE占位符必须在部署前替换为实际值"
+    production_evidence: ["SBOM", "image digest", "offline artifact hashes", "compatibility test", "rollback drill"]
+    accountable_function: "platform release and SRE function"
+
+  - control_id: MODEL-01
+    objective: "Import every model shard, index, tokenizer and configuration artifact with integrity evidence."
+    implementation_boundary: "source manifest -> transfer -> hash verify -> format open -> inference smoke test"
+    implementation_requirements:
+      - "Record model identity, source, license, quantization and inference-engine compatibility."
+      - "Verify every shard and index rather than assuming a single model artifact."
+    reference_assets: ["deployment/model-manifest.schema.json"]
+    production_evidence: ["artifact manifest", "hash report", "shard/index consistency", "load test", "model identity record"]
+    accountable_function: "model platform and supply-chain security function"

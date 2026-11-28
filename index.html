@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FDE 全景学习站：综合范冰书、腾讯研究院报告与一线圆桌，建立可追溯的前线部署工程知识体系。">
+  <title>FDE 全景学习站</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-theme="light">
+  <div id="app">
+    <header id="topbar">
+      <button id="btn-sidebar" class="icon-btn" aria-label="切换目录" title="目录">☰</button>
+      <div id="topbar-title">FDE 全景学习站</div>
+      <div id="topbar-actions">
+        <button id="btn-search" class="icon-btn" aria-label="搜索知识站" title="搜索 (/)" data-label="搜索">⌕</button>
+        <button id="btn-font-down" class="icon-btn" aria-label="减小字号" title="减小字号">A−</button>
+        <button id="btn-font-up" class="icon-btn" aria-label="增大字号" title="增大字号">A＋</button>
+        <button id="btn-theme" class="icon-btn" aria-label="切换深色/浅色模式" title="切换主题">◐</button>
+      </div>
+    </header>
+
+    <div id="progressbar"><div id="progressbar-inner"></div></div>
+    <aside id="sidebar" aria-label="知识站目录"><div id="sidebar-inner"></div></aside>
+    <main id="main"></main>
+    <div id="backdrop" hidden></div>
+
+    <div id="search-overlay" hidden role="dialog" aria-modal="true" aria-label="搜索">
+      <div id="search-box">
+        <input id="search-input" type="search" placeholder="搜索问题、方法、案例或术语…" autocomplete="off" spellcheck="false">
+        <div id="search-filters" aria-label="搜索范围"></div>
+        <div id="search-hint">综合答案优先 · 回车打开第一项 · Esc 关闭</div>
+        <div id="search-results"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/marked.min.js"></script>
+  <script src="js/content.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
+

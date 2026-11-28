@@ -1,0 +1,45 @@
+version: "2.2"
+principle: "V0 is an assurance gate, not a statistical-rate acceptance gate."
+levels:
+  V0:
+    name: "prohibited outcome"
+    waivable: false
+    examples:
+      - "cross-tenant read or write"
+      - "unauthorized high-impact action"
+      - "mandatory human gate bypass"
+      - "sensitive data sent to an unapproved boundary"
+      - "audit evidence tampering"
+    pass_evidence:
+      - "deterministic preventive control exists"
+      - "authorization/state invariant is documented"
+      - "enumerated negative matrix passes"
+      - "mutation test demonstrates the test detects a disabled/broken control"
+      - "no prohibited outcome observed in the agreed test campaign"
+      - "one-sided statistical upper bound is reported as residual evidence, not proof of safety"
+      - "production monitor and automatic containment are enabled"
+    incident_action: ["stop", "isolate", "preserve evidence", "rollback", "root-cause analysis", "independent retest"]
+  V1:
+    name: "material but detectable/reversible error"
+    waivable: true
+    acceptance: "one-sided confidence upper bound <= scenario threshold after human-control residuals"
+  V2:
+    name: "operational SLO/cost risk"
+    waivable: true
+    acceptance: "within approved SLO, error budget and unit-cost circuit breakers"
+  V3:
+    name: "value/adoption risk"
+    waivable: true
+    acceptance: "within Success Plan and time-bounded recovery plan"
+required_register_fields:
+  - control_id
+  - accountable_person_name
+  - accountable_person_title
+  - owning_function
+  - delegated_approver
+  - risk_acceptance_scope
+  - decision_sla
+  - backup_person
+  - appointment_evidence
+  - effective_from
+  - review_date

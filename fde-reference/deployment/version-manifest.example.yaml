@@ -1,0 +1,41 @@
+manifest_version: "2"
+baseline_date: "2026-08-18"
+protocol:
+  name: "MCP"
+  standards_reference_spec: "2026-07-28"
+  standards_reference_status: "GA"
+  production_spec: "REPLACE_WITH_ONE_PINNED_VALIDATED_VERSION"
+  prior_version_examples: ["2025-11-25", "2025-06-18"]
+  selection_rule: "Reference the current GA for new design; deploy only one version proven by compatibility, security and rollback evidence."
+  mixed_semantics_allowed: false
+application:
+  source_commit: "REPLACE_WITH_GIT_SHA"
+  fastmcp_version: "PIN_EXACT_VERSION_AFTER_COMPATIBILITY_TEST"
+  client_versions: ["REPLACE"]
+images:
+  mcp_server:
+    repository: "REPLACE"
+    digest: "sha256:REPLACE"
+  inference:
+    repository: "REPLACE"
+    digest: "sha256:REPLACE"
+hardware:
+  accelerator: "REPLACE"
+  count: 0
+  driver_version: "REPLACE"
+  firmware_version: "REPLACE"
+runtime:
+  python: "REPLACE"
+  inference_engine: "REPLACE"
+  database: "PostgreSQL REPLACE"
+model:
+  manifest_file: "model-manifest.json"
+  quantization: "REPLACE"
+evidence:
+  protocol_compatibility_matrix: "REPLACE_PATH"
+  authorization_security_test: "REPLACE_PATH"
+  sbom: "REPLACE_PATH"
+  vulnerability_report: "REPLACE_PATH"
+  capacity_test: "REPLACE_PATH"
+  rollback_drill: "REPLACE_PATH"
+  release_approval: "REPLACE_PATH"

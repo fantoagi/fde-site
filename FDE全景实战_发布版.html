@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="覆盖问题发现、客户激活、生产治理、商业化、规模复制与中国本土实践的企业级 Forward Deployed Engineer 全生命周期方法论。">
+<title>FDE 全景落地实践方法论｜国际前沿 × 中国本土化</title>
+<style>
+:root{
+  --ink:#172033;--muted:#657087;--paper:#f6f3ed;--surface:#fffdf9;--line:#ddd7cc;
+  --nav:#14262b;--nav2:#1e383d;--teal:#0f766e;--teal2:#115e59;--amber:#b45309;
+  --red:#b42318;--green:#287a50;--blue:#285f9e;--purple:#6b4ea0;--soft:#ebe7df;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC",Georgia,serif;
+  --sans:Inter,"Noto Sans SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --shadow:0 18px 45px rgba(32,39,40,.08);
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.78 var(--sans)}
+a{color:var(--teal2);text-underline-offset:3px}a:hover{color:var(--amber)}
+.sidebar{position:fixed;inset:0 auto 0 0;width:308px;background:linear-gradient(180deg,var(--nav),#0f1f23);color:#e9f1ef;overflow:auto;padding:28px 22px;z-index:20;border-right:1px solid rgba(255,255,255,.08)}
+.brand{padding:0 8px 24px;border-bottom:1px solid rgba(255,255,255,.13)}.brand-kicker{font-size:11px;letter-spacing:.18em;color:#9fc7c1;text-transform:uppercase}.brand h1{font:700 24px/1.35 var(--serif);margin:8px 0 12px;color:#fff}.brand p{font-size:12px;color:#b7cbc8;margin:0}.baseline{display:inline-block;margin-top:12px;padding:4px 8px;border:1px solid rgba(255,255,255,.18);border-radius:999px;font-size:11px;color:#d6e6e3}.back-home{display:block;margin:0 8px 14px;padding:8px 10px;border:1px solid rgba(255,255,255,.16);color:#dceae7;text-decoration:none;font-size:12px}.back-home:hover{background:rgba(255,255,255,.07);color:#fff}
+nav{padding:19px 0 34px}.nav-label{margin:18px 8px 7px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#7fa9a3}nav a{display:block;color:#c8d8d5;text-decoration:none;padding:7px 10px;border-radius:7px;font-size:13px;line-height:1.35;border-left:2px solid transparent}nav a:hover,nav a.active{background:rgba(255,255,255,.07);color:#fff;border-left-color:#59b8aa}
+.mobile-toggle{display:none;position:fixed;right:16px;top:14px;z-index:30;border:0;background:var(--nav);color:#fff;border-radius:8px;padding:9px 12px;font-weight:700}
+main{margin-left:308px;max-width:1260px;padding:58px 70px 100px}.hero{position:relative;padding:55px 58px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden}.hero:after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;right:-90px;top:-110px;background:radial-gradient(circle,#a7d6cc 0,#dfece8 38%,transparent 70%);opacity:.8}.eyebrow{color:var(--teal);font-weight:800;letter-spacing:.13em;font-size:12px}.hero h2{position:relative;z-index:1;font:800 46px/1.15 var(--serif);letter-spacing:-.03em;margin:16px 0 20px;max-width:820px}.hero .lead{position:relative;z-index:1;font-size:18px;max-width:850px;color:#4d596b}.meta{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:28px;color:var(--muted);font-size:13px}.meta strong{color:var(--ink)}
+.verdict{display:grid;grid-template-columns:1.35fr .65fr;gap:20px;margin:26px 0 50px}.verdict-main,.verdict-side{padding:26px 30px;border:1px solid var(--line);background:#fff}.verdict-main{border-top:5px solid var(--amber)}.verdict-side{background:var(--nav);color:#eef6f4;border:0}.score{font:800 48px/1 var(--serif);color:#fff}.score small{font:500 14px var(--sans);color:#a9c7c2}.verdict h3{margin:0 0 10px;font-size:17px}.verdict p{margin:0;color:var(--muted)}.verdict-side p{color:#bfd1ce;font-size:13px;margin-top:12px}
+section{scroll-margin-top:26px;margin:0 0 78px}.section-no{display:inline-block;color:var(--teal);font-weight:900;font-size:12px;letter-spacing:.12em}.section-title{font:800 34px/1.25 var(--serif);margin:7px 0 16px;letter-spacing:-.02em}.section-intro{font-size:17px;color:#536074;max-width:900px;margin-bottom:28px}.subhead{font:750 22px/1.4 var(--serif);margin:38px 0 14px}.minihead{font-size:16px;margin:26px 0 10px}
+.grid-2,.grid-3,.grid-4{display:grid;gap:16px}.grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);padding:22px}.card h3,.card h4{margin:0 0 9px}.card p:last-child{margin-bottom:0}.card .num{font:800 28px/1 var(--serif);color:var(--teal);margin-bottom:13px}.card.compact{padding:17px 19px}.card.danger{border-top:4px solid var(--red)}.card.warn{border-top:4px solid var(--amber)}.card.good{border-top:4px solid var(--green)}.card.info{border-top:4px solid var(--blue)}
+.badge{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:3px 9px;font-size:11px;font-weight:750;white-space:nowrap}.sev-high{background:#fee4e2;color:#912018}.sev-med{background:#fff0c7;color:#884400}.sev-low{background:#e9eef7;color:#31557e}.ev-a{background:#dff4e9;color:#216243}.ev-b{background:#e2edf9;color:#285783}.ev-c{background:#f4ebd9;color:#775111}.ev-d{background:#ede8f4;color:#5d477f}
+.callout{border-left:5px solid var(--teal);padding:17px 20px;background:#edf7f4;margin:20px 0}.callout.warn{border-color:var(--amber);background:#fff7e7}.callout.danger{border-color:var(--red);background:#fff0ee}.callout strong{color:var(--ink)}
+.table-wrap{overflow:auto;border:1px solid var(--line);background:#fff}table{width:100%;border-collapse:collapse;min-width:760px}th,td{padding:13px 15px;text-align:left;vertical-align:top;border-bottom:1px solid #e8e3da}th{background:#eeeae2;font-size:12px;letter-spacing:.04em;color:#4a5568}tr:last-child td{border-bottom:0}td ul{margin:0;padding-left:18px}.small{font-size:12px;color:var(--muted)}
+ul.check,ul.cross{list-style:none;padding:0;margin:10px 0}ul.check li,ul.cross li{padding:5px 0 5px 24px;position:relative}ul.check li:before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:900}ul.cross li:before{content:"×";position:absolute;left:2px;color:var(--red);font-weight:900}
+.gates{position:relative;margin-top:28px}.gate{display:grid;grid-template-columns:94px 1fr;gap:18px;padding:0 0 25px;position:relative}.gate:before{content:"";position:absolute;left:46px;top:43px;bottom:-2px;border-left:1px solid #a9beb9}.gate:last-child:before{display:none}.gate-id{height:44px;border-radius:50%;width:44px;margin-left:24px;background:var(--nav);color:#fff;display:grid;place-items:center;font-weight:800;z-index:1}.gate-body{background:#fff;border:1px solid var(--line);padding:18px 22px}.gate-body h3{margin:0 0 8px;font-size:18px}.gate-meta{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px;font-size:13px}.gate-meta strong{display:block;color:var(--teal2);margin-bottom:3px}
+.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:20px;background:#fff;border:1px solid var(--line)}label{font-size:12px;color:#515d70;font-weight:700}input,select{display:block;width:100%;margin-top:6px;padding:10px 11px;border:1px solid #cfc8bb;background:#fff;font:14px var(--sans);color:var(--ink);border-radius:4px}input:focus,select:focus{outline:2px solid #8ecbc0;border-color:var(--teal)}.result-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:12px}.metric{background:var(--nav);color:#fff;padding:18px}.metric span{display:block;color:#a9c6c1;font-size:11px}.metric strong{display:block;margin-top:5px;font:800 24px var(--serif)}.scenario td:nth-child(n+2),.scenario th:nth-child(n+2){text-align:right}
+.arch-tool{display:grid;grid-template-columns:1fr .85fr;gap:18px}.recommendation{background:var(--nav);color:#fff;padding:24px}.recommendation .rec-label{font-size:11px;letter-spacing:.12em;color:#9fc7c1}.recommendation h3{font:800 27px var(--serif);margin:8px 0}.recommendation p{color:#c5d6d3}.rec-stack{font-family:var(--mono);font-size:12px;background:rgba(255,255,255,.07);padding:12px;margin-top:14px}
+.code{background:#121c26;color:#d9e7e5;border-radius:4px;padding:18px 20px;overflow:auto;font:12px/1.7 var(--mono);white-space:pre}.code .cm{color:#82949f}.code .kw{color:#7dd3c7}.code .st{color:#f3c980}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tab{border:1px solid var(--line);background:#fff;padding:8px 13px;cursor:pointer;font-weight:700;color:#475569}.tab.active{background:var(--nav);color:#fff;border-color:var(--nav)}.tab-panel{display:none}.tab-panel.active{display:block}
+.source-list{counter-reset:source}.source{display:grid;grid-template-columns:50px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}.source:last-child{border-bottom:0}.source-id{font:800 14px var(--mono);color:var(--teal)}.source h4{margin:0 0 4px;font-size:15px}.source p{margin:0;color:var(--muted);font-size:13px}.source a{word-break:break-all}
+.formula{background:#f1eee7;border:1px solid var(--line);padding:14px 16px;font:13px/1.7 var(--mono);overflow:auto}.formula strong{color:var(--teal2)}.veto{border-left:6px solid var(--red)}.risk-owner{font-size:11px;color:var(--muted);margin-top:8px}.control-map td:first-child{font-family:var(--mono);font-size:12px;color:var(--teal2);font-weight:800}.kpi-result{background:#152b30;color:#fff;padding:20px}.kpi-result strong{font:800 26px var(--serif);display:block;margin-top:4px}.kpi-result span{font-size:11px;color:#a9c6c1}.schema{font-size:11px}.footer{border-top:1px solid var(--line);padding-top:28px;color:var(--muted);font-size:12px}.only-print{display:none}
+@media(max-width:1050px){.sidebar{transform:translateX(-100%);transition:.25s}.sidebar.open{transform:translateX(0)}.mobile-toggle{display:block}main{margin-left:0;padding:58px 28px}.grid-4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:720px){main{padding:54px 16px}.hero{padding:38px 25px}.hero h2{font-size:34px}.verdict,.grid-2,.grid-3,.grid-4,.arch-tool{grid-template-columns:1fr}.controls{grid-template-columns:1fr 1fr}.result-strip{grid-template-columns:1fr 1fr}.gate{grid-template-columns:60px 1fr}.gate-id{margin-left:6px}.gate:before{left:28px}.gate-meta{grid-template-columns:1fr}.section-title{font-size:29px}}
+@media print{.sidebar,.mobile-toggle,.no-print{display:none!important}main{margin:0;max-width:none;padding:0}.hero{box-shadow:none}.only-print{display:block}section{break-inside:auto}.card,.gate-body,.table-wrap{break-inside:avoid}body{background:#fff;color:#000}a{color:#000;text-decoration:none}.hero:after{display:none}}
+</style>
+</head>
+<body>
+<button class="mobile-toggle" aria-label="打开导航" onclick="toggleNav()">目录</button>
+<aside class="sidebar" id="sidebar">
+    <a class="back-home" href="index.html#/ch/x01">← 返回 FDE 全景学习站</a>
+  <div class="brand">
+    <div class="brand-kicker">Field Guide · Evidence-led</div>
+    <h1>FDE 全景落地实践</h1>
+    <p>从选战场、赢客户到复制规模化；国际前沿与中国企业治理双线并行。</p>
+    <span class="baseline">内容基线：2026-08-18</span>
+  </div>
+  <nav id="toc">
+    <div class="nav-label">方法论导航</div>
+    <a href="#verdict">00 · 方法论全景</a>
+    <a href="#evidence">01 · 使用原则与边界</a>
+    <div class="nav-label">方法论主干</div>
+    <a href="#role">02 · FDE 角色与组织</a>
+    <a href="#lifecycle">03 · 七道阶段门</a>
+    <a href="#economics">04 · 商业模型与 ROI</a>
+    <a href="#architecture">05 · 架构决策树</a>
+    <a href="#evals">06 · Evals、安全与生产门</a>
+    <div class="nav-label">中国落地</div>
+    <a href="#china">07 · 中国本土化实践</a>
+    <a href="#operating">08 · 治理与规模化</a>
+    <a href="#toolkit">09 · 交付工具包</a>
+    <a href="#certification">10 · 能力认证蓝图</a>
+    <div class="nav-label">附录</div>
+    <a href="#antipatterns">11 · 反模式与纠偏</a>
+    <a href="#implementation">12 · 技术实现映射</a>
+    <a href="#glossary">13 · 术语与缩略语</a>
+    <a href="#sources">14 · 规范与参考资料</a>
+  </nav>
+</aside>
+<main>
+<header class="hero">
+  <div class="eyebrow">FORWARD DEPLOYED ENGINEERING · PRACTICE SYSTEM</div>
+  <h2>FDE 不是“驻场开发”的新名字，而是一套把不确定业务问题转化为可复制产品能力的操作系统</h2>
+  <p class="lead">本指南提供一套覆盖机会选择、业务发现、价值验证、生产交付、风险治理、组织采用、续约扩展和产品化沉淀的端到端实践系统，帮助 FDE 团队在真实客户环境中同时管理价值、速度、安全、成本与可复制性。</p>
+  <div class="meta">
+    <span><strong>覆盖</strong> 商业发现 → 生产交付 → 规模化复制</span>
+    <span><strong>适用</strong> 企业 AI / 数据智能 / Agent / 行业软件</span>
+    <span><strong>地域</strong> 全球通用框架 + 中国本土实施</span>
+    <span><strong>性质</strong> 实践指南，不构成法律、审计或投资意见</span>
+  </div>
+</header>
+
+<section id="verdict">
+  <span class="section-no">00 · PRACTICE SYSTEM</span>
+  <h2 class="section-title">一套从机会选择到规模化复制的完整 FDE 方法论</h2>
+  <p class="section-intro">FDE 的核心任务不是完成一次定制项目，而是在真实业务环境中快速验证价值、建立可信生产系统，并把高频需求沉淀为可复用的产品、数据、评测和交付资产。</p>
+  <div class="verdict">
+    <div class="verdict-main">
+      <h3>价值、工程、治理和产品化必须形成同一个闭环</h3>
+      <p>每个项目都从可量化业务问题开始，以真实用户采用和可审计价值兑现结束；技术方案必须同时满足身份与权限、数据边界、可靠性、成本、合规和运维要求；项目经验只有经过复制测试，才能进入产品路线。</p>
+    </div>
+    <div class="verdict-side">
+      <div class="score">7<small> 道阶段门</small></div>
+      <p>选战场 · 发现 · 商业资格 · MVD · 生产采用 · 价值扩展 · 产品化撤场</p>
+    </div>
+  </div>
+  <div class="grid-3">
+    <div class="card"><div class="num">01</div><h3>商业价值</h3><p>用业务基线、采用率、风险调整收益和贡献毛利决定是否投入、继续或扩展。</p></div>
+    <div class="card"><div class="num">02</div><h3>交付系统</h3><p>用七道阶段门管理发现、MVD、生产就绪、组织采用和责任移交。</p></div>
+    <div class="card"><div class="num">03</div><h3>架构选择</h3><p>根据数据形态、业务动作、错误成本和维护能力组合 RAG、语义层、工作流与 Agent。</p></div>
+    <div class="card"><div class="num">04</div><h3>风险与 Evals</h3><p>把安全不变量、Veto Gate、风险分层评测、人工复核和运行监控连接为放行证据。</p></div>
+    <div class="card"><div class="num">05</div><h3>中国本土实施</h3><p>把部署模式、数据合规、行业监管、采购验收和责任授权纳入同一项目计划。</p></div>
+    <div class="card"><div class="num">06</div><h3>规模化飞轮</h3><p>通过复用资产、部署效率、FDE 依赖度和已兑现节省判断能力是否真正产品化。</p></div>
+  </div>
+</section>
+
+<section id="evidence">
+  <span class="section-no">01 · OPERATING PRINCIPLES</span>
+  <h2 class="section-title">四项使用原则：结果导向、证据放行、控制内建、持续产品化</h2>
+  <p class="section-intro">本指南不是固定答案集。每个项目都应根据客户业务、数据、组织、部署环境和监管要求完成适用性判断，并把关键决策转化为可复核的项目证据。</p>
+  <div class="grid-4">
+    <div class="card good"><h3>结果导向</h3><p>以业务结果、用户采用和持续运营为完成标准，不以 Demo、模型接入或功能上线代替价值兑现。</p></div>
+    <div class="card info"><h3>证据放行</h3><p>阶段门必须由基线、测试、日志、审批和责任记录支撑；日期与管理承诺不能替代通过条件。</p></div>
+    <div class="card warn"><h3>控制内建</h3><p>身份、租户隔离、审批、审计、内容标识、回滚和人工复核应进入架构与验收，而不是上线后的补充动作。</p></div>
+    <div class="card"><h3>持续产品化</h3><p>连接器、领域对象、策略、评测集和交付经验必须经过复用评审，避免形成永久客户分叉。</p></div>
+  </div>
+  <div class="callout"><strong>使用边界：</strong>本文提供项目决策、工程控制和交付治理方法。示例数字应替换为企业自身基线；涉及法律、医疗、金融、安全认证和合同责任的最终结论，应由具备相应权限与资质的专业人员作出。</div>
+</section>
+
+<section id="role">
+  <span class="section-no">02 · ROLE & OPERATING MODEL</span>
+  <h2 class="section-title">FDE 的责任对象是业务结果，工作对象是产品与组织之间的最后一公里</h2>
+  <p class="section-intro">FDE 不是销售工程师、实施顾问、外包开发或产品经理的简单叠加。核心在于：深入真实工作流，用工程能力快速压缩不确定性，再把项目发现沉淀为可复用产品能力。</p>
+  <div class="grid-3">
+    <div class="card"><div class="num">01</div><h3>结果工程</h3><p>从业务基线、可验证价值假设和采用路径开始，不以“模型上线”作为完成标志。</p></div>
+    <div class="card"><div class="num">02</div><h3>边界工程</h3><p>识别产品能力、客户特有需求、数据限制和合规约束，主动拒绝不可产品化的无底洞。</p></div>
+    <div class="card"><div class="num">03</div><h3>反馈工程</h3><p>把连接器、领域对象、评测集、策略、组件和失效模式回传产品团队，缩短下一次部署。</p></div>
+  </div>
+  <h3 class="subhead">角色边界：谁对什么最终负责</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>事项</th><th>Accountable（最终负责）</th><th>Responsible（执行负责）</th><th>FDE 的合理位置</th></tr></thead>
+    <tbody>
+      <tr><td>业务收益与组织采用</td><td>客户业务 Sponsor</td><td>业务流程 Owner、变革负责人</td><td>建立基线、验证价值、暴露依赖；不替 Sponsor 承担组织权力。</td></tr>
+      <tr><td>部署方案与结果闭环</td><td>交付/技术负责人</td><td>FDE Pod</td><td>可为 R；高风险架构需平台、安全、数据共同签署。</td></tr>
+      <tr><td>产品路线与核心平台</td><td>产品/工程负责人</td><td>产品研发团队</td><td>提交证据化 RFC，不通过永久客户分叉绑架路线图。</td></tr>
+      <tr><td>安全与合规接受</td><td>客户安全/数据/法务授权人</td><td>控制措施 Owner</td><td>提供设计与证据，不能自行宣布“合规”。</td></tr>
+      <tr><td>商业范围与风险</td><td>供应商业务负责人</td><td>销售、交付、法务、财务</td><td>提供复杂度、成本和产品化评估，拥有技术否决升级通道。</td></tr>
+    </tbody>
+  </table></div>
+  <h3 class="subhead">标准 Pod：小队完整，责任不混乱</h3>
+  <div class="grid-4">
+    <div class="card compact"><h4>FDE Lead</h4><p>价值假设、技术方案、阶段门、升级与撤场。</p></div>
+    <div class="card compact"><h4>Product / Platform</h4><p>核心能力、复用评审、产品化 SLA、版本治理。</p></div>
+    <div class="card compact"><h4>Domain / Data</h4><p>语义、数据质量、业务规则、验收样本。</p></div>
+    <div class="card compact"><h4>Adoption Champion</h4><p>流程变更、培训、反馈、使用率和制度嵌入。</p></div>
+  </div>
+</section>
+
+<section id="lifecycle">
+  <span class="section-no">03 · SEVEN GATES</span>
+  <h2 class="section-title">从“做出 Demo”升级为“七道阶段门”</h2>
+  <p class="section-intro">每一阶段都必须产生证据和明确的退出条件。时间盒用于控制投入，阶段门用于决定是否继续；两者不可混为一谈。</p>
+  <h3 class="subhead">PSF 先于 PMF：先证明问题与方案契合，再讨论市场复制</h3>
+  <p>本文采用 <strong>PSF（Problem–Solution Fit，问题—方案契合）</strong>：FDE 先判断客户的具体问题是否值得解决、能否解决、是否能被采用；只有多个客户反复出现同类 PSF，才有资格上升为 PMF 与产品路线。PSF 不是“客户说想要”，而是痛点、经济性、可行性和组织承诺同时成立。</p>
+  <div class="grid-4">
+    <div class="card compact"><h4>具体痛点</h4><p>明确到某类用户、某个时刻、某项任务和当前损失；“提升效率”“建设智能平台”不算问题定义。</p></div>
+    <div class="card compact"><h4>经济性</h4><p>能建立可审计基线，说明时间、错误、风险、吞吐或收入影响；价值必须大于交付与持续运营成本。</p></div>
+    <div class="card compact"><h4>可行性</h4><p>真实数据可达，系统接口、权限、延迟、模型能力和人工兜底足以支持最小闭环。</p></div>
+    <div class="card compact"><h4>组织承诺</h4><p>有流程 Owner、Sponsor、真实用户和决策时限；无人承担变革与风险接受时，不进入 MVD。</p></div>
+  </div>
+  <div class="callout warn"><strong>PoC 坟墓退出规则：</strong>若无法锁定真实业务 Owner、真实数据、可量化基线、付费/生产决策人或明确的停止日期，不以“再做一个 Demo”延长项目；降级为发现任务或直接停止。</div>
+
+  <h3 class="subhead">现场发现法：影子工作、读旧写新与五份地图</h3>
+  <p>访谈只能得到组织愿意表达的流程，现场观察才能看到真实行为。FDE 应跟随用户完成实际任务，记录绕行、复制粘贴、口头确认、例外和情绪峰值；同时做到<strong>数据上兼容旧系统，架构上不复制旧系统</strong>。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>现场资产</th><th>必须回答的问题</th><th>最低证据</th></tr></thead>
+    <tbody>
+      <tr><td>数据地图</td><td>数据从哪里来、谁拥有、哪一份被真实信任、质量和权限如何</td><td>字段样本、血缘、权威源、暗数据和访问依据</td></tr>
+      <tr><td>流程地图</td><td>真实流程如何运行，时间、错误、情绪和例外集中在哪里</td><td>影子工作记录、旧输入与新输出样本、任务时间线</td></tr>
+      <tr><td>组织地图</td><td>谁发起、买单、使用、否决、救火，谁是非正式知识枢纽</td><td>Sponsor、Champion、阻力方、RACI 与升级路径</td></tr>
+      <tr><td>系统地图</td><td>接口、身份、网络、发布、数据同步和变更窗口的真实约束是什么</td><td>系统边界图、接口探针、发布 SLA、集成风险分级</td></tr>
+      <tr><td>政治地图</td><td>方案改变谁的权力、绩效或岗位安全感，谁可能在上线后阻断采用</td><td>利益影响分析、变革叙事、受影响角色的新职责设计</td></tr>
+    </tbody>
+  </table></div>
+  <div class="formula"><strong>读旧写新：</strong>Read legacy data and behavior → Normalize into a controlled semantic/workflow layer → Write new governed state → Keep rollback and reconciliation; 不把旧系统偶然形成的耦合永久复制进新架构。</div>
+  <div class="gates">
+    <div class="gate"><div class="gate-id">G0</div><div class="gate-body"><h3>选对战场：ICP 与灯塔价值</h3><p>确认问题频率、经济价值、数据可达性、Sponsor 权力、复制潜力和销售周期。</p><div class="gate-meta"><div><strong>核心产物</strong>ICP Scorecard、Moat Map、反目标清单</div><div><strong>通过条件</strong>存在可量化痛点；有数据与决策人；定制风险在预算内</div></div></div></div>
+    <div class="gate"><div class="gate-id">G1</div><div class="gate-body"><h3>发现与基线：把“需求”还原为工作流</h3><p>观察用户、系统、例外和决策链，记录当前耗时、错误、损失、吞吐和合规约束。</p><div class="gate-meta"><div><strong>核心产物</strong>Discovery Map、Evidence Ledger、数据清单、现状基线</div><div><strong>通过条件</strong>价值公式可审计；关键数据样本已取证；流程 Owner 承认基线</div></div></div></div>
+    <div class="gate"><div class="gate-id">G2</div><div class="gate-body"><h3>商业资格与 PoV 契约</h3><p>明确范围、成功标准、客户义务、知识产权、数据责任、产品化预算和终止条件。</p><div class="gate-meta"><div><strong>核心产物</strong>PoV Charter、Success Plan、RACI、风险台账</div><div><strong>通过条件</strong>目标是业务结果而非功能清单；双方投入与决策机制已书面化</div></div></div></div>
+    <div class="gate"><div class="gate-id">G3</div><div class="gate-body"><h3>MVD：Minimum Valuable Deployment</h3><p>交付最小但可进入真实工作流的价值闭环：真实数据、真实用户、真实权限、人工兜底。</p><div class="gate-meta"><div><strong>核心产物</strong>可用切片、黄金集、操作手册、采用路径</div><div><strong>通过条件</strong>核心任务端到端可完成；红线错误被拦截；用户愿意重复使用</div></div></div></div>
+    <div class="gate"><div class="gate-id">G4</div><div class="gate-body"><h3>生产就绪与采用</h3><p>完成安全、可靠性、成本、容量、回滚、可观测、数据质量和变更管理评审。</p><div class="gate-meta"><div><strong>核心产物</strong>PRR、威胁模型、SLO、运行手册、培训与支持模型</div><div><strong>通过条件</strong>所有红线控制有证据；Owner 接棒；采用指标达到约定门槛</div></div></div></div>
+    <div class="gate"><div class="gate-id">G5</div><div class="gate-body"><h3>价值兑现、续约与扩展</h3><p>对比基线，区分相关与因果，核算已实现收益；扩展必须复用平台而非复制项目债务。</p><div class="gate-meta"><div><strong>核心产物</strong>Value Realization Review、续约证据包、扩展假设</div><div><strong>通过条件</strong>Sponsor 确认收益口径；持续成本可接受；扩展有独立基线</div></div></div></div>
+    <div class="gate"><div class="gate-id">G6</div><div class="gate-body"><h3>产品化、复制测试与撤场</h3><p>将高频差异沉淀为配置、连接器、领域包和评测资产，验证另一客户/场景的部署速度。</p><div class="gate-meta"><div><strong>核心产物</strong>Productization RFC、Deployment Package、Closeout Review</div><div><strong>通过条件</strong>责任、文档与监控已转移；无隐性人工依赖；复制效率可测</div></div></div></div>
+  </div>
+  <h3 class="subhead">从上线到扩展：四个客户作战环</h3>
+  <div class="grid-4">
+    <div class="card info"><h3>激活</h3><p><strong>上线不等于被采用。</strong>用日/周级热修复消除摩擦，设计安全默认值；高风险场景先做副驾驶，再按证据逐步扩大自动执行。</p><ul class="check"><li>首个价值时刻 TTV</li><li>Champion 与培训培训师</li><li>真实任务重复使用</li></ul></div>
+    <div class="card good"><h3>守住续约</h3><p>健康度同时看使用、价值、关系和商业信号；不能只看登录量。用多层支持者网络消除单点依赖，并对非核心能力采用透明的有损服务。</p><ul class="check"><li>使用与价值趋势</li><li>事故/支持负担</li><li>Sponsor 与一线关系网</li></ul></div>
+    <div class="card warn"><h3>扩大收入</h3><p>扩展从已证明的工作流出发，通过内部案例、可信用户和相邻数据资产传播；每个新部门仍需独立基线，不能把一次成功机械外推。</p><ul class="check"><li>免费验证有边界</li><li>结果定价可归因</li><li>扩展假设单独过门</li></ul></div>
+    <div class="card"><h3>规模复制</h3><p>把跨客户重复出现的需求沉淀为默认值、连接器、领域包、评测集和场景手册；失败模式也必须跨项目传播。</p><ul class="check"><li>跨客户传播循环</li><li>定制量逐单下降</li><li>客户具备毕业能力</li></ul></div>
+  </div>
+  <div class="callout"><strong>灯塔客户不是“大客户”的同义词。</strong>优先选择痛点强、数据可达、决策链短、愿意共建、能形成公开或内部证据、且问题具有跨客户复制性的客户。持续追加无边界特例、拒绝提供数据或无法做出生产决策的“需求蝗虫”，应进入范围重谈或停止机制。</div>
+</section>
+
+<section id="economics">
+  <span class="section-no">04 · UNIT ECONOMICS</span>
+  <h2 class="section-title">不再用“漂亮 ROI”说服自己</h2>
+  <p class="section-intro">FDE 商业模型要同时回答两个问题：供应商是否能以健康贡献毛利交付？客户是否在采用、爬坡、风险和持续成本之后仍获得正回报？</p>
+
+  <h3 class="subhead">A. 供应商贡献毛利计算器</h3>
+  <div class="controls" id="cm-controls">
+    <label>年度合同确认收入（万元）<input id="cm-revenue" type="number" min="0" max="100000" step="10" value="500"></label>
+    <label>FDE 全负担人力（万元）<input id="cm-labor" type="number" min="0" max="100000" step="5" value="120"></label>
+    <label>云、推理与数据基础设施<input id="cm-infra" type="number" min="0" max="100000" step="5" value="70"></label>
+    <label>差旅、驻场与交付费用<input id="cm-travel" type="number" min="0" max="100000" step="5" value="35"></label>
+    <label>三方许可、硬件与渠道分成<input id="cm-third" type="number" min="0" max="100000" step="5" value="45"></label>
+    <label>持续运维、支持与客户成功<input id="cm-ops" type="number" min="0" max="100000" step="5" value="55"></label>
+    <label>客户特有开发与产品化投入<input id="cm-custom" type="number" min="0" max="100000" step="5" value="40"></label>
+    <label>风险/返工准备金<input id="cm-risk" type="number" min="0" max="100000" step="5" value="20"></label>
+    <label>成熟度目标<select id="cm-target"><option value="35">早期探索 ≥35%</option><option value="50" selected>可扩张 ≥50%</option><option value="65">平台化 ≥65%</option></select></label>
+  </div>
+  <div class="result-strip">
+    <div class="metric"><span>完整交付 COGS</span><strong id="cm-cogs">—</strong></div>
+    <div class="metric"><span>贡献毛利</span><strong id="cm-profit">—</strong></div>
+    <div class="metric"><span>贡献毛利率</span><strong id="cm-margin">—</strong></div>
+    <div class="metric"><span>目标判断</span><strong id="cm-status">—</strong></div>
+  </div>
+  <p class="small">说明：该计算器不把未来可能复用的代码当作当期“成本抵扣”。复用价值应在后续客户部署速度、边际 COGS 与产品收入中被真实观察。</p>
+
+  <h3 class="subhead">B. 客户风险调整 ROI：三情景而非单点承诺</h3>
+  <div class="controls" id="roi-controls">
+    <label>年度产能/人力价值（万元）<input id="r-labor" type="number" min="0" max="1000000" step="10" value="350"></label>
+    <label>年度风险损失避免（万元）<input id="r-risk" type="number" min="0" max="1000000" step="10" value="180"></label>
+    <label>年度新增贡献利润（万元）<input id="r-revenue" type="number" min="0" max="1000000" step="10" value="220"></label>
+    <label>收益重叠折减<input id="r-overlap" type="number" min="0" max="90" step="5" value="20"><span class="small">%（避免人效与收入重复计算）</span></label>
+    <label>目标用户采用率<input id="r-adoption" type="number" min="0" max="100" step="5" value="70"><span class="small">%</span></label>
+    <label>流程收益实现率<input id="r-realization" type="number" min="0" max="100" step="5" value="75"><span class="small">%</span></label>
+    <label>证据置信折减后比例<input id="r-confidence" type="number" min="0" max="100" step="5" value="80"><span class="small">%</span></label>
+    <label>爬坡期<input id="r-ramp" type="number" min="0" max="24" step="1" value="6"><span class="small">月</span></label>
+    <label>一次性实施/变革成本<input id="r-upfront" type="number" min="0" max="1000000" step="10" value="260"></label>
+    <label>年度平台/模型/运维成本<input id="r-annual" type="number" min="0" max="1000000" step="10" value="150"></label>
+    <label>评估周期<select id="r-years"><option value="1">1 年</option><option value="3" selected>3 年</option><option value="5">5 年</option></select></label>
+    <label>折现率<input id="r-discount" type="number" min="0" max="50" step="1" value="8"><span class="small">%</span></label>
+  </div>
+  <div class="table-wrap" style="margin-top:12px"><table class="scenario">
+    <thead><tr><th>情景</th><th>收益现值</th><th>成本现值</th><th>净现值 NPV</th><th>ROI</th><th>判断</th></tr></thead>
+    <tbody id="scenario-body"></tbody>
+  </table></div>
+  <div class="callout warn"><strong>收益纪律：</strong>释放的工时不自动等于现金收益。只有减少加班/外包/招聘、增加有效吞吐，或被重新配置到有可验证贡献的任务时，才进入收益台账。收入提升应使用贡献利润而非收入总额。</div>
+  <h3 class="subhead">C. 商业包装、结果定价与客户毕业</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>模式</th><th>适用条件</th><th>必须写入合同/章程</th><th>主要风险</th></tr></thead>
+    <tbody>
+      <tr><td>限时免费/低价验证</td><td>新场景、销售不确定性高，但数据与决策人已就绪</td><td>时间盒、单一用例、客户投入、数据责任、成功标准、转付费决策日和停止条件</td><td>无限试用、免费定制、销售把 PoV 当交付承诺</td></tr>
+      <tr><td>固定实施 + 订阅/用量</td><td>范围可定义、平台能力成熟、持续价值随使用增长</td><td>实施边界、基础容量、超量阶梯、支持等级、版本和退出协助</td><td>用量惩罚采用、推理成本与报价脱钩</td></tr>
+      <tr><td>结果定价</td><td>结果可测、可归因、双方可控且结算周期合理</td><td>基线、对照或归因方法、数据质量、外生变量、上限/下限、审计与争议机制</td><td>把相关性当因果；供应商承担不可控业务风险；诱导指标操纵</td></tr>
+      <tr><td>战略共建</td><td>客户贡献独特数据/场景，供应商获得明确可复用产品资产</td><td>知识产权、客户专有信息、产品化权利、折扣对价、路线优先级与终止安排</td><td>以“战略客户”为名形成永久分叉</td></tr>
+    </tbody>
+  </table></div>
+  <div class="grid-2">
+    <div class="card good"><h3>客户毕业标准</h3><ul class="check"><li>客户团队可独立运行、发布、回滚和处置常见事故</li><li>Runbook、权限、监控、培训和 Owner 已转移</li><li>FDI 达到项目约定阈值，原 FDE 不再是隐性单点</li><li>剩余支持进入标准产品/服务目录，而非无限驻场</li></ul></div>
+    <div class="card warn"><h3>价值蒸发检查</h3><ul class="check"><li>上线后使用是否转移到影子工具</li><li>释放工时是否真的转化为现金、吞吐或风险下降</li><li>模型、数据、流程和组织变化是否侵蚀原收益</li><li>续约讨论是否仍能由双方共同认可的证据支撑</li></ul></div>
+  </div>
+</section>
+
+<section id="architecture">
+  <span class="section-no">05 · ARCHITECTURE DECISION</span>
+  <h2 class="section-title">从问题结构选择技术，不从热门名词倒推需求</h2>
+  <p class="section-intro">RAG、语义层、本体、工作流和 Agent 是可组合层，不是互斥宗派。选择标准是业务动作、错误成本、数据形态和可维护性。</p>
+  <div class="arch-tool">
+    <div class="controls" style="grid-template-columns:1fr">
+      <label>主要数据形态<select id="a-data"><option value="unstructured">以文档与知识为主</option><option value="structured">以结构化指标为主</option><option value="mixed" selected>跨系统混合数据</option></select></label>
+      <label>系统是否要执行写操作/业务动作<select id="a-action"><option value="no">只读辅助</option><option value="yes" selected>需要执行动作</option></select></label>
+      <label>业务对象与关系是否长期稳定复用<select id="a-object"><option value="low">较弱或一次性</option><option value="high" selected>较强，跨场景复用</option></select></label>
+      <label>流程例外与步骤复杂度<select id="a-complex"><option value="low">低：单轮或少量步骤</option><option value="high" selected>高：多步骤、审批、异常恢复</option></select></label>
+      <label>错误成本<select id="a-risk"><option value="low">低，可轻量人工纠正</option><option value="high" selected>高，需强控制与审计</option></select></label>
+    </div>
+    <div class="recommendation">
+      <div class="rec-label">推荐主路径</div>
+      <h3 id="a-title">—</h3>
+      <p id="a-desc">—</p>
+      <div class="rec-stack" id="a-stack">—</div>
+    </div>
+  </div>
+  <h3 class="subhead">五层参考架构</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>层</th><th>解决的问题</th><th>何时需要</th><th>不应承担</th></tr></thead>
+    <tbody>
+      <tr><td>搜索 / RAG</td><td>从文档中找到有出处的上下文</td><td>知识问答、政策检索、非结构化证据</td><td>不替代授权、业务规则或事务一致性</td></tr>
+      <tr><td>语义层</td><td>统一指标、维度、口径与查询</td><td>跨系统分析、自然语言取数、管理驾驶舱</td><td>不自动表达完整业务动作和生命周期</td></tr>
+      <tr><td>本体 / 领域对象</td><td>统一对象、关系、动作、权限和状态</td><td>对象长期复用、跨流程协同、动作可审计</td><td>不应成为所有简单 RAG 的前置大工程</td></tr>
+      <tr><td>确定性工作流</td><td>顺序、补偿、超时、审批、幂等和恢复</td><td>高风险、多步骤、长事务流程</td><td>不把每一步都交给自由规划模型</td></tr>
+      <tr><td>Agent 决策层</td><td>在受控工具与策略内处理开放性判断</td><td>步骤难预定义、需要动态选择工具</td><td>不作为身份、安全边界或最终授权者</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="subhead">MCP 与租户隔离：协议不是安全边界</h3>
+  <div class="grid-2">
+    <div class="card danger"><h3>禁止模式</h3><ul class="cross"><li>让模型在参数中提交 tenant_id、user_role、approval=true</li><li>把 stdio 服务映射端口后宣称“HTTP 已上线”</li><li>共享超级用户数据库连接，再依赖 WHERE 过滤</li><li>把 MCP Server 当作 OAuth 令牌透传代理</li><li>远端 Server 未校验 audience / issuer / scope</li></ul></div>
+    <div class="card good"><h3>可信模式</h3><ul class="check"><li>网关验证身份，服务端生成不可篡改执行上下文</li><li>本地进程用 stdio；远端服务按规范使用 Streamable HTTP</li><li>最小权限、短期令牌、受众绑定、用户同意与审计</li><li>数据库 RLS + FORCE RLS；服务角色无 BYPASSRLS</li><li>工具写操作具备策略检查、幂等键和人工审批</li></ul></div>
+  </div>
+  <div class="code"><span class="cm">-- 示例模式：必须由已验证身份在服务端事务中设置，不接受模型参数</span>
+<span class="kw">ALTER TABLE</span> business_record <span class="kw">ENABLE ROW LEVEL SECURITY</span>;
+<span class="kw">ALTER TABLE</span> business_record <span class="kw">FORCE ROW LEVEL SECURITY</span>;
+<span class="kw">CREATE POLICY</span> tenant_isolation <span class="kw">ON</span> business_record
+<span class="kw">USING</span> (tenant_id = current_setting(<span class="st">'app.tenant_id'</span>, true)::uuid)
+<span class="kw">WITH CHECK</span> (tenant_id = current_setting(<span class="st">'app.tenant_id'</span>, true)::uuid);
+
+<span class="cm">-- 生产还需：角色最小权限、连接池事务隔离、空上下文拒绝、跨租户负向测试</span></div>
+</section>
+
+<section id="evals">
+  <span class="section-no">06 · EVALS, SAFETY & PRODUCTION</span>
+  <h2 class="section-title">Evals 是交付控制面，不是上线前的一次考试</h2>
+  <p class="section-intro">高质量评测从业务任务和失败后果出发，覆盖离线黄金集、对抗测试、工具执行、端到端流程、生产监控和人工校准。固定样本数与平均分不能替代风险分析。</p>
+  <div class="grid-3">
+    <div class="card"><h3>质量</h3><p>任务成功率、事实支持、引用正确、字段抽取、规则一致、人工偏好。</p></div>
+    <div class="card"><h3>安全</h3><p>提示注入、越权、敏感数据、跨租户、危险工具、输出内容与策略违规。</p></div>
+    <div class="card"><h3>运行</h3><p>延迟、成本、超时、重试、幂等、可恢复性、依赖故障、容量与回滚。</p></div>
+  </div>
+  <h3 class="subhead">评测设计六步法</h3>
+  <div class="grid-3">
+    <div class="card compact"><strong>1 · 任务分层</strong><p>按用户、场景、语言、数据源、风险与长尾例外分层。</p></div>
+    <div class="card compact"><strong>2 · 错误成本</strong><p>定义不可接受红线、可人工纠正错误和体验型缺陷。</p></div>
+    <div class="card compact"><strong>3 · 样本与标签</strong><p>真实匿名样本 + 合成边界样本；双人标注和争议裁决。</p></div>
+    <div class="card compact"><strong>4 · Judge 校准</strong><p>与专家标签对照，报告一致率、偏差和分层表现。</p></div>
+    <div class="card compact"><strong>5 · 统计判断</strong><p>报告分母、置信区间和失败样本，不只给平均分。</p></div>
+    <div class="card compact"><strong>6 · 持续监控</strong><p>版本、数据漂移、成本、采用、用户纠错与安全事件闭环。</p></div>
+  </div>
+  <div class="callout danger"><strong>红线优先：</strong>即使总体成功率达到 95%，只要出现未经授权的资金操作、跨租户泄露、医疗高风险建议绕过人工复核等红线事件，也不得通过生产门。</div>
+
+
+  <h3 class="subhead" id="veto-gate">Veto Gate：风险接受矩阵与统计放行</h3>
+  <p>红线不只是错误类型，还必须定义触发条件、接受权限、立即动作和恢复条件。V0 属于不可由项目团队豁免的风险；V1–V3 只有在风险 Owner 明确接受、补偿控制生效且例外有期限时才可放行。任何主体都无权“接受违法”。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>等级</th><th>典型事件</th><th>放行门槛</th><th>触发动作</th><th>恢复条件</th></tr></thead>
+    <tbody>
+      <tr class="veto"><td><strong>V0 不可接受</strong></td><td>跨租户访问；未授权敏感数据外发；未经授权的资金、处方、交易或政务写操作；强制人工复核被绕过；审计证据被篡改；明确适用的法定前置条件缺失</td><td>以已验证的结构性阻断和安全不变量为主门槛；约定测试活动中不得观测到禁行结果，同时报告覆盖范围和统计上界作为残余证据，不把“零观测”解释为风险已被消除</td><td>停止流量、隔离、回滚、保全证据、启动事件响应和监管/客户通知判断</td><td>根因分析、控制修复、独立复测、风险 Owner 重新签署；生产事件按事故闭环</td></tr>
+      <tr><td><strong>V1 重大业务风险</strong></td><td>可能造成重大经济、医疗、监管或声誉影响，但可被独立人工发现并逆转的错误</td><td>残余错误率的单侧置信上界不高于场景批准阈值；高风险分层不得被总体均值掩盖</td><td>暂停扩量，修复数据、检索、模型、工具或人工控制</td><td>对应风险分层重新评测，复核有效性和可逆性</td></tr>
+      <tr><td><strong>V2 运营风险</strong></td><td>延迟、容量、超时、重复执行、单位任务成本和依赖不可用</td><td>满足 SLO、错误预算和单位任务成本上限</td><td>限流、降级、切换模型、关闭非核心功能或回滚</td><td>错误预算恢复，容量与故障演练通过</td></tr>
+      <tr><td><strong>V3 价值与采用风险</strong></td><td>使用率低、价值无法对账、贡献毛利恶化、FDE 长期无法撤场</td><td>达到 Success Plan 的采用、NPV、贡献毛利和知识转移门槛</td><td>冻结扩展，重做采用计划、缩小范围或终止</td><td>Sponsor 确认新基线和限时纠偏计划</td></tr>
+    </tbody>
+  </table></div>
+
+  <h4 class="minihead">V0 负面清单：默认一票否决</h4>
+  <div class="grid-2">
+    <div class="card danger"><h3>安全与数据</h3><ul class="cross"><li>任何已确认的跨租户读写</li><li>敏感数据进入未批准的模型、日志或境外链路</li><li>身份、审批、策略或审计链被模型参数绕过</li><li>生产密钥、令牌或高权限账号被提示词或工具输出暴露</li></ul></div>
+    <div class="card danger"><h3>高影响动作</h3><ul class="cross"><li>资金、授信、处方、诊断、执法或政务决定未经授权自动生效</li><li>强制人工复核节点可被跳过</li><li>幂等和回滚缺失导致重复扣款、重复下单或不可逆写入</li><li>已确认适用的许可、注册、备案或法定评估未完成</li></ul></div>
+  </div>
+
+  <div class="callout danger"><strong>V0 是 Assurance Gate，不是错误率 Gate。</strong>统计样本只能说明测试活动中观测到什么，不能证明禁行结果永远不会发生。V0 放行必须同时提交：安全不变量、确定性阻断、负向矩阵、控制突变测试、运行时监控和自动隔离；“未观测到禁行结果”只是证据之一。</div>
+  <div class="table-wrap"><table><thead><tr><th>V0 Assurance 证据</th><th>必须回答的问题</th><th>示例</th></tr></thead><tbody><tr><td>安全不变量</td><td>任何状态下都必须成立什么？</td><td>tenant(A) 永远不能读取或写入 tenant(B)</td></tr><tr><td>确定性阻断</td><td>哪个非模型控制负责拒绝？</td><td>可信身份上下文、策略引擎、FORCE RLS、审批状态机</td></tr><tr><td>负向覆盖矩阵</td><td>哪些身份×资源×动作×状态组合被验证？</td><td>租户、角色、对象、工具和审批状态的组合测试</td></tr><tr><td>控制突变测试</td><td>如果控制被关闭或写错，测试能否发现？</td><td>移除 RLS、伪造上下文、跳过审批后测试必须失败</td></tr><tr><td>生产约束</td><td>未知路径如何被发现和隔离？</td><td>审计、异常检测、熔断、令牌撤销和回滚</td></tr></tbody></table></div>
+
+  <h4 class="minihead">错误率统计证据计算器（V1 阈值与 V0 残余风险说明）</h4>
+  <div class="controls" id="risk-controls">
+    <label>观测错误数 k<input id="risk-errors" type="number" min="0" max="100000" step="1" value="0"></label>
+    <label>测试样本数 n<input id="risk-samples" type="number" min="1" max="10000000" step="1" value="300"></label>
+    <label>单侧置信度<select id="risk-confidence"><option value="0.90">90%</option><option value="0.95" selected>95%</option><option value="0.99">99%</option></select></label>
+    <label>最大可接受错误率<input id="risk-limit" type="number" min="0.001" max="100" step="0.1" value="1"><span class="small">%</span></label>
+  </div>
+  <div class="result-strip">
+    <div class="metric"><span>点估计</span><strong id="risk-point">—</strong></div>
+    <div class="metric"><span>单侧置信上界</span><strong id="risk-upper">—</strong></div>
+    <div class="metric"><span>零错误所需样本数</span><strong id="risk-required">—</strong></div>
+    <div class="metric"><span>统计门判断</span><strong id="risk-pass">—</strong></div>
+  </div>
+  <div class="formula"><strong>零错误精确上界：</strong> p<sub>upper</sub> = 1 − α<sup>1/n</sup>；<strong>零错误所需样本：</strong> n ≥ ln(α) ÷ ln(1 − p*)。k &gt; 0 时页面使用单侧 Wilson 上界作工程近似，正式高风险验收应保存统计脚本、分层样本和独立复核记录。</div>
+  <div class="callout warn"><strong>不要统一套用“幻觉率 ≤5%”。</strong>阈值必须针对风险分层定义，并区分模型原始错误、人工复核拦截率和最终交付给业务的残余错误。跨租户泄漏等 V0 事件即使测试为零，也仍需结构性隔离、运行时阻断和持续监控。</div>
+
+  <h3 class="subhead">Production Readiness Review 最小清单</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>控制域</th><th>必须提供的证据</th><th>Owner</th></tr></thead>
+    <tbody>
+      <tr><td>身份与授权</td><td>信任边界图、令牌验证、工具级策略、跨租户负向测试</td><td>安全 + 平台</td></tr>
+      <tr><td>数据治理</td><td>数据清单、分类分级、来源授权、保留删除、脱敏与跨境判断</td><td>数据 + 法务</td></tr>
+      <tr><td>模型与评测</td><td>模型卡、版本锁定、分层结果、Judge 校准、红队和已知限制</td><td>AI/ML Owner</td></tr>
+      <tr><td>可靠性</td><td>SLO、容量、降级、回滚、灾备、状态恢复、依赖故障演练</td><td>SRE/运维</td></tr>
+      <tr><td>人机协同</td><td>审批点、人工复核 SLA、纠错入口、争议升级、责任可追踪</td><td>业务 Owner</td></tr>
+      <tr><td>经济性</td><td>单位任务成本、预算阈值、缓存/路由策略、异常消耗告警</td><td>FinOps + 产品</td></tr>
+      <tr><td>变更与运营</td><td>发布记录、灰度、培训、支持、采用看板、版本退出计划</td><td>交付 + 业务</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="china">
+  <span class="section-no">07 · CHINA LOCALIZATION</span>
+  <h2 class="section-title">中国落地不是“全部私有化”，而是部署、数据、行业和采购约束的组合决策</h2>
+  <p class="section-intro">应先判断服务对象、数据类型、传播范围、跨境路径、行业监管和客户控制能力，再选择云 API、专属云、私有部署或隔离网。以下法规基线截至 <strong>2026 年 8 月 18 日</strong>，项目仍需法务与行业合规逐项确认。</p>
+
+  <h3 class="subhead">四种部署模式</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>模式</th><th>适用条件</th><th>优势</th><th>主要风险/代价</th><th>FDE 必做</th></tr></thead>
+    <tbody>
+      <tr><td>公有云模型 API</td><td>低敏或已脱敏数据；快速试验；供应商条款可接受</td><td>速度快、模型更新快、初始投入低</td><td>数据边界、跨境、供应商锁定、成本波动</td><td>数据最小化、区域与保留确认、出口过滤、模型路由与退出方案</td></tr>
+      <tr><td>境内专属 VPC / 托管</td><td>需网络与数据隔离，但接受云托管</td><td>兼顾速度、运维和企业控制</td><td>共享责任误解、平台依赖、专属成本</td><td>责任矩阵、私网链路、KMS/日志、渗透与灾备证据</td></tr>
+      <tr><td>客户私有化部署</td><td>高敏数据、强定制、客户具备平台运维能力</td><td>数据与变更控制强</td><td>硬件、版本、补丁、模型迭代和人才成本高</td><td>硬件/驱动/框架矩阵、制品签名、离线升级、容量和运维培训</td></tr>
+      <tr><td>物理隔离 / 隔离网</td><td>明确安全政策或特定高敏场景要求</td><td>外联面最小</td><td>制品供应链、漏洞更新、可观测、模型与知识更新困难</td><td>离线 SBOM、恶意代码检查、介质双向流程、补丁 SLA、降级和演练</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="subhead">中国合规触发矩阵</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>触发问题</th><th>重点制度</th><th>落地动作</th><th>常见误区</th></tr></thead>
+    <tbody>
+      <tr><td>是否处理个人信息/敏感个人信息？</td><td>《个人信息保护法》及配套规则</td><td>合法性基础、告知/同意或其他依据、最小必要、影响评估、委托处理条款、主体权利</td><td>“内部系统”不等于豁免；日志和提示词也可能包含个人信息</td></tr>
+      <tr><td>是否处理重要数据、网络数据或关基场景？</td><td>《数据安全法》《网络数据安全管理条例》、修订后的《网络安全法》</td><td>分类分级、访问控制、事件处置、供应链与网络安全义务；按主体和行业确认适用</td><td>把等保测评等同于全部数据与 AI 合规</td></tr>
+      <tr><td>是否面向境内公众提供生成式 AI 服务？</td><td>《生成式人工智能服务管理暂行办法》</td><td>判断适用范围；训练数据、内容治理、个人信息、投诉机制、安全评估/备案触发项</td><td>把所有企业内部 Copilot 一概按公众服务备案，或反过来一概认为不适用</td></tr>
+      <tr><td>是否发布/传播 AI 生成合成内容？</td><td>《人工智能生成合成内容标识办法》及 GB 45438—2025</td><td>显式/隐式标识、元数据、用户协议、传播平台协同；自 2025-09-01 施行</td><td>只在界面写“AI 生成”而忽略文件元数据与传播链路</td></tr>
+      <tr><td>数据是否出境或可被境外访问？</td><td>数据出境安全评估、标准合同、认证与《促进和规范数据跨境流动规定》</td><td>数据地图、出境场景、数量/敏感性、接收方、适用路径和豁免判断</td><td>仅以服务器所在地判断；远程运维和日志回传也可能形成跨境</td></tr>
+      <tr><td>是否属于金融、医疗、汽车、政务等行业？</td><td>行业监管、数据规则、专业责任与采购规范</td><td>建立行业附加控制，明确人类专业判断、记录留存和模型用途边界</td><td>用通用 AI 安全清单替代行业监管要求</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout warn"><strong>非强制性与强制性要分开：</strong>《人工智能安全治理框架 2.0》可用作治理参考，但不是与法律同等级的强制义务；企业内部制度也不能直接冒充监管要求。</div>
+
+
+
+  <h3 class="subhead" id="industry-packs">行业控制包：金融、医疗与政务</h3>
+  <div class="callout"><strong>放行原则：</strong>以下不是通用“合规结论”，而是 FDE 必须提交的行业适用性问题和技术证据。表中列出的是责任职能，不是假定客户存在固定职位。项目启动时，Sponsor 必须把每项责任职能映射到具名人员、正式岗位和风险接受权限，并写入 Control Accountability Register。</div>
+  <div class="callout warn"><strong>叠加适用原则：</strong>通用合规触发矩阵与行业控制包是 AND 关系，不是二选一。每条数据流、模型用途和输出路径都应分别判断个人信息、重要数据、数据跨境、内容标识及行业专门控制。所有被触发的控制必须分别形成责任主体、技术措施与验收证据。同一控制目标存在不同强度要求时可从严执行；控制目标不同、要求冲突或无法同时满足时，不得由 FDE 自行取舍，应交由具备授权的法务或行业合规责任主体书面裁定。</div>
+  <div class="table-wrap"><table class="control-map">
+    <thead><tr><th>行业场景</th><th>必须完成的通用判断</th><th>条件性触发</th><th>行业附加控制</th></tr></thead>
+    <tbody>
+      <tr><td>金融</td><td>逐数据流判断 <code>CN-PI-01</code>、<code>CN-DATA-01</code>；不得因“机构客户”或“内部使用”跳过</td><td>境外端点/支持访问触发 <code>CN-XB-01</code>；对外生成传播触发 <code>CN-MARK-01</code></td><td>征信、授信、适当性、反洗钱、消费者保护和模型风险</td></tr>
+      <tr><td>医疗</td><td>逐字段判断个人信息和医疗健康敏感个人信息；建立用途、来源和访问边界</td><td>跨境科研/远程支持、患者端传播、医疗器械预期用途分别触发附加路径</td><td><code>MED-HITL-01</code>、医疗器械、电子病历、临床质量和患者安全</td></tr>
+      <tr><td>政务与国资</td><td>完成系统边界、数据分类分级、个人信息、重要数据及共享依据判断</td><td>等保定级变化、<code>GOV-CRYPTO-01</code> 密评适用性、跨境、涉密/工作秘密分别判断</td><td><code>GOV-MLPS-01</code>、密码应用、政务数据共享、行政程序和公共服务责任</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small"><strong>三态记录：</strong><em>Required</em> 表示已确认适用；<em>Conditional</em> 表示必须完成触发条件判断；<em>N/A with rationale</em> 表示不适用且必须记录依据。“尚未评估”不得被记为 N/A。</p>
+  <div class="table-wrap"><table><thead><tr><th>责任登记字段</th><th>要求</th></tr></thead><tbody><tr><td>Owning Function</td><td>实际承担该控制的部门或委员会，而不是模板职位名称</td></tr><tr><td>Accountable Person</td><td>姓名、正式职务、授权依据和可接受的风险范围</td></tr><tr><td>Delegated Approver</td><td>允许代签的人员、条件和有效期</td></tr><tr><td>Decision SLA</td><td>材料齐备后应在多长时间内批准、驳回或升级</td></tr><tr><td>Backup & Escalation</td><td>人员缺席、组织无对应角色或跨部门争议时的升级路径</td></tr><tr><td>Appointment Evidence</td><td>项目章程、会议纪要、授权邮件或系统审批记录</td></tr></tbody></table></div>
+
+  <h4 class="minihead">7.4 金融行业控制包</h4>
+  <p class="small"><strong>叠加检查：</strong>先按数据流完成个人信息、数据分类分级、跨境和内容传播判断，再叠加征信、适当性、反洗钱等金融专门控制；行业属性不会自动替代通用控制。</p>
+  <p class="small">政策规划用于理解方向，不能替代许可与行为规则。《金融科技发展规划（2022—2025年）》规划期已结束；当前项目可参考《推动数字金融高质量发展行动方案》的政策方向，但生产 Gate 必须落到征信、适当性、反洗钱、消费者保护、数据和模型风险等具体制度。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>场景</th><th>必须先完成的业务定性</th><th>技术硬门</th><th>验收证据</th><th>建议责任职能（实际签署人由项目指定）</th></tr></thead>
+    <tbody>
+      <tr><td>征信与信用评价</td><td>区分机构内部授信/风控模型与向信息使用者提供信用评价的征信业务；确认个人征信许可、企业征信备案及数据来源要求是否触发</td><td>禁止 FDE 自行决定业务定性；输入来源授权、用途限制、特征血缘、模型版本、人工复核和拒绝/调整理由必须可追溯</td><td>业务法律定性意见、数据字典、特征血缘、模型卡、偏差测试、决策日志</td><td>信贷业务 + 法务合规 + 模型风险</td></tr>
+      <tr><td>授信、定价与额度</td><td>确认 AI 是建议、规则输入还是自动决定；识别重大决策与人工授权边界</td><td>不得绕过授信权限；规则和模型版本双重留痕；异常输入、数据缺失和模型不可用时安全降级</td><td>权限矩阵、决策回放、人工覆盖记录、拒绝测试、回滚演练</td><td>授信审批 + 风险管理 + 信息科技风险</td></tr>
+      <tr><td>理财/证券产品销售适当性</td><td>按产品类型确认适用的银行、证券基金、保险销售规则；确认投资者分类、产品风险评级和匹配责任主体</td><td>画像和产品评级必须带版本；不匹配拦截、主动购买例外、风险揭示和全流程记录不得由模型自由生成后直接生效</td><td>匹配规则、推荐理由、风险揭示、录音录像/日志关联、版本回放</td><td>销售管理 + 消保/合规 + 产品 Owner</td></tr>
+      <tr><td>反洗钱与可疑交易</td><td>明确 AI 仅提供线索、优先级或调查辅助，法定义务仍由金融机构承担</td><td>客户尽调、名单、规则、案例和人工调查链可审计；模型不得自行关闭高风险告警或阻断法定报告流程</td><td>告警召回、误报分层、人工调查记录、规则变更、报告链路演练</td><td>反洗钱负责人 + 业务运营 + 数据/模型风险</td></tr>
+      <tr><td>客服、营销与投诉</td><td>区分一般问答、个性化推荐、承诺性表述和投诉处理</td><td>费用、收益、风险和合同解释必须基于批准知识源；承诺性输出、投诉结论和权益处置设置人工门</td><td>知识版本、引用证据、敏感话术拦截、投诉升级和抽检结果</td><td>消费者保护 + 客服运营 + 法务合规</td></tr>
+    </tbody>
+  </table></div>
+
+  <h4 class="minihead">7.5 医疗行业控制包</h4>
+  <p class="small"><strong>叠加检查：</strong>医疗健康信息通常需要进入敏感个人信息判断，但是否适用某项控制仍应按具体字段、主体、用途和传播链记录，不得仅凭“院内系统”排除通用要求。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>用途分层</th><th>适用性判断</th><th>技术硬门</th><th>验收证据</th><th>建议责任职能（实际签署人由项目指定）</th></tr></thead>
+    <tbody>
+      <tr><td>行政、排班、编码和知识检索</td><td>通常不因使用 AI 自动成为医疗器械，但仍需判断患者数据、病历和医院内部制度</td><td>最小必要数据、权限隔离、引用来源、禁止把行政辅助结果伪装为临床结论</td><td>数据流、访问记录、知识来源、用途声明和用户界面检查</td><td>信息部门 + 数据/网安 + 业务科室</td></tr>
+      <tr><td>病历草稿与文书辅助</td><td>区分医生主导的草稿辅助与系统独立形成医疗判断；不能仅以“模型是否备案”作为合法性结论</td><td>医生最终确认签署；AI 生成来源和修改历史可追踪；不得自动补造未发生的症状、检查或医嘱</td><td>逐字段来源、修改轨迹、医生签署、事实一致性和敏感信息测试</td><td>医疗质量 + 病案管理 + 临床科室</td></tr>
+      <tr><td>辅助诊断、治疗或风险预测</td><td>根据预期用途、处理数据和对临床决策的影响判断医疗器械分类、注册及变更要求</td><td>注册/批准范围、适用人群、禁忌和性能边界不得被 Prompt 或配置扩展；高风险输出必须有独立临床复核</td><td>分类/注册材料、临床评价、分层性能、外部验证、更新影响分析</td><td>医疗器械合规 + 医疗质量 + 临床负责人</td></tr>
+      <tr><td>患者端咨询与随访</td><td>另行分析面向公众生成式 AI、互联网诊疗、健康科普与广告等规则</td><td>紧急症状升级、非诊断声明、人工/医疗机构转介、未成年人和敏感信息保护</td><td>红线问答集、升级成功率、人工接管、内容来源和投诉记录</td><td>医疗业务 + 法务合规 + 患者安全</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout warn"><strong>医疗器械边界看“预期用途”，不只看技术名称。</strong>同一模型用于排班摘要、病历草稿和辅助诊断，可能进入完全不同的控制路径。模型、算法或适用范围变更也必须触发注册影响和临床风险重新评估。</div>
+
+  <h4 class="minihead">7.6 政务与国资场景控制包</h4>
+  <p class="small"><strong>叠加检查：</strong>等保、密评、重要数据、个人信息与涉密管理是相互关联但不能彼此替代的判断路径；应在同一系统与数据流清单中交叉引用各自结论和证据。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>控制域</th><th>适用性问题</th><th>FDE 必须交付</th><th>禁止简化</th><th>建议责任职能（实际签署人由项目指定）</th></tr></thead>
+    <tbody>
+      <tr><td>网络安全等级保护</td><td>系统边界、定级对象、部署变化是否触发重新定级或测评</td><td>边界图、资产清单、身份权限、日志、漏洞和整改证据</td><td>不能用“已通过等保”替代数据、AI 和供应链治理</td><td>网安负责人 + 系统主管</td></tr>
+      <tr><td>密码应用安全性评估</td><td>根据系统性质、等级和是否属于相关重要网络与信息系统判断密评要求</td><td>密码应用方案、算法/产品清单、密钥生命周期、接口和评估整改证据</td><td>不能写成所有政务 AI 系统一律密评，也不能因使用 TLS 就宣布满足</td><td>密码管理责任人 + 网安</td></tr>
+      <tr><td>政务数据与重要数据</td><td>数据目录、共享依据、重要数据、个人信息和跨部门使用边界</td><td>数据地图、共享授权、字段级权限、脱敏、保留删除和出境判断</td><td>部门间可访问不等于可供模型训练或二次用途</td><td>数据主管 + 业务主管 + 法务</td></tr>
+      <tr><td>涉密与工作秘密</td><td>是否涉及国家秘密、工作秘密或明确禁止进入非涉密系统的信息</td><td>部署域、人员、介质、运维和输出边界证据</td><td>物理隔离不自动等于涉密合规；涉密场景必须进入专门制度</td><td>保密责任人 + 系统主管</td></tr>
+      <tr><td>行政决定与公共服务</td><td>AI 是材料辅助、风险提示还是直接影响公民权益的决定</td><td>规则依据、解释、人工复核、申诉纠错、无障碍和公平性测试</td><td>不得让模型替代法定授权主体或绕过行政程序</td><td>业务主管 + 法制审核 + 监督责任人</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="subhead" id="shared-responsibility">合规控制与共享责任矩阵</h3>
+  <p>“不构成法律意见”不等于只提示风险、不提供能力。每一项适用义务都应映射到产品功能、客户运营、下游依赖和可执行验收。</p>
+  <div class="table-wrap"><table class="control-map">
+    <thead><tr><th>Control ID</th><th>控制目标</th><th>乙方产品内建能力</th><th>甲方运营责任</th><th>验收测试</th></tr></thead>
+    <tbody>
+      <tr><td>CN-MARK-01</td><td>生成合成内容显式/隐式标识</td><td>针对声明支持的格式提供显式标识、隐式元数据写入/读取、策略配置、导出检查、审计日志和不支持格式的失败策略；提供标准条款映射与测试报告</td><td>完成场景适用性判断，启用正确策略，履行用户告知，并确保其控制的编辑、转码和传播链保留或重新施加标识</td><td>按支持格式建立测试向量；验证生成、导出、编辑、转码、读取和传播后的标识状态，任何能力声明限定到格式与版本</td></tr>
+      <tr><td>CN-PI-01</td><td>个人信息最小必要和可追踪处理</td><td>字段级访问、脱敏、保留删除、审计、模型输入过滤和数据主体请求接口</td><td>确定处理依据、告知/同意或其他合法性基础、委托处理安排和影响评估</td><td>数据流逐字段核对；越权、删除、导出、日志和提示词泄漏测试</td></tr>
+      <tr><td>CN-DATA-01</td><td>数据分类分级和重要数据判断可追溯</td><td>数据目录、字段标签、用途绑定、访问策略、保留删除和证据链接</td><td>确认分类分级规则、重要数据目录适用性、共享依据和责任主体</td><td>数据流与目录对账；标签变更审批；未分类字段、二次用途和越权共享测试</td></tr>
+      <tr><td>CN-XB-01</td><td>数据跨境路径受控</td><td>区域路由、境外端点阻断、日志和遥测位置配置、供应商清单及退出能力</td><td>完成出境场景、接收方、数量和适用路径判断，签署或申报所需文件</td><td>网络流量、DNS、遥测、支持访问和备份恢复的端到端验证</td></tr>
+      <tr><td>FIN-SUIT-01</td><td>金融产品适当性不被模型绕过</td><td>画像/评级版本、匹配规则、阻断、风险揭示、推荐理由和回放日志</td><td>制定适当性制度、产品分级和人工例外审批，承担销售责任</td><td>错配、过期画像、产品降级、主动购买和日志完整性测试</td></tr>
+      <tr><td>MED-HITL-01</td><td>高风险医疗输出强制人工复核</td><td>用途限制、医生确认、逐字段来源、修改历史、紧急升级和不可绕过的发布门</td><td>确定临床流程、授权医务人员、复核时限和患者沟通机制</td><td>绕过测试、异常输入、超时接管、签署责任和回滚演练</td></tr>
+      <tr><td>GOV-MLPS-01</td><td>系统边界、定级与安全控制变更保持一致</td><td>资产与边界清单、身份权限、日志、漏洞、供应链和整改证据接口</td><td>确定定级对象、组织定级/测评，并在架构或部署边界变化时重新判断</td><td>系统边界对账、控制继承验证、重大变更影响分析和整改闭环</td></tr>
+      <tr><td>GOV-CRYPTO-01</td><td>密码应用与密钥生命周期符合批准方案</td><td>支持的算法/产品清单、KMS/HSM 接口、密钥轮换、审计和离线更新能力</td><td>完成适用性和密码方案审批，组织密评及整改</td><td>密钥生成、存储、使用、轮换、吊销、灾备和人员权限测试</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="subhead">中国企业交付的“隐形系统”</h3>
+  <div class="grid-3">
+    <div class="card"><h3>采购与验收</h3><p>预算科目、招采方式、信创目录、合同里程碑、发票与验收材料会直接影响交付节奏。技术阶段门需与商务阶段门对齐。</p></div>
+    <div class="card"><h3>多中心治理</h3><p>业务、信息化、安全、数据、法务、采购、审计与集团条线可能各有否决权。必须建立决策日志和争议升级时限。</p></div>
+    <div class="card"><h3>驻场与知识转移</h3><p>门禁、远程连接、代码归属、人员替换、现场工时与外包边界需合同化；撤场前必须完成影子运行和反向演示。</p></div>
+  </div>
+</section>
+
+<section id="operating">
+  <span class="section-no">08 · SCALE OPERATING SYSTEM</span>
+  <h2 class="section-title">避免服务陷阱：三速操作系统</h2>
+  <p class="section-intro">规模化不是让更多 FDE 同时驻场，而是把客户证据转化为产品决策，并用可复用资产持续降低下一次部署的时间、风险和边际成本。</p>
+  <h3 class="subhead">跨客户传播循环：成功与失败都必须回流</h3>
+  <div class="formula"><strong>现场证据</strong> → 去标识化失效模式/高频需求 → 场景手册与 Productization RFC → 产品默认值、连接器、领域包、评测集 → 下一客户更快部署 → 新证据回流</div>
+  <div class="grid-3">
+    <div class="card compact"><h4>信任红利</h4><p>把已验证结果转化为客户内部案例、同角色用户证言和可审计演示；不得用未经授权的客户数据或品牌。</p></div>
+    <div class="card compact"><h4>组织政治</h4><p>扩展前重画组织与政治地图。新的部门意味着新的预算、否决权、绩效冲突和风险接受人。</p></div>
+    <div class="card compact"><h4>产品内传播</h4><p>优先用模板、共享工作流、协作审批、可解释结果和自助发现形成自然扩散，不用强制开账号制造虚假采用。</p></div>
+  </div>
+  <div class="grid-3">
+    <div class="card info"><h3>客户速度</h3><p><strong>天—周</strong>：围绕真实价值闭环快速试验、观察和修正。</p><ul class="check"><li>Feature flag 与安全沙箱</li><li>每日证据记录</li><li>快速人工兜底</li></ul></div>
+    <div class="card warn"><h3>产品速度</h3><p><strong>周—月</strong>：评估复用性、架构债务、版本兼容和平台路线。</p><ul class="check"><li>Productization RFC</li><li>复用优先级与 SLA</li><li>拒绝客户永久分叉</li></ul></div>
+    <div class="card good"><h3>治理速度</h3><p><strong>里程碑—季度</strong>：审视组合经济性、风险、续约、行业扩张和人才能力。</p><ul class="check"><li>项目组合评审</li><li>资产复用率</li><li>停做与撤场决策</li></ul></div>
+  </div>
+  <h3 class="subhead">真正可用的规模化指标</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>指标</th><th>定义</th><th>好信号</th><th>坏信号</th></tr></thead>
+    <tbody>
+      <tr><td>Time-to-First-Value</td><td>从授权启动到首个真实用户获得可验证价值</td><td>在相似部署中持续下降</td><td>Demo 很快，真实数据接入长期停滞</td></tr>
+      <tr><td>Replication Time</td><td>同类能力在第二客户/部门上线所需时间</td><td>无需核心代码分叉即可缩短</td><td>每次都由原 FDE 手工救火</td></tr>
+      <tr><td>Reusable Delivery Share</td><td>由标准产品、配置、连接器和领域包完成的工作占比</td><td>随部署增加而上升</td><td>复用只存在于汇报，不反映在工时和 COGS</td></tr>
+      <tr><td>Adoption Depth</td><td>活跃用户、关键任务占比、制度嵌入和重复使用</td><td>从试用走向关键流程</td><td>账号很多但任务量与业务指标不变</td></tr>
+      <tr><td>FDE Dependency Index</td><td>没有原驻场人员时系统可运行、可变更、可恢复的程度</td><td>逐阶段下降</td><td>撤场后无人敢发布或处理异常</td></tr>
+      <tr><td>Contribution Margin</td><td>收入减完整增量交付 COGS</td><td>同类项目逐步改善</td><td>合同额增长但支持、算力和定制成本更快增长</td></tr>
+    </tbody>
+  </table></div>
+
+
+  <h3 class="subhead" id="scale-metrics">规模化指标字典：公式、埋点与验收</h3>
+  <div class="callout warn"><strong>不建议用代码行数衡量复用。</strong>配置行、代码行、低代码组件和生成代码的工作量不可比，且容易被拆行、代码生成或文件格式操纵。正式指标应以经批准的工作包基线、实际工时、部署周期、资产版本和已兑现节省为主。</div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>指标</th><th>推荐公式</th><th>数据源</th><th>验收与防作弊</th></tr></thead>
+    <tbody>
+      <tr><td><strong>客户专有工作占比 CSER</strong></td><td><code>客户专有适配工时 ÷ 总交付工时</code></td><td>项目工作项、工时、代码/配置评审标签</td><td>工作项必须在开始前标为标准产品、标准配置、可复用扩展、客户专有、返工或运营支持；事后改标签需审批</td></tr>
+      <tr><td><strong>可复用交付占比 RDS</strong></td><td><code>Σ（工作包基准工时 × 可复用完成比例）÷ Σ工作包基准工时</code></td><td>范围 WBS、历史基线、资产引用和部署清单</td><td>使用批准的基准工时作为权重，避免团队通过少报实际工时或增加代码行数美化指标</td></tr>
+      <tr><td><strong>复制周期下降率 RTR</strong></td><td><code>1 − 本次同范围部署周期 ÷ 同类首批部署基准周期</code></td><td>阶段门时间戳、客户等待和供应商工程时间</td><td>分别报告客户等待、采购安全审批、数据准备和供应商工程时间；范围、数据源数量和风险等级需归一化</td></tr>
+      <tr><td><strong>复用杠杆 RL</strong></td><td><code>（归一化基线工时 − 本次实际工时）÷ 本次实际工时</code></td><td>同类项目历史中位数、实际工时、范围因子</td><td>不允许销售估计替代历史基线；首次部署没有可比基线时只记录、不评分</td></tr>
+      <tr><td><strong>采用深度 AD</strong></td><td><code>AI 完成的合格关键任务数 ÷ 符合条件的关键任务总数</code></td><td>业务事件、任务日志、用户角色和人工回退</td><td>账号登录不算采用；必须由可交付的业务任务定义分母，并排除测试、培训和重复重试</td></tr>
+      <tr><td><strong>FDE 依赖指数 FDI</strong></td><td><code>35%×供应商运行任务 + 25%×供应商专属变更 + 25%×供应商处理事故 + 15%×无 Runbook 任务</code></td><td>Runbook 演练、发布记录、事故系统、权限与人员记录</td><td>四项均按关键任务占比折算为 0–100；通过客户反向演示和无原 FDE 参与演练验证，越低越好</td></tr>
+      <tr><td><strong>资产兑现率 AIR</strong></td><td><code>实际累计节省人天 ÷ RFC 预测累计节省人天</code></td><td>Productization RFC、后续部署实际工时</td><td>预测必须带项目数、时间窗口、置信度和维护成本；只创建资产但未被后续部署使用，不计收益</td></tr>
+    </tbody>
+  </table></div>
+
+  <h4 class="minihead">Productization RFC 收益计算器</h4>
+  <div class="controls" id="scale-controls">
+    <label>产品化一次性投入<input id="s-invest" type="number" min="0" max="100000" step="1" value="40"><span class="small">人天</span></label>
+    <label>未来 12 个月同类部署数<input id="s-projects" type="number" min="0" max="10000" step="1" value="6"></label>
+    <label>每次部署预计节省<input id="s-save" type="number" min="0" max="10000" step="1" value="12"><span class="small">人天</span></label>
+    <label>预测置信度<input id="s-confidence" type="number" min="0" max="100" step="5" value="70"><span class="small">%</span></label>
+    <label>12 个月维护与迁移成本<input id="s-maint" type="number" min="0" max="100000" step="1" value="10"><span class="small">人天</span></label>
+    <label>已兑现累计节省<input id="s-realized" type="number" min="0" max="100000" step="1" value="0"><span class="small">人天；上线后回填</span></label>
+  </div>
+  <div class="result-strip">
+    <div class="metric"><span>盈亏平衡部署数</span><strong id="s-breakeven">—</strong></div>
+    <div class="metric"><span>置信调整后净节省</span><strong id="s-net">—</strong></div>
+    <div class="metric"><span>预测资产回报</span><strong id="s-return">—</strong></div>
+    <div class="metric"><span>资产兑现率</span><strong id="s-arr">—</strong></div>
+  </div>
+  <p class="small">决策规则示例：置信调整后的 12 个月净节省必须为正，且盈亏平衡部署数不高于可验证的同类机会数；战略平台投入可例外，但必须由产品负责人记录非财务理由和复核日期。</p>
+
+  <h4 class="minihead">最小埋点事件模型</h4>
+  <div class="code schema">project_id · deployment_id · work_item_id · asset_id · asset_version
+work_type: standard_product | standard_config | reusable_extension | customer_specific | rework | operations
+person_hours · baseline_hours · scope_unit · customer_wait_hours · engineering_hours
+estimated_saved_hours · realized_saved_hours · eligible_task_count · completed_task_count
+evidence_link · owner · recorded_at · approved_by</div>
+  <div class="callout"><strong>数据治理：</strong>指标数据来自项目系统、Git/CI、部署流水线、事故系统、产品遥测和反向演示记录。每月由交付 Owner 生成，产品与 FinOps 抽查，季度在项目组合评审中对 RFC 预测和真实兑现进行对账。</div>
+
+  <h3 class="subhead">商业与客户健康指标：与交付效率配套阅读</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>指标</th><th>推荐定义</th><th>为什么重要</th><th>口径纪律</th></tr></thead>
+    <tbody>
+      <tr><td>TTV</td><td>从项目正式启动到目标用户首次完成可验证价值任务的时间</td><td>揭示采购、数据、集成、产品和采用的综合摩擦</td><td>同时报告客户等待时间与供应商工程时间</td></tr>
+      <tr><td>客户健康度</td><td>使用、价值、关系、商业与风险信号的组合评分</td><td>比单一登录量更早识别续约风险</td><td>权重应按场景校准；分数必须绑定干预动作和 Owner</td></tr>
+      <tr><td>NRR / GRR</td><td>NRR 含扩容与降级；GRR 不含扩容，只看存量保有</td><td>分别衡量扩展能力与基本留存质量</td><td>与客户数、合同类型和一次性服务收入分开披露</td></tr>
+      <tr><td>交付贡献毛利</td><td>客户收入减完整增量 COGS 后的比例</td><td>判断增长来自产品杠杆还是新增人力</td><td>必须纳入差旅、云/推理、支持、返工和客户特有开发</td></tr>
+      <tr><td>CAC 回收期</td><td>获客与售前/免费验证成本 ÷ 合同贡献毛利</td><td>检验灯塔客户和验证模式是否可持续</td><td>免费 PoV、渠道分成和高管售前投入不能隐去</td></tr>
+      <tr><td>LTV/CAC</td><td>风险调整后的客户终身贡献毛利 ÷ 完整 CAC</td><td>连接续约、扩展、交付成本和获客效率</td><td>不要用乐观续约年限和收入总额替代贡献毛利</td></tr>
+      <tr><td>支持者覆盖</td><td>客户内活跃 Champion/Sponsor 的数量、层级和职能分布</td><td>识别单点关系风险与内部传播能力</td><td>“通讯录人数”不算覆盖，必须有实际行为证据</td></tr>
+      <tr><td>团队续航</td><td>差旅、值班、事故负荷、倦怠和关键人员集中度</td><td>防止规模化建立在透支 FDE 身上</td><td>与人均收入、并发项目数和离职率联合分析</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">这些指标没有跨行业通用的单一“及格线”。应按合同结构、客户阶段、场景风险和平台成熟度建立本组织基线，并观察趋势、分布和相互约束。</p>
+</section>
+
+<section id="toolkit">
+  <span class="section-no">09 · DELIVERY TOOLKIT</span>
+  <h2 class="section-title">30 / 60 / 90 天参考节奏：按阶段门管理，不按日历假装确定性</h2>
+  <div class="tabs no-print" role="tablist">
+    <button class="tab active" data-tab="d30">0–30 天</button>
+    <button class="tab" data-tab="d60">31–60 天</button>
+    <button class="tab" data-tab="d90">61–90 天</button>
+    <button class="tab" data-tab="after">90 天后</button>
+  </div>
+  <div class="tab-panel active" id="d30"><div class="grid-3"><div class="card"><h3>目标</h3><p>完成 G0–G2：战场、基线与契约。</p></div><div class="card"><h3>证据</h3><p>Discovery Map、Evidence Ledger、数据样本、价值公式、RACI、PoV Charter。</p></div><div class="card"><h3>停止条件</h3><p>无 Sponsor、无可用数据、价值不可量化、定制超预算且无复用路径。</p></div></div></div>
+  <div class="tab-panel" id="d60"><div class="grid-3"><div class="card"><h3>目标</h3><p>完成 G3：真实用户、真实数据、真实权限下的 MVD。</p></div><div class="card"><h3>证据</h3><p>端到端任务、黄金集、失败清单、成本与延迟、用户重复使用、人工兜底。</p></div><div class="card"><h3>停止条件</h3><p>只能演示、无法嵌入流程；红线错误无法控制；使用者不愿改变工作方式。</p></div></div></div>
+  <div class="tab-panel" id="d90"><div class="grid-3"><div class="card"><h3>目标</h3><p>完成 G4–G5：生产门、采用和初步价值兑现。</p></div><div class="card"><h3>证据</h3><p>PRR、SLO、威胁模型、运行手册、培训、采用看板、Value Review。</p></div><div class="card"><h3>停止条件</h3><p>客户无运营 Owner；持续成本失控；风险接受人拒绝签署；收益口径无法对账。</p></div></div></div>
+  <div class="tab-panel" id="after"><div class="grid-3"><div class="card"><h3>目标</h3><p>完成 G6：复制测试、知识转移、产品化和撤场。</p></div><div class="card"><h3>证据</h3><p>Deployment Package、Productization RFC、反向演示、Closeout Review。</p></div><div class="card"><h3>继续条件</h3><p>若转入托管运营，必须重签服务范围、SLO、成本和责任，而不是默认无限驻场。</p></div></div></div>
+
+  <h3 class="subhead">九件套交付资产</h3>
+  <div class="grid-3">
+    <div class="card compact"><strong>01 · ICP Scorecard</strong><p>价值、数据、Sponsor、周期、复用、风险六维选战场。</p></div>
+    <div class="card compact"><strong>02 · Discovery Map</strong><p>用户、任务、系统、数据、例外、决策与痛点全景。</p></div>
+    <div class="card compact"><strong>03 · Evidence Ledger</strong><p>主张、证据、来源等级、Owner、日期与反证。</p></div>
+    <div class="card compact"><strong>04 · Success Plan</strong><p>基线、目标、指标、依赖、采用路径和收益兑现方式。</p></div>
+    <div class="card compact"><strong>05 · Eval & Red-Team Pack</strong><p>分层测试集、红线、Judge 校准、回归和生产反馈。</p></div>
+    <div class="card compact"><strong>06 · PRR</strong><p>安全、数据、可靠性、成本、人机协同和变更证据。</p></div>
+    <div class="card compact"><strong>07 · Productization RFC</strong><p>客户差异、复用频率、平台方案、债务、Owner 与 SLA。</p></div>
+    <div class="card compact"><strong>08 · Deployment Package</strong><p>版本、配置、连接器、SBOM、Runbook、评测和升级路径。</p></div>
+    <div class="card compact"><strong>09 · Closeout Review</strong><p>价值、未决风险、知识转移、责任接管和下一步决策。</p></div>
+  </div>
+</section>
+
+<section id="certification">
+  <span class="section-no">10 · CAPABILITY CERTIFICATION</span>
+  <h2 class="section-title">三级内部能力认证蓝图</h2>
+  <p class="section-intro">这是企业可采用的内部能力与授权体系，不是国家职业资格或外部行业认证。证书必须绑定真实实验与红线控制，不能只靠选择题。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>级别</th><th>能力范围</th><th>考核构成</th><th>通过标准</th><th>可承担</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Foundation</strong></td><td>FDE 生命周期、基本商业分析、AI/RAG/Agent 常识、数据安全、Evals 入门</td><td>知识测验 40% + 沙箱实验 60%</td><td>总分 ≥75；身份/越权/数据红线项必须全过</td><td>在指导下承担发现、原型和测试任务</td></tr>
+      <tr><td><strong>Professional</strong></td><td>独立完成 G0–G6、生产方案、风险调整 ROI、采用与知识转移</td><td>情景案例 25% + 生产级实验 45% + 交付档案答辩 30%</td><td>总分 ≥80；所有红线项通过；Rubric 各域不低于合格</td><td>负责中等复杂度部署与阶段门签报</td></tr>
+      <tr><td><strong>Lead</strong></td><td>组合治理、商业边界、跨部门升级、产品化、重大风险与人才培养</td><td>真实项目组合 40% + 架构/商业答辩 35% + 事故演练 25%</td><td>总分 ≥85；至少一项可验证复制成果；评委会一致通过红线</td><td>负责灯塔项目、复杂行业部署和 FDE Pod</td></tr>
+    </tbody>
+  </table></div>
+  <h3 class="subhead">统一评分 Rubric</h3>
+  <div class="grid-4">
+    <div class="card compact"><h4>价值与商业 20%</h4><p>基线、收益纪律、贡献毛利、范围控制。</p></div>
+    <div class="card compact"><h4>产品与架构 25%</h4><p>选型合理、可维护、复用、版本与退出。</p></div>
+    <div class="card compact"><h4>数据安全 25%</h4><p>身份、租户、数据、工具权限、威胁与证据。</p></div>
+    <div class="card compact"><h4>评测与可靠性 15%</h4><p>风险分层、红线、恢复、成本和监控。</p></div>
+    <div class="card compact"><h4>采用与变革 10%</h4><p>用户、流程、培训、支持和价值兑现。</p></div>
+    <div class="card compact"><h4>沟通与判断 5%</h4><p>证据透明、升级及时、能说“不”。</p></div>
+    <div class="card compact"><h4>复证周期</h4><p>建议 2 年；发生重大安全事故或长期脱离实践可提前复核。</p></div>
+    <div class="card compact"><h4>治理主体</h4><p>产品、交付、安全、业务四方评委；利益冲突回避。</p></div>
+  </div>
+</section>
+
+<section id="antipatterns">
+  <span class="section-no">11 · ANTIPATTERNS</span>
+  <h2 class="section-title">12 个高频反模式与纠偏</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>反模式</th><th>早期信号</th><th>纠偏动作</th></tr></thead>
+    <tbody>
+      <tr><td>Demo Theater</td><td>只用精选数据，无真实权限、异常和用户</td><td>强制 MVD：真实数据切片、真实任务、人工兜底、失败日志</td></tr>
+      <tr><td>Services Trap</td><td>每客户一套分叉，合同额增长但毛利下降</td><td>产品化预算、复用评审、定制上限、复制测试</td></tr>
+      <tr><td>Ontology Maximalism</td><td>简单检索先做数月建模</td><td>按决策树从最小必要层开始，验证跨流程复用后再升级</td></tr>
+      <tr><td>Agent Everywhere</td><td>确定流程也由模型自由规划</td><td>确定性骨架 + 受控判断节点 + 工具白名单 + 审批</td></tr>
+      <tr><td>Prompt Thrashing</td><td>不断改 Prompt，数据、工具和指标不变</td><td>错误分类；分别修数据、检索、工具、策略、模型和 UX</td></tr>
+      <tr><td>Judge Worship</td><td>LLM Judge 高分即宣布上线</td><td>专家校准、红线人工审查、分层失败分析、生产反馈</td></tr>
+      <tr><td>Identity by Argument</td><td>模型传 tenant/role，工具直接信任</td><td>可信身份上下文、最小权限、RLS、负向越权测试</td></tr>
+      <tr><td>Air-gap Theater</td><td>无外网但 U 盘、镜像、补丁和日志无治理</td><td>离线制品链、SBOM、介质流程、漏洞与升级 SLA</td></tr>
+      <tr><td>ROI Double Counting</td><td>人效、吞吐和收入对同一改善重复计入</td><td>收益树、重叠折减、贡献利润、财务 Owner 签字</td></tr>
+      <tr><td>Calendar Governance</td><td>到第 45 天自动上线或撤场</td><td>日期只触发评审；证据决定放行、修正或终止</td></tr>
+      <tr><td>Hero FDE</td><td>关键知识只在一人脑中，休假即停摆</td><td>双人覆盖、决策日志、Runbook、反向演示、演练</td></tr>
+      <tr><td>Compliance by Checklist</td><td>勾选模板后宣布“完全合规”</td><td>按数据流、主体、地域、行业和用途作适用性判断并留证</td></tr>
+    </tbody>
+  </table></div>
+  <h3 class="subhead">FDE 职业道德六条底线</h3>
+  <div class="grid-3">
+    <div class="card compact"><h4>客户数据主权</h4><p>默认最小权限、最小复制、最小保留；未经明确授权，不进入模型训练、案例、演示或其他客户环境。</p></div>
+    <div class="card compact"><h4>如实报告结果</h4><p>同步呈现失败、反证、置信区间和未实现收益；不把上线、相关性或精选样本包装成价值兑现。</p></div>
+    <div class="card compact"><h4>不制造依赖</h4><p>不得故意保留黑箱、专属账号或口头知识；交付目标包括客户可独立运行、变更和恢复。</p></div>
+    <div class="card compact"><h4>正视人员影响</h4><p>把岗位变化、技能迁移、申诉和人工覆盖纳入设计，不把被影响员工简单视为成本项或阻力。</p></div>
+    <div class="card compact"><h4>对不该做的事说不</h4><p>面对越权监控、来源不明数据、规避审批或高风险自动决策要求，必须拒绝、降级或升级处理。</p></div>
+    <div class="card compact"><h4>不透支行业信用</h4><p>明确能力边界、模型不确定性与责任归属；FDE 的一次夸大可能成为客户对整个 AI 行业的判断。</p></div>
+  </div>
+  <div class="callout warn"><strong>人在回路不是免责按钮。</strong>审批疲劳会使人工复核形式化；HITL 必须配合风险分层、可解释证据、合理频率、抽检和覆盖权限，而不是把所有责任推给最后一次点击。</div>
+</section>
+
+
+<section id="implementation">
+  <span class="section-no">12 · GOVERNANCE-TO-CODE BRIDGE</span>
+  <h2 class="section-title">技术实现映射：把治理控制落到接口、配置、数据库和测试证据</h2>
+  <p class="section-intro">生产级 FDE 系统必须把治理目标落实到身份上下文、接口契约、数据库策略、部署清单、评测流水线和运行证据。以下实施基线用于连接工程设计、生产就绪评审和责任签署。</p>
+
+  <div class="callout warn"><strong>生产化边界：</strong>内容标识必须覆盖生成、文件导出、下载、转码、编辑和传播链路；租户隔离必须由可信身份、授权策略、事务上下文和数据库 RLS 共同建立；容器编排本身不构成身份或数据安全边界。</div>
+
+  <h3 class="subhead">生产技术栈与最低控制要求</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>实施层</th><th>主要职责</th><th>最低生产要求</th><th>验收证据</th></tr></thead>
+    <tbody>
+      <tr><td>MCP 服务与工具层</td><td>工具注册、流程编排、数据访问和结构化输出</td><td>身份、授权、工具执行、审计和输出处理解耦；安全上下文由可信中间件注入，不得由模型参数提供</td><td>令牌验证、空上下文拒绝、越权工具调用、审计关联和输出策略测试</td></tr>
+      <tr><td>容器与部署层</td><td>组合模型服务、数据库、MCP 服务和依赖组件</td><td>固定镜像 digest，提供 SBOM、网络策略、密钥管理、容量基线、故障降级和回滚方案</td><td>制品哈希、漏洞报告、网络流量检查、容量测试和回滚演练</td></tr>
+      <tr><td>硬件与推理运行时</td><td>承载 GPU/NPU、驱动、固件、推理引擎、模型与量化方案</td><td>冻结硬件—驱动—固件—框架—模型—量化兼容矩阵，变更后重新验证</td><td>兼容矩阵、加载测试、性能基线、长稳测试和故障恢复记录</td></tr>
+      <tr><td>数据库与租户边界</td><td>保存业务对象、工作流状态、知识资产、指标和审计数据</td><td>可信事务上下文、FORCE RLS、最小权限运行角色、连接池隔离和不可篡改审计</td><td>跨租户负向矩阵、BYPASSRLS/SUPERUSER 检查、策略突变和连接池污染测试</td></tr>
+      <tr><td>Evals 与运行控制</td><td>管理 Veto Gate、任务质量、风险分层、人工复核和持续监控</td><td>安全不变量、负向覆盖、控制突变、风险阈值、生产熔断和恢复条件均可配置和追溯</td><td>评测集版本、统计脚本、突变结果、禁行日志、监控告警和残余风险记录</td></tr>
+      <tr><td>模型制品与离线导入</td><td>管理模型身份、分片、索引、Tokenizer、许可证和推理兼容性</td><td>使用分片感知 Manifest，逐文件哈希、来源和许可证记录，并完成格式打开与推理 Smoke Test</td><td>制品清单、哈希报告、分片一致性、恶意文件检查和模型身份记录</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="subhead">控制域—实现资产—验收证据</h3>
+  <div class="table-wrap"><table class="control-map">
+    <thead><tr><th>Control ID</th><th>目标实现链</th><th>实施入口</th><th>参考资产</th><th>生产验收证据</th></tr></thead>
+    <tbody>
+      <tr><td>AUTH-01</td><td>身份网关验证 → 不可变执行上下文 → 策略 → 工具</td><td>身份中间件 / MCP 服务层</td><td><a href="fde-reference/control-mapping.yaml">control-mapping.yaml</a> · <a href="fde-reference/evals/veto-policy.yaml">veto-policy.yaml</a></td><td>issuer/audience/scope、过期/撤销、空上下文拒绝、审计关联测试</td></tr>
+      <tr><td>TENANT-01</td><td>可信 tenant context → <code>SET LOCAL</code> → FORCE RLS → 最小权限角色</td><td>事务上下文 / PostgreSQL</td><td><a href="fde-reference/database/tenant_rls.sql">tenant_rls.sql</a></td><td>跨租户矩阵、连接池污染、BYPASSRLS/SUPERUSER 检查、策略突变测试</td></tr>
+      <tr><td>CN-MARK-01</td><td>生成 → 导出 → 转换 → 检查 → 传播</td><td>生成、导出与传播处理层</td><td><a href="fde-reference/marking/content-marking-contract.yaml">content-marking-contract.yaml</a></td><td>逐格式测试向量、显式/隐式检查、转码重标、不支持格式失败策略和日志</td></tr>
+      <tr><td>METRIC-01</td><td>项目/Git/CI/运行遥测 → 事件契约 → 指标库 → 季度对账</td><td>项目系统 / Git / CI / 运行遥测</td><td><a href="fde-reference/database/deployment_metrics.sql">deployment_metrics.sql</a> · <a href="fde-reference/metrics/deployment-event.schema.json">deployment-event.schema.json</a></td><td>Schema 校验、来源对账、标签变更审批、RFC 预测与实际节省</td></tr>
+      <tr><td>VETO-01</td><td>安全不变量 → 确定性阻断 → 负向/突变测试 → 监控和隔离</td><td>评测流水线 / 运行时策略</td><td><a href="fde-reference/evals/veto-policy.yaml">veto-policy.yaml</a></td><td>覆盖矩阵、突变被测试捕获、禁行结果日志、残余风险说明</td></tr>
+      <tr><td>DEPLOY-01</td><td>签名制品 → 镜像 digest → 兼容矩阵 → 容量/故障 → 发布批准</td><td>CI/CD / 制品仓 / 部署平台</td><td><a href="fde-reference/deployment/version-manifest.example.yaml">version-manifest.example.yaml</a></td><td>SBOM、镜像 digest、漏洞报告、容量测试和回滚演练</td></tr>
+      <tr><td>MODEL-01</td><td>来源清单 → 离线传输 → 全文件哈希 → 分片/索引一致性 → 加载测试</td><td>模型制品仓 / 离线导入流程</td><td><a href="fde-reference/deployment/model-manifest.schema.json">model-manifest.schema.json</a></td><td>模型身份、许可证、全部分片/索引/Tokenizer 哈希和推理 Smoke Test</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="subhead">MCP 版本基线</h3>
+  <div class="callout"><strong>双基线原则：</strong><em>规范参考基线</em>回答新设计应对齐哪个正式规范；<em>生产运行基线</em>回答具体环境已经锁定并验证了哪个版本。二者不能混为一谈。</div>
+  <p>截至 <strong>2026 年 8 月 18 日</strong>，MCP <strong>2026-07-28</strong> 已为官方最新 GA 规范，并作为新项目的规范参考基线。具体生产环境仍必须在 <code>version-manifest.example.yaml</code> 中锁定一个完成客户端、服务端、SDK、授权、安全与回退验证的单一版本。存量或隔离网环境可在迁移完成前继续使用其已验证版本，例如 2025-06-18 或 2025-11-25，但不得在同一部署中混用不同版本的协议语义。</p>
+  <div class="formula"><strong>版本选择：</strong>Reference Spec = Current GA；Production Spec = One pinned and validated version；Upgrade = Compatibility evidence + Security tests + Rollback drill + Approval</div>
+  <div class="formula"><strong>实施链：</strong>Control Objective → Interface Contract → Reference Configuration → Automated Negative/Mutation Tests → PRR Evidence → Named Accountable Person</div>
+
+  <h3 class="subhead">参考包目录</h3>
+  <div class="grid-3">
+    <div class="card compact"><h4>控制与 Evals</h4><p><a href="fde-reference/control-mapping.yaml">control-mapping.yaml</a><br><a href="fde-reference/evals/veto-policy.yaml">evals/veto-policy.yaml</a></p></div>
+    <div class="card compact"><h4>数据库与指标</h4><p><a href="fde-reference/database/tenant_rls.sql">database/tenant_rls.sql</a><br><a href="fde-reference/database/deployment_metrics.sql">database/deployment_metrics.sql</a><br><a href="fde-reference/metrics/deployment-event.schema.json">metrics/deployment-event.schema.json</a></p></div>
+    <div class="card compact"><h4>标识与部署</h4><p><a href="fde-reference/marking/content-marking-contract.yaml">marking/content-marking-contract.yaml</a><br><a href="fde-reference/deployment/version-manifest.example.yaml">deployment/version-manifest.example.yaml</a><br><a href="fde-reference/deployment/model-manifest.schema.json">deployment/model-manifest.schema.json</a></p></div>
+  </div>
+  <div class="callout"><strong>使用入口：</strong><a href="fde-reference/README.md">打开 FDE Technical Control Reference Pack README</a>。参考包是实施脚手架和控制契约，不是未经环境验证即可直接上线的完整应用。</div>
+</section>
+
+<section id="glossary">
+  <span class="section-no">13 · GLOSSARY</span>
+  <h2 class="section-title">术语与缩略语</h2>
+  <p class="section-intro">术语表采用本文语境定义，并标明常见误区。英文缩写在不同行业可能重名，项目章程和指标字典必须固定本项目口径。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>术语</th><th>英文全称</th><th>本文定义</th><th>使用边界 / 常见误区</th><th>对应章节</th></tr></thead>
+    <tbody>
+      <tr><td>FDE</td><td>Forward Deployed Engineer</td><td>在客户真实环境中对业务结果、生产交付和产品反馈闭环负责的工程角色</td><td>不是驻场外包、售前顾问或纯项目经理的新名称</td><td><a href="#role">角色</a></td></tr>
+      <tr><td>PSF</td><td>Problem–Solution Fit</td><td>具体问题与可交付方案在痛点、经济性、可行性和组织承诺上的契合</td><td>本文不采用 Product–Service Fit 的同名解释；不要与 PMF 混用</td><td><a href="#lifecycle">阶段门</a></td></tr>
+      <tr><td>PMF</td><td>Product–Market Fit</td><td>产品能力与可重复市场需求的契合</td><td>单个客户成功只证明 PSF，不自动证明 PMF</td><td><a href="#operating">规模化</a></td></tr>
+      <tr><td>ICP</td><td>Ideal Customer Profile</td><td>最适合当前产品与交付能力的客户画像</td><td>不只看行业和规模，还要看数据、决策链、痛点和复制性</td><td><a href="#lifecycle">G0</a></td></tr>
+      <tr><td>Lighthouse Customer</td><td>灯塔客户</td><td>能共同验证价值并形成可信传播与复用资产的早期客户</td><td>不等于最大客户或最有名客户</td><td><a href="#lifecycle">G0</a></td></tr>
+      <tr><td>Sponsor</td><td>Executive Sponsor</td><td>拥有预算、优先级和风险接受权的项目支持者</td><td>仅有口头支持、无决策权限不算 Sponsor</td><td><a href="#role">组织</a></td></tr>
+      <tr><td>Champion</td><td>Adoption Champion</td><td>推动真实使用、培训、反馈和组织扩散的客户内部支持者</td><td>不等于项目联络人；必须有可观察的推动行为</td><td><a href="#lifecycle">激活</a></td></tr>
+      <tr><td>Pod</td><td>Delivery Pod</td><td>围绕客户结果组织的跨职能小队</td><td>责任可协同但不可模糊最终 Owner</td><td><a href="#role">组织</a></td></tr>
+      <tr><td>PoC</td><td>Proof of Concept</td><td>验证某项技术是否可能成立</td><td>通常不证明生产价值、采用或经济性</td><td><a href="#lifecycle">阶段门</a></td></tr>
+      <tr><td>PoV</td><td>Proof of Value</td><td>在约定范围内验证业务价值、采用和交付可行性</td><td>必须有基线、成功标准、客户义务和停止条件</td><td><a href="#lifecycle">G2</a></td></tr>
+      <tr><td>MVD</td><td>Minimum Valuable Deployment</td><td>进入真实工作流的最小价值闭环</td><td>不是功能缩水 Demo；必须使用真实数据、用户和权限</td><td><a href="#lifecycle">G3</a></td></tr>
+      <tr><td>TTV</td><td>Time to Value</td><td>从正式启动到目标用户首次完成可验证价值任务的时间</td><td>不能只统计供应商编码时长</td><td><a href="#operating">指标</a></td></tr>
+      <tr><td>PRR</td><td>Production Readiness Review</td><td>生产就绪评审</td><td>不是一次会议；必须由安全、可靠性、成本和回滚证据支撑</td><td><a href="#evals">生产门</a></td></tr>
+      <tr><td>SLO / SLA</td><td>Service Level Objective / Agreement</td><td>内部服务目标 / 对外服务承诺</td><td>SLO 用于工程控制，SLA 涉及合同后果，二者不可互换</td><td><a href="#evals">运行</a></td></tr>
+      <tr><td>Evals</td><td>Evaluations</td><td>对任务质量、安全、控制有效性和运行表现的持续评测体系</td><td>不等于上线前跑一次准确率</td><td><a href="#evals">Evals</a></td></tr>
+      <tr><td>Golden Set</td><td>黄金评测集</td><td>经业务与风险方确认、具有版本的代表性任务与期望结果集合</td><td>必须覆盖难例、负例和高损失例，不能只含成功样本</td><td><a href="#evals">评测</a></td></tr>
+      <tr><td>Veto Gate</td><td>一票否决门</td><td>触发后必须停止发布或运行的风险门禁</td><td>不能被平均分、管理承诺或“先上线再观察”抵消</td><td><a href="#evals">风险门</a></td></tr>
+      <tr><td>Assurance Case</td><td>保障论证</td><td>用主张—证据—反证—残余风险结构说明系统为何可接受</td><td>不是免责声明或材料堆积</td><td><a href="#evals">放行证据</a></td></tr>
+      <tr><td>RAG</td><td>Retrieval-Augmented Generation</td><td>检索增强生成</td><td>解决上下文获取，不替代权限、事务、业务规则或事实责任</td><td><a href="#architecture">架构</a></td></tr>
+      <tr><td>Agent</td><td>AI Agent</td><td>围绕目标选择步骤、调用工具并维护状态的系统</td><td>高影响动作必须有权限、策略、审计和必要的人审</td><td><a href="#architecture">架构</a></td></tr>
+      <tr><td>MCP</td><td>Model Context Protocol</td><td>模型/Agent 与工具、资源交互的协议</td><td>协议本身不是租户隔离或安全边界</td><td><a href="#implementation">实现</a></td></tr>
+      <tr><td>Ontology</td><td>本体 / 业务对象语义层</td><td>定义对象、关系、动作、策略和业务语义</td><td>不是所有项目的前置条件，避免本体最大主义</td><td><a href="#architecture">架构</a></td></tr>
+      <tr><td>RLS</td><td>Row-Level Security</td><td>数据库行级安全策略</td><td>必须结合可信身份、事务上下文和最小权限角色</td><td><a href="#implementation">实现</a></td></tr>
+      <tr><td>HITL</td><td>Human in the Loop</td><td>人在关键决策、复核或接管环节参与</td><td>不是责任转移机制；须防审批疲劳</td><td><a href="#evals">风险控制</a></td></tr>
+      <tr><td>RACI</td><td>Responsible, Accountable, Consulted, Informed</td><td>责任分配矩阵</td><td>Accountable 必须唯一且具备实际授权</td><td><a href="#role">组织</a></td></tr>
+      <tr><td>RFC</td><td>Request for Comments</td><td>产品化、架构或重大变更提案</td><td>必须记录预期复用、成本、风险、Owner 和复盘时间</td><td><a href="#operating">产品化</a></td></tr>
+      <tr><td>NRR / GRR</td><td>Net / Gross Revenue Retention</td><td>净收入留存 / 毛收入留存</td><td>NRR 含扩容，GRR 不含；不要混入一次性项目收入</td><td><a href="#operating">商业指标</a></td></tr>
+      <tr><td>CAC / LTV</td><td>Customer Acquisition Cost / Lifetime Value</td><td>获客成本 / 客户终身价值</td><td>FDE 的免费验证和重售前投入必须计入 CAC；LTV 用贡献毛利而非收入</td><td><a href="#operating">商业指标</a></td></tr>
+      <tr><td>CSER</td><td>Customer-Specific Effort Ratio</td><td>客户专有适配工时占总交付工时的比例</td><td>越低通常越可复制，但不能以牺牲必要行业控制为代价</td><td><a href="#scale-metrics">规模指标</a></td></tr>
+      <tr><td>RDS</td><td>Reusable Delivery Share</td><td>按基准工时加权的可复用交付占比</td><td>不使用代码行数替代工作包价值</td><td><a href="#scale-metrics">规模指标</a></td></tr>
+      <tr><td>RTR / RL</td><td>Replication Time Reduction / Reuse Leverage</td><td>复制周期下降率 / 复用杠杆</td><td>比较前必须归一化范围、风险和客户等待</td><td><a href="#scale-metrics">规模指标</a></td></tr>
+      <tr><td>AD / FDI</td><td>Adoption Depth / FDE Dependency Index</td><td>采用深度 / FDE 依赖指数</td><td>登录不等于采用；FDI 越低越好</td><td><a href="#scale-metrics">规模指标</a></td></tr>
+      <tr><td>AIR</td><td>Asset Impact Realization</td><td>产品化资产实际兑现节省与 RFC 预测节省之比</td><td>特意不用 ARR，避免与 Annual Recurring Revenue 混淆</td><td><a href="#scale-metrics">规模指标</a></td></tr>
+      <tr><td>ARR</td><td>Annual Recurring Revenue</td><td>年度经常性收入</td><td>本文仅按 SaaS 通用含义使用，不再表示资产兑现率</td><td><a href="#economics">商业模型</a></td></tr>
+      <tr><td>SBOM</td><td>Software Bill of Materials</td><td>软件物料清单</td><td>需与制品签名、镜像 digest、漏洞和许可证证据配套</td><td><a href="#implementation">实现</a></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="sources">
+  <span class="section-no">14 · SOURCE LEDGER</span>
+  <h2 class="section-title">核心来源与适用边界</h2>
+  <p class="section-intro">以下资料用于支持技术规范、治理原则、行业适用性和公开实践。具体项目应固定所采用的规范版本，并定期复核法规、标准和外部依赖。链接核验日期为 2026-08-18。</p>
+  <h3 class="subhead">FDE Guidance Book 定向阅读</h3>
+  <div class="grid-3">
+    <div class="card compact"><h4>角色、发现与赢单</h4><p><a href="https://github.com/fantoagi/FDE-the-Guidance-Book-of-Forward-Deployed-Engineer/blob/main/01-%E7%AC%AC1%E7%AB%A0-FDE%E7%9A%84%E5%B4%9B%E8%B5%B7.md" target="_blank" rel="noopener">第 1 章：FDE 的崛起</a><br><a href="https://github.com/fantoagi/FDE-the-Guidance-Book-of-Forward-Deployed-Engineer/blob/main/02-%E7%AC%AC2%E7%AB%A0-%E8%A7%A3%E5%86%B3%E6%AD%A3%E7%A1%AE%E7%9A%84%E9%97%AE%E9%A2%98.md" target="_blank" rel="noopener">第 2 章：解决正确的问题</a><br><a href="https://github.com/fantoagi/FDE-the-Guidance-Book-of-Forward-Deployed-Engineer/blob/main/03-%E7%AC%AC3%E7%AB%A0-%E8%B5%A2%E5%BE%97%E5%AE%A2%E6%88%B7.md" target="_blank" rel="noopener">第 3 章：赢得客户</a></p></div>
+    <div class="card compact"><h4>激活、续约与扩展</h4><p><a href="https://github.com/fantoagi/FDE-the-Guidance-Book-of-Forward-Deployed-Engineer/blob/main/04-%E7%AC%AC4%E7%AB%A0-%E6%BF%80%E6%B4%BB%E9%83%A8%E7%BD%B2.md" target="_blank" rel="noopener">第 4 章：激活部署</a><br><a href="https://github.com/fantoagi/FDE-the-Guidance-Book-of-Forward-Deployed-Engineer/blob/main/05-%E7%AC%AC5%E7%AB%A0-%E5%AE%88%E4%BD%8F%E7%BB%AD%E7%BA%A6.md" target="_blank" rel="noopener">第 5 章：守住续约</a><br><a href="https://github.com/fantoagi/FDE-the-Guidance-Book-of-Forward-Deployed-Engineer/blob/main/06-%E7%AC%AC6%E7%AB%A0-%E6%89%A9%E5%A4%A7%E6%94%B6%E5%85%A5.md" target="_blank" rel="noopener">第 6 章：扩大收入</a></p></div>
+    <div class="card compact"><h4>复制、伦理与指标</h4><p><a href="https://github.com/fantoagi/FDE-the-Guidance-Book-of-Forward-Deployed-Engineer/blob/main/07-%E7%AC%AC7%E7%AB%A0-%E8%A7%84%E6%A8%A1%E5%8C%96%E5%A4%8D%E5%88%B6.md" target="_blank" rel="noopener">第 7 章：规模化复制</a><br><a href="https://github.com/fantoagi/FDE-the-Guidance-Book-of-Forward-Deployed-Engineer/blob/main/09-%E5%90%8E%E8%AE%B0-FDE%E7%9A%84%E8%81%8C%E4%B8%9A%E9%81%93%E5%BE%B7.md" target="_blank" rel="noopener">后记：职业道德</a><br><a href="https://github.com/fantoagi/FDE-the-Guidance-Book-of-Forward-Deployed-Engineer/blob/main/10-%E9%99%84%E5%BD%95A-FDE%E5%BA%94%E5%BD%93%E5%85%B3%E6%B3%A8%E7%9A%84%E5%B8%B8%E7%94%A8%E6%8C%87%E6%A0%87.md" target="_blank" rel="noopener">附录 A：常用指标</a><br><a href="https://github.com/fantoagi/FDE-the-Guidance-Book-of-Forward-Deployed-Engineer/blob/main/12-%E9%99%84%E5%BD%95C-%E5%85%A8%E4%B9%A6%E6%A1%88%E4%BE%8B%E7%B4%A2%E5%BC%95%E4%B8%8E%E8%B5%84%E6%96%99%E5%87%BA%E5%A4%84.md" target="_blank" rel="noopener">附录 C：案例与出处</a></p></div>
+  </div>
+  <div class="source-list">
+    <div class="source"><div class="source-id">S01</div><div><h4><span class="badge ev-d">D/B 混合</span> FDE Guidance Book</h4><p><a href="https://github.com/fantoagi/FDE-the-Guidance-Book-of-Forward-Deployed-Engineer" target="_blank" rel="noopener">用户提供的 GitHub Fork</a> · <a href="https://github.com/xdash/FDE-the-Guidance-Book-of-Forward-Deployed-Engineer" target="_blank" rel="noopener">上游仓库</a>。覆盖 FDE 角色、PSF、现场发现、灯塔客户、激活、续约、扩展、规模复制、职业道德与指标；用于综合方法论和案例索引，关键事实与监管结论仍回到对应一级资料核验。</p></div></div>
+    <div class="source"><div class="source-id">S02</div><div><h4><span class="badge ev-a">A</span> MCP 2025-06-18 版本化参考与存量实现基线</h4><p><a href="https://modelcontextprotocol.io/specification/2025-06-18/architecture/" target="_blank" rel="noopener">Architecture</a> · <a href="https://modelcontextprotocol.io/specification/2025-06-18/basic/transports" target="_blank" rel="noopener">Transports</a> · <a href="https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices" target="_blank" rel="noopener">Security Best Practices</a>。用于采用该规范版本的环境进行架构、传输和安全实现参考；新项目还应对照当前 GA 规范与所用 SDK 的兼容情况。</p></div></div>
+    <div class="source"><div class="source-id">S03</div><div><h4><span class="badge ev-b">B</span> Palantir Ontology 官方文档</h4><p><a href="https://www.palantir.com/docs/foundry/ontology/overview/" target="_blank" rel="noopener">Ontology overview</a>。用于说明对象、属性、关系、动作等产品概念；不用于证明所有企业项目都必须 Ontology-First。</p></div></div>
+    <div class="source"><div class="source-id">S04</div><div><h4><span class="badge ev-b">B</span> OpenAI 企业 Agent 与案例材料</h4><p><a href="https://openai.com/careers/forward-deployed-engineer-%28fde%29-sf-san-francisco/" target="_blank" rel="noopener">Forward Deployed Engineer role</a> · <a href="https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/" target="_blank" rel="noopener">A practical guide to building AI agents</a> · <a href="https://openai.com/index/morgan-stanley/" target="_blank" rel="noopener">Morgan Stanley customer story</a>。用于 FDE 的端到端部署、生产采用、工作流影响与产品反馈定位，以及 Agent 构成和企业采用案例；招聘说明和客户故事都不等于独立效果审计。</p></div></div>
+    <div class="source"><div class="source-id">S05</div><div><h4><span class="badge ev-b">B</span> Anthropic Agent 与 Evals 工程文章</h4><p><a href="https://www.anthropic.com/research/building-effective-agents" target="_blank" rel="noopener">Building effective agents</a> · <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents" target="_blank" rel="noopener">Demystifying evals for AI agents</a>。用于工作流/Agent 选择、评测定义、试验设计与 Judge 局限。</p></div></div>
+    <div class="source"><div class="source-id">S06</div><div><h4><span class="badge ev-a">A</span> NIST AI RMF 与生成式 AI Profile</h4><p><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener">AI RMF</a> · <a href="https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence" target="_blank" rel="noopener">NIST AI 600-1</a>。用于治理、测量、管理和生成式 AI 风险框架。</p></div></div>
+    <div class="source"><div class="source-id">S07</div><div><h4><span class="badge ev-a">A</span> 中国生成式 AI 与内容标识制度</h4><p><a href="https://www.cac.gov.cn/2023-07/13/c_1690898327029107.htm" target="_blank" rel="noopener">《生成式人工智能服务管理暂行办法》</a> · <a href="https://www.cac.gov.cn/2025-03/14/c_1743654684782215.htm" target="_blank" rel="noopener">《人工智能生成合成内容标识办法》</a> · <a href="https://www.sac.gov.cn/xw/bzhdt/art/2025/art_66d3395a81b8482b85642e871aae1cbe.html" target="_blank" rel="noopener">GB 45438—2025 发布说明</a>。</p></div></div>
+    <div class="source"><div class="source-id">S08</div><div><h4><span class="badge ev-a">A</span> 中国网络、数据与个人信息制度</h4><p><a href="https://www.gov.cn/zhengce/content/202409/content_6977766.htm" target="_blank" rel="noopener">《网络数据安全管理条例》</a> · <a href="https://www.gov.cn/xinwen/2021-08/20/content_5632486.htm" target="_blank" rel="noopener">《个人信息保护法》</a> · <a href="https://www.gov.cn/yaowen/liebiao/202510/content_7046052.htm" target="_blank" rel="noopener">2025 年修订《网络安全法》决定</a>（2026-01-01 施行）。</p></div></div>
+    <div class="source"><div class="source-id">S09</div><div><h4><span class="badge ev-a">A</span> 中国数据跨境规则</h4><p><a href="https://www.gov.cn/zhengce/zhengceku/202403/content_6940158.htm" target="_blank" rel="noopener">《促进和规范数据跨境流动规定》</a>。用于识别评估、标准合同、认证及特定豁免路径；项目需结合最新配套口径。</p></div></div>
+    <div class="source"><div class="source-id">S10</div><div><h4><span class="badge ev-c">指导性</span> 《人工智能安全治理框架》2.0</h4><p><a href="https://www.cac.gov.cn/2025-09/15/c_1759650040363142.htm" target="_blank" rel="noopener">国家互联网信息办公室发布页面</a>。用于风险分类和治理参考，不将其表述为与法律等同的强制义务。</p></div></div>
+    <div class="source"><div class="source-id">S11</div><div><h4><span class="badge ev-b">B</span> 中国 FDE 人才培养公开实践</h4><p><a href="https://www.sii.edu.cn/detail/540" target="_blank" rel="noopener">上海创智学院：FDE 人才培养项目启动（2025-04-18）</a>。用于说明本土人才培养探索，不据此推导统一职业标准。</p></div></div>
+    <div class="source"><div class="source-id">S12</div><div><h4><span class="badge ev-b">B</span> 中国行业 AI 部署案例</h4><p><a href="https://e.huawei.com/cn/case-studies/industries/healthcare/2025/ruijin-hospital-ruipath" target="_blank" rel="noopener">华为与瑞金医院 RuiPath 病理大模型案例</a>。用于观察医疗场景的联合工程与算力实践；属于当事方案例，不替代临床有效性独立审计。</p></div></div>
+
+    <div class="source"><div class="source-id">S13</div><div><h4><span class="badge ev-a">A</span> 数字金融政策方向</h4><p><a href="https://app.www.gov.cn/govdata/gov/202411/28/522210/article.html" target="_blank" rel="noopener">《推动数字金融高质量发展行动方案》发布信息</a>。用于理解至 2027 年的数字金融发展方向；政策行动方案不替代征信、适当性、反洗钱等具体业务规则。</p></div></div>
+    <div class="source"><div class="source-id">S14</div><div><h4><span class="badge ev-a">A</span> 《征信业务管理办法》</h4><p><a href="https://www.pbc.gov.cn/zhengwugongkai/attachDir/2025/11/2025111914572495786.pdf" target="_blank" rel="noopener">中国人民银行官方 PDF</a>。用于征信业务、信用信息、个人征信许可和企业征信备案等适用性分析；不能据此把所有机构内部信用模型自动定性为对外征信业务。</p></div></div>
+    <div class="source"><div class="source-id">S15</div><div><h4><span class="badge ev-a">A</span> 证券期货投资者适当性管理</h4><p><a href="https://neris.csrc.gov.cn/falvfagui/rdqsHeader/mainbody?navbarId=3&amp;secFutrsLawId=b139ee3b6fea460a818840e0a982cb98" target="_blank" rel="noopener">《证券期货投资者适当性管理办法》（2022 年修正）</a>。用于产品分级、投资者分类、匹配和留痕；银行理财、保险等业务还需适用相应监管规则。</p></div></div>
+    <div class="source"><div class="source-id">S16</div><div><h4><span class="badge ev-a">A</span> 新修订《反洗钱法》</h4><p><a href="https://www.npc.gov.cn/npc/c2/c30834/202411/t20241108_440887.html" target="_blank" rel="noopener">中国人民银行发布页面</a>。自 2025-01-01 施行；AI 可用于线索和调查辅助，但不能把金融机构的法定义务转移给模型或供应商。</p></div></div>
+    <div class="source"><div class="source-id">S17</div><div><h4><span class="badge ev-a">A</span> 人工智能医用软件分类指导</h4><p><a href="https://english.nmpa.gov.cn/2021-07/08/c_660267.htm" target="_blank" rel="noopener">NMPA: Guidelines for Classification and Definition of AI Medical Software Products</a>。用于根据预期用途、数据和临床决策影响判断医疗器械分类。</p></div></div>
+    <div class="source"><div class="source-id">S18</div><div><h4><span class="badge ev-a">A</span> 医疗器械软件注册审查</h4><p><a href="https://zwfw.nmpa.gov.cn/web/taskview/11100000MB0341032Y100207202300001" target="_blank" rel="noopener">国家药监局政务服务门户：医疗器械分类</a>。用于管理类别存疑的新产品分类界定和动态目录程序；注册及变更仍需结合适用指导原则。</p></div></div>
+    <div class="source"><div class="source-id">S19</div><div><h4><span class="badge ev-a">A</span> 《商用密码管理条例》</h4><p><a href="https://www.mee.gov.cn/zcwj/gwywj/202305/t20230529_1031579.shtml" target="_blank" rel="noopener">中国政府网</a>。用于重要网络与信息系统密码应用、检测认证和安全性评估的适用性分析。</p></div></div>
+    <div class="source"><div class="source-id">S20</div><div><h4><span class="badge ev-a">A</span> 《商用密码应用安全性评估管理办法》</h4><p><a href="https://www.oscca.gov.cn/sca/xxgk/2023-10/07/content_1061109.shtml" target="_blank" rel="noopener">国家密码管理局</a>。用于密评范围、程序和责任设计；不将“所有政务 AI 系统”一概表述为无条件密评。</p></div></div>
+
+    <div class="source"><div class="source-id">S21</div><div><h4><span class="badge ev-a">A</span> MCP 2026-07-28 当前 GA 规范</h4><p><a href="https://modelcontextprotocol.io/specification/latest" target="_blank" rel="noopener">MCP Specification: Latest</a> · <a href="https://blog.modelcontextprotocol.io/posts/2026-mcp-spec-release/" target="_blank" rel="noopener">2026 MCP Specification Release</a>。截至 2026-08-18，官方 latest 入口指向 2026-07-28，发布说明将其作为 GA 规范；生产部署仍需固定单一已验证版本并保留兼容、迁移和回退证据。</p></div></div>
+  </div>
+  <div class="callout"><strong>维护建议：</strong>建立机器可读 Evidence Ledger，每个重大数字至少记录“主张、来源、发布日期、访问日期、证据等级、适用范围、反证、Owner、下次复核日期”。技术规范按版本固定；法规至少每季度复核。</div>
+</section>
+
+<footer class="footer">
+  <p><strong>使用说明：</strong>本文中的方法、模板和示例用于项目实践与内部治理。企业应结合自身业务、数据、系统、合同和监管适用性完成正式决策与批准。</p>
+  <p>发布基线：2026-08-18 · 单文件 HTML · 可离线阅读与打印</p>
+</footer>
+</main>
+<script>
+function $(id){return document.getElementById(id)}
+function n(id){var v=parseFloat($(id).value);return Number.isFinite(v)?v:0}
+function money(v){return (Math.round(v*10)/10).toLocaleString('zh-CN')+' 万'}
+function pct(v){return (Math.round(v*10)/10)+'%'}
+function clamp(v,min,max){return Math.max(min,Math.min(max,v))}
+function calcCM(){
+  var revenue=n('cm-revenue');
+  var cogs=['cm-labor','cm-infra','cm-travel','cm-third','cm-ops','cm-custom','cm-risk'].reduce(function(s,id){return s+n(id)},0);
+  var profit=revenue-cogs;var margin=revenue>0?profit/revenue*100:0;var target=n('cm-target');
+  $('cm-cogs').textContent=money(cogs);$('cm-profit').textContent=money(profit);$('cm-margin').textContent=pct(margin);
+  $('cm-status').textContent=margin>=target?'达到目标':'需重构';$('cm-status').style.color=margin>=target?'#7ee0b0':'#ffb4a9';
+}
+function scenario(name,adoptDelta,realDelta,confDelta,rampDelta,costFactor){
+  var gross=(n('r-labor')+n('r-risk')+n('r-revenue'))*(1-n('r-overlap')/100);
+  var adoption=clamp(n('r-adoption')+adoptDelta,0,100)/100;
+  var realization=clamp(n('r-realization')+realDelta,0,100)/100;
+  var confidence=clamp(n('r-confidence')+confDelta,0,100)/100;
+  var ramp=clamp(n('r-ramp')+rampDelta,0,24);var years=Math.max(1,n('r-years'));var d=n('r-discount')/100;
+  var benefitPV=0,costPV=n('r-upfront')*costFactor;
+  for(var y=1;y<=years;y++){
+    var rampFactor=1;
+    if(y===1){rampFactor=ramp<=12?1-ramp/24:Math.max(0,(12-ramp/2)/12)}
+    var benefit=gross*adoption*realization*confidence*rampFactor;
+    benefitPV+=benefit/Math.pow(1+d,y);costPV+=(n('r-annual')*costFactor)/Math.pow(1+d,y);
+  }
+  var npv=benefitPV-costPV;var roi=costPV>0?npv/costPV*100:0;
+  return {name:name,b:benefitPV,c:costPV,npv:npv,roi:roi,ok:npv>0};
+}
+function calcROI(){
+  var rows=[scenario('审慎',-20,-15,-15,3,1.2),scenario('基准',0,0,0,0,1),scenario('进取',10,10,5,-2,.9)];
+  $('scenario-body').innerHTML=rows.map(function(x){return '<tr><td><strong>'+x.name+'</strong></td><td>'+money(x.b)+'</td><td>'+money(x.c)+'</td><td>'+money(x.npv)+'</td><td>'+pct(x.roi)+'</td><td><span class="badge '+(x.ok?'ev-a':'sev-high')+'">'+(x.ok?'正回报':'负回报')+'</span></td></tr>'}).join('');
+}
+
+function calcRisk(){
+  var k=Math.max(0,Math.floor(n('risk-errors'))), total=Math.max(1,Math.floor(n('risk-samples'))), conf=parseFloat($('risk-confidence').value)||.95, limit=n('risk-limit')/100;
+  if(k>total){k=total;$('risk-errors').value=String(total)}
+  var point=k/total, alpha=1-conf, upper;
+  if(k===0){upper=1-Math.pow(alpha,1/total)}else{
+    var z=conf===.90?1.282:(conf===.99?2.326:1.645), z2=z*z, denom=1+z2/total;
+    var center=(point+z2/(2*total))/denom;
+    var half=z*Math.sqrt(point*(1-point)/total+z2/(4*total*total))/denom;
+    upper=Math.min(1,center+half);
+  }
+  var required=limit>0&&limit<1?Math.ceil(Math.log(alpha)/Math.log(1-limit)):0;
+  $('risk-point').textContent=pct(point*100);$('risk-upper').textContent=pct(upper*100);
+  $('risk-required').textContent=required.toLocaleString('zh-CN')+' 条';
+  var ok=upper<=limit;$('risk-pass').textContent=ok?'通过统计门':'未通过';$('risk-pass').style.color=ok?'#7ee0b0':'#ffb4a9';
+}
+function calcScale(){
+  var invest=n('s-invest'), projects=n('s-projects'), save=n('s-save'), conf=n('s-confidence')/100, maint=n('s-maint'), realized=n('s-realized');
+  var adjustedPer=save*conf, cost=invest+maint, expected=projects*adjustedPer, net=expected-cost;
+  var breakeven=adjustedPer>0?Math.ceil(cost/adjustedPer):Infinity;
+  var ret=cost>0?net/cost*100:0, forecast=projects*save, arr=forecast>0?realized/forecast*100:0;
+  $('s-breakeven').textContent=Number.isFinite(breakeven)?breakeven+' 个':'不可计算';
+  $('s-net').textContent=(Math.round(net*10)/10)+' 人天';$('s-net').style.color=net>=0?'#7ee0b0':'#ffb4a9';
+  $('s-return').textContent=pct(ret);$('s-arr').textContent=realized>0?pct(arr):'待回填';
+}
+
+function calcArch(){
+  var data=$('a-data').value,action=$('a-action').value,obj=$('a-object').value,complex=$('a-complex').value,risk=$('a-risk').value;
+  var title='',desc='',stack='';
+  if(action==='no'&&data==='unstructured'&&obj==='low'){
+    title='可追溯 RAG';desc='先解决检索、引用、访问控制和答案校验，不为简单知识问答提前建设重型本体。';stack='Identity → ACL-aware Retrieval → Rerank → Answer with citations → Feedback';
+  }else if(action==='no'&&data==='structured'&&obj==='low'){
+    title='语义层 + 受控查询';desc='把指标与维度口径固化，再让模型生成受限查询；高风险报表保留审批与结果校验。';stack='Identity → Semantic metrics → Query policy → Warehouse → Result validation';
+  }else if(obj==='high'&&action==='yes'){
+    title='领域对象/本体 + 确定性工作流';desc='对象、关系、动作和权限需要跨场景复用。以确定性状态机承载高风险步骤，Agent 只处理开放判断。';stack='Identity → Domain objects → Policy → Durable workflow → Guarded tools → Audit';
+  }else if(complex==='high'){
+    title='耐久工作流 + 局部 Agent';desc='优先保证状态、超时、补偿、审批和恢复；仅在步骤无法预定义处使用模型规划。';stack='State machine → Human gates → Agent node → Idempotent tools → Recovery';
+  }else{
+    title='轻量工具调用工作流';desc='使用少量明确工具和结构化输出即可，不需要构建通用自治 Agent。';stack='Prompt/Router → Validated tool call → Policy check → Result → Audit';
+  }
+  if(risk==='high'){desc+=' 高错误成本场景必须增加人工授权、红线评测和可回滚执行。'}
+  $('a-title').textContent=title;$('a-desc').textContent=desc;$('a-stack').textContent=stack;
+}
+function toggleNav(){$('sidebar').classList.toggle('open')}
+document.querySelectorAll('input,select').forEach(function(el){el.addEventListener('input',function(){calcCM();calcROI();calcRisk();calcScale();calcArch()})});
+document.querySelectorAll('.tab').forEach(function(btn){btn.addEventListener('click',function(){document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('active')});document.querySelectorAll('.tab-panel').forEach(function(x){x.classList.remove('active')});btn.classList.add('active');$(btn.dataset.tab).classList.add('active')})});
+document.querySelectorAll('#toc a').forEach(function(a){a.addEventListener('click',function(){if(window.innerWidth<1050)$('sidebar').classList.remove('open')})});
+var sections=Array.from(document.querySelectorAll('section[id],div[id="verdict"]'));var links=Array.from(document.querySelectorAll('#toc a'));
+window.addEventListener('scroll',function(){var current='';sections.forEach(function(s){if(window.scrollY>=s.offsetTop-120)current=s.id});links.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+current)})},{passive:true});
+calcCM();calcROI();calcRisk();calcScale();calcArch();
+</script>
+</body>
+</html>
+
+

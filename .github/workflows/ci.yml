@@ -1,0 +1,21 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Build content (strict mode)
+        run: python scripts/build_content.py --strict
+      - name: Run content validation
+        run: python scripts/content_validation_test.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install npm dependencies
+        run: npm ci
+      - name: Run smoke test
+        run: node scripts/smoke_test.js

@@ -1,0 +1,2074 @@
+{
+  "schemaVersion": 2,
+  "updated": "2026-10-21",
+  "claims": [
+    {
+      "id": "CLM-S01-001",
+      "theme": "s01",
+      "text": "FDE 的核心边界不是驻场，而是对业务结果负责、能够影响产品，并把现场差异沉淀为可复用能力。",
+      "claimType": "定义与边界",
+      "status": "reviewed",
+      "confidence": "high",
+      "editorialConclusion": "将结果责任、产品改权、复用资产与可撤场性作为判断岗位是否属于 FDE 的四项主标准。",
+      "applicability": "复杂企业软件、数据与 AI 产品的一线部署团队；不适用于纯人力外包或标准化实施。",
+      "evidence": [
+        {
+          "source": "01",
+          "locator": "#/ch/01",
+          "supportType": "supports",
+          "note": "书稿给出 FDE 的职责、结果导向和跨职能定位。",
+          "sourceType": "book"
+        },
+        {
+          "source": "r02",
+          "locator": "#/ch/r02",
+          "supportType": "supports",
+          "note": "报告把前线学习与产品沉淀作为试金石。",
+          "sourceType": "research"
+        },
+        {
+          "source": "r14",
+          "locator": "#/ch/r14",
+          "supportType": "supports",
+          "note": "圆桌以产品改权和蒸馏能力区分 FDE 与传统交付岗位。",
+          "sourceType": "research"
+        },
+        {
+          "source": "ref-whatsnext-china-fde-2026-01",
+          "locator": "#/ch/ref-whatsnext-china-fde-2026-01",
+          "supportType": "limits",
+          "note": "中国访谈提醒：FDE 可能承担结果责任，却仍是乙方且没有业务调动权，需检查责任与授权是否匹配。",
+          "sourceType": "interview"
+        },
+        {
+          "source": "ref-sv101-fde-deployco-2026-01",
+          "locator": "#/ch/ref-sv101-fde-deployco-2026-01",
+          "supportType": "supports",
+          "note": "Cresta 团队负责人把 FDE 定义为部署结果与产品改进同时成立的双重责任。",
+          "sourceType": "interview"
+        },
+        {
+          "source": "ref-linkstart-fde-mini-cto-2026-01",
+          "locator": "#/ch/ref-linkstart-fde-mini-cto-2026-01",
+          "supportType": "supports",
+          "note": "圆桌把前线解释为获取真实上下文的入口，并要求部署经验回流平台，而非长期驻场。",
+          "sourceType": "interview"
+        },
+        {
+          "source": "ref-linkloud-talk-fde-china-us-2026-01",
+          "locator": "#/ch/ref-linkloud-talk-fde-china-us-2026-01",
+          "supportType": "supports",
+          "note": "访谈用开路与修路区分一次性交付和形成产品反馈、复用道路的 FDE 闭环。",
+          "sourceType": "interview"
+        },
+        {
+          "source": "ref-crossing-rollingai-fde-2026-01",
+          "locator": "#/ch/ref-crossing-rollingai-fde-2026-01",
+          "supportType": "limits",
+          "note": "访谈用业务融合、知识治理和系统对接补充撤场条件，但团队更常自称 Business Builder，且未证明跨客户产品回流，说明岗位名称与 FDE 完整闭环不能等同。",
+          "sourceType": "interview"
+        },
+        {
+          "source": "ref-hardhacker-fde-cse-2026-01",
+          "locator": "#/ch/ref-hardhacker-fde-cse-2026-01",
+          "supportType": "supports",
+          "note": "主播讨论将产品改权、复用资产、后续交付改善和明确交接作为 FDE 区别于传统定制交付的可验证闭环。",
+          "sourceType": "interview"
+        },
+        {
+          "source": "ref-aialchemy-opc-fde-2026-01",
+          "locator": "#/ch/ref-aialchemy-opc-fde-2026-01",
+          "supportType": "supports",
+          "note": "节目把 FDE 视为填补企业 AI 渗透缝隙的阶段性机制，补充了结果责任、产品回流与撤场之外的时间维度。",
+          "sourceType": "interview"
+        }
+      ],
+      "counterEvidence": [
+        {
+          "source": "01",
+          "locator": "#/ch/01",
+          "supportType": "contradicts",
+          "note": "书稿1.2节末尾自承：有风投机构考证，IT服务公司比Palantir更早做类似FDE的角色，FDE起源存在争议。"
+        },
+        {
+          "source": "ref-linkstart-fde-mini-cto-2026-01",
+          "locator": "#/ch/ref-linkstart-fde-mini-cto-2026-01",
+          "supportType": "limits",
+          "note": "圆桌明确\"驻场是例外\"，与书稿中部分表述暗示FDE需要长期驻场存在张力。"
+        }
+      ],
+      "owner": "站点编辑",
+      "reviewedAt": "2026-08-31",
+      "reviewDue": "2027-02-28",
+      "factStatus": "verified",
+      "sourceClaimLocation": "#/ch/01/1.3-什么是-FDE"
+    },
+    {
+      "id": "CLM-S02-001",
+      "theme": "s02",
+      "text": "真问题必须同时通过痛点、价值、可达性、组织承诺与可复用性验证，Demo 不能替代真实环境中的 MVD。",
+      "claimType": "方法判断",
+      "status": "reviewed",
+      "confidence": "high",
+      "editorialConclusion": "用五项资格检查决定是否投入，并在项目开始前写明数据不可达、无人负责和价值不足等停止条件。",
+      "applicability": "需要客户数据、系统集成和流程改变的 FDE 项目。",
+      "evidence": [
+        {
+          "source": "02",
+          "locator": "#/ch/02",
+          "supportType": "supports",
+          "note": "书稿用 MVD 把价值验证放入真实部署。",
+          "sourceType": "book"
+        },
+        {
+          "source": "r05",
+          "locator": "#/ch/r05",
+          "supportType": "supports",
+          "note": "报告区分能力演示与生产成熟度。",
+          "sourceType": "research"
+        },
+        {
+          "source": "r14",
+          "locator": "#/ch/r14",
+          "supportType": "supports",
+          "note": "圆桌强调组织、数据和现场约束带来的复杂度。",
+          "sourceType": "research"
+        },
+        {
+          "source": "ref-linkloud-tokyo-2026-01",
+          "locator": "#/ch/ref-linkloud-tokyo-2026-01",
+          "supportType": "supports",
+          "note": "东京沙龙以目标起点、真实工作流和单角色先行补充 MVD 的现场设计。",
+          "sourceType": "interview"
+        },
+        {
+          "source": "ref-whatsnext-china-fde-2026-01",
+          "locator": "#/ch/ref-whatsnext-china-fde-2026-01",
+          "supportType": "supports",
+          "note": "国企案例显示，没有业务入口和真实资料时，项目会退化为无法证明价值的想象 Demo。",
+          "sourceType": "interview"
+        },
+        {
+          "source": "ref-sv101-fde-deployco-2026-01",
+          "locator": "#/ch/ref-sv101-fde-deployco-2026-01",
+          "supportType": "supports",
+          "note": "访谈用高频、清晰、数据可用的场景资格和确定性／AI／人工拆分补充真问题验证。",
+          "sourceType": "interview"
+        },
+        {
+          "source": "ref-linkstart-fde-mini-cto-2026-01",
+          "locator": "#/ch/ref-linkstart-fde-mini-cto-2026-01",
+          "supportType": "supports",
+          "note": "嘉宾用任务触发、信息、判断者、执行系统、人工审批和成功结果拆解模糊需求。",
+          "sourceType": "interview"
+        },
+        {
+          "source": "ref-linkloud-talk-fde-china-us-2026-01",
+          "locator": "#/ch/ref-linkloud-talk-fde-china-us-2026-01",
+          "supportType": "supports",
+          "note": "真实语音、本地措辞和接口差异需要通过失败样本、评测和分层修复验证。",
+          "sourceType": "interview"
+        },
+        {
+          "source": "ref-crossing-rollingai-fde-2026-01",
+          "locator": "#/ch/ref-crossing-rollingai-fde-2026-01",
+          "supportType": "supports",
+          "note": "从一次性专家访谈转向持续 Shadowing、复盘和知识贡献激励，补充真实工作流与动态上下文验证。",
+          "sourceType": "interview"
+        },
+        {
+          "source": "ref-hardhacker-fde-cse-2026-01",
+          "locator": "#/ch/ref-hardhacker-fde-cse-2026-01",
+          "supportType": "supports",
+          "note": "讨论把 FDE 放在产品与场景均不确定的零到一阶段，要求共同定义可测业务目标，而不是只接收客户需求。",
+          "sourceType": "interview"
+        },
+        {
+          "source": "ref-aialchemy-opc-fde-2026-01",
+          "locator": "#/ch/ref-aialchemy-opc-fde-2026-01",
+          "supportType": "supports",
+          "note": "讨论把真实付费意愿、工作流和共同投入置于技能积累与工具建设之前，支持把客户支付与价值验证前置。",
+          "sourceType": "interview"
+        }
+      ],
+      "counterEvidence": [],
+      "owner": "站点编辑",
+      "reviewedAt": "2026-08-31",
+      "reviewDue": "2027-02-28",
+      "factStatus": "verified",
+      "sourceClaimLocation": "#/ch/02/2.5-用-最小可行部署-验证价值"
+    },
+    {
+      "id": "CLM-S03-001",
+      "theme": "s03",
+      "text": "灯塔客户的价值不在品牌最大，而在问题代表性、付费与执行能力、数据可达性及形成可验证案例的可能性。",
+      "claimType": "客户选择",
+      "status": "reviewed",
+      "confidence": "medium",
+      "editorialConclusion": "把问题代表性和客户执行能力放在品牌声量之前，并用验证契约明确成功、退出与扩展条件。",
+      "applicability": "早期产品、创新业务和需要以首批客户建立交付飞轮的团队。",
+      "evidence": [
+        {
+          "source": "03",
+          "locator": "#/ch/03",
+          "supportType": "supports",
+          "note": "书稿系统讨论灯塔客户筛选。",
+          "sourceType": "book"
+        },
+        {
+          "source": "r07",
+          "locator": "#/ch/r07",
+          "supportType": "supports",
+          "note": "报告给出重 FDE 场景适配边界。",
+          "sourceType": "research"
+        },
+        {
+          "source": "r14",
+          "locator": "#/ch/r14",
+          "supportType": "supports",
+          "note": "圆桌强调老板认知、付费和组织执行力。",
+          "sourceType": "research"
+        },
+        {
+          "source": "ref-linkloud-talk-fde-china-us-2026-01",
+          "locator": "#/ch/ref-linkloud-talk-fde-china-us-2026-01",
+          "supportType": "supports",
+          "note": "客户选择需同时考虑接口质量、产品就绪度、预计投入和战略价值。",
+          "sourceType": "interview"
+        },
+        {
+          "source": "ref-crossing-rollingai-fde-2026-01",
+          "locator": "#/ch/ref-crossing-rollingai-fde-2026-01",
+          "supportType": "supports",
+          "note": "客户若只想购买软件、不愿改变业务，或缺少稳定责任人与验收目标，即使合同较大也不构成匹配灯塔客户。",
+          "sourceType": "interview"
+        },
+        {
+          "source": "ref-hardhacker-fde-cse-2026-01",
+          "locator": "#/ch/ref-hardhacker-fde-cse-2026-01",
+          "supportType": "limits",
+          "note": "AI 热度和高层关注只能创造进入窗口，不能证明客户执行能力、数据可达性或灯塔价值。",
+          "sourceType": "interview"
+        },
+        {
+          "source": "ref-aialchemy-opc-fde-2026-01",
+          "locator": "#/ch/ref-aialchemy-opc-fde-2026-01",
+          "supportType": "supports",
+          "note": "节目指出外部团队可能因中立性和推进力获得企业入口，但站点将其转化为 Sponsor、业务 Owner 和治理参与的资格检查。",
+          "sourceType": "interview"
+        }
+      ],
+      "counterEvidence": [
+        {
+          "source": "ref-hardhacker-fde-cse-2026-01",
+          "locator": "#/ch/ref-hardhacker-fde-cse-2026-01",
+          "supportType": "limits",
+          "note": "AI热度和高层关注只能创造进入窗口，不能证明客户执行能力、数据可达性或灯塔价值。"
+        }
+      ],
+      "owner": "站点编辑",
+      "reviewedAt": "2026-08-31",
+      "reviewDue": "2027-02-28",
+      "factStatus": "partial",
+      "sourceClaimLocation": "#/ch/03/3.1-筛选你的灯塔客户"
+    },
+    {
+      "id": "CLM-S04-001",
+      "theme": "s04",
+      "text": "从 Demo 进入生产需要同时通过价值、质量、安全、集成、运维和组织采用，而不是只完成技术上线。",
+      "claimType": "阶段门",
+      "status": "reviewed",
+      "confidence": "high",
+      "editorialConclusion": "生产放行应采用多维证据包，任何安全红线、责任人缺失或无法回滚都应阻止上线。",
+      "applicability": "进入真实业务流程、接触企业数据或会产生自动化决策影响的部署。",
+      "evidence": [
+        {
+          "source": "04",
+          "locator": "#/ch/04",
+          "supportType": "supports",
+          "note": "书稿区分上线与真实激活。",
+          "sourceType": "book"
+        },
+        {
+          "source": "r05",
+          "locator": "#/ch/r05",
+          "supportType": "supports",
+          "note": "报告覆盖企业部署的多维约束。",
+          "sourceType": "research"
+        },
+        {
+          "source": "r14",
+          "locator": "#/ch/r14",
+          "supportType": "supports",
+          "note": "圆桌还原生产化复杂度。",
+          "sourceType": "research"
+        },
+        {
+          "source": "ref-linkloud-tokyo-2026-01",
+          "locator": "#/ch/ref-linkloud-tokyo-2026-01",
+          "supportType": "supports",
+          "note": "日本一线访谈把版权审批、Onboarding、内部 Owner 和客户接手纳入生产采用。",
+          "sourceType": "interview"
+        },
+        {
+          "source": "ref-whatsnext-china-fde-2026-01",
+          "locator": "#/ch/ref-whatsnext-china-fde-2026-01",
+          "supportType": "supports",
+          "note": "访谈把数据、规则输入、人工复核和概率模型边界带入高风险生产场景。",
+          "sourceType": "interview"
+        },
+        {
+          "source": "ref-sv101-fde-deployco-2026-01",
+          "locator": "#/ch/ref-sv101-fde-deployco-2026-01",
+          "supportType": "supports",
+          "note": "访谈提供分批上线、灰度、合同指标、知识转移和按条件撤场的生产化样本。",
+          "sourceType": "interview"
+        },
+        {
+          "source": "ref-linkloud-talk-fde-china-us-2026-01",
+          "locator": "#/ch/ref-linkloud-talk-fde-china-us-2026-01",
+          "supportType": "supports",
+          "note": "Cresta 样本在 Demo 后用限定场景和少量真实流量验证，再按指标扩大。",
+          "sourceType": "interview"
+        },
+        {
+          "source": "ref-crossing-rollingai-fde-2026-01",
+          "locator": "#/ch/ref-crossing-rollingai-fde-2026-01",
+          "supportType": "supports",
+          "note": "管理层预期、业务 Owner、IT 与治理责任以及组织激励共同决定生产采用；节目中的失败比例和绝对因果未被采纳。",
+          "sourceType": "interview"
+        },
+        {
+          "source": "ref-hardhacker-fde-cse-2026-01",
+          "locator": "#/ch/ref-hardhacker-fde-cse-2026-01",
+          "supportType": "supports",
+          "note": "材料中的调侃被编辑转化为生产门要求：数据用途、训练权限、脱敏、保留、删除、审计和知识产权必须事先授权。",
+          "sourceType": "interview"
+        },
+        {
+          "source": "ref-aialchemy-opc-fde-2026-01",
+          "locator": "#/ch/ref-aialchemy-opc-fde-2026-01",
+          "supportType": "supports",
+          "note": "上门安装和账号配置案例提醒生产化可能从基础采用开始，但需通过复用、自助和结果闭环避免退化为技术支持。",
+          "sourceType": "interview"
+        }
+      ],
+      "counterEvidence": [],
+      "owner": "站点编辑",
+      "reviewedAt": "2026-08-31",
+      "reviewDue": "2027-02-28",
+      "factStatus": "verified",
+      "sourceClaimLocation": "#/ch/04/4.1-上线不等于激活-企业部署的-首日魔咒"
+    },
+    {
+      "id": "CLM-S05-001",
+      "theme": "s05",
+      "text": "续约与扩展来自持续可见的业务价值和客户能力提升；若增长只能依赖增加交付人力，商业模型并未成立。",
+      "claimType": "商业判断",
+      "status": "reviewed",
+      "confidence": "medium",
+      "editorialConclusion": "用客户健康分、价值兑现记录和单位交付经济性共同决定续约与扩展。",
+      "applicability": "订阅制、平台型或希望 Land and Expand 的企业软件业务。",
+      "evidence": [
+        {
+          "source": "06",
+          "locator": "#/ch/06",
+          "supportType": "supports",
+          "note": "书稿强调价值度量支撑扩展。",
+          "sourceType": "book"
+        },
+        {
+          "source": "r07",
+          "locator": "#/ch/r07",
+          "supportType": "supports",
+          "note": "报告指出 FDE 模式的利润率约束。",
+          "sourceType": "research"
+        },
+        {
+          "source": "r14",
+          "locator": "#/ch/r14",
+          "supportType": "supports",
+          "note": "圆桌把蒸馏视为规模商业模式前提。",
+          "sourceType": "research"
+        },
+        {
+          "source": "ref-sv101-fde-deployco-2026-01",
+          "locator": "#/ch/ref-sv101-fde-deployco-2026-01",
+          "supportType": "supports",
+          "note": "访谈强调结果型价值、模型单位经济性和收入创造，不以 Token 用量或 FDE 工时替代价值。",
+          "sourceType": "interview"
+        },
+        {
+          "source": "ref-linkstart-fde-mini-cto-2026-01",
+          "locator": "#/ch/ref-linkstart-fde-mini-cto-2026-01",
+          "supportType": "limits",
+          "note": "圆桌提供多种收费信号，但结果付费比例和订阅接受度只是嘉宾客户样本，需分开核算和验证。",
+          "sourceType": "interview"
+        },
+        {
+          "source": "ref-linkloud-talk-fde-china-us-2026-01",
+          "locator": "#/ch/ref-linkloud-talk-fde-china-us-2026-01",
+          "supportType": "supports",
+          "note": "客户能够测试和完成低风险修改，可降低日常依赖并提高长期采用与扩展效率。",
+          "sourceType": "interview"
+        },
+        {
+          "source": "ref-crossing-rollingai-fde-2026-01",
+          "locator": "#/ch/ref-crossing-rollingai-fde-2026-01",
+          "supportType": "supports",
+          "note": "案例把价值从回复效率扩展到服务质量、续约、增购和员工角色变化，但效果数字仅作未核验样本。",
+          "sourceType": "interview"
+        },
+        {
+          "source": "ref-hardhacker-fde-cse-2026-01",
+          "locator": "#/ch/ref-hardhacker-fde-cse-2026-01",
+          "supportType": "supports",
+          "note": "成熟场景应由 CSE、客户或伙伴承接持续采用，FDE 只在出现新的高不确定问题时按条件召回。",
+          "sourceType": "interview"
+        },
+        {
+          "source": "ref-aialchemy-opc-fde-2026-01",
+          "locator": "#/ch/ref-aialchemy-opc-fde-2026-01",
+          "supportType": "supports",
+          "note": "节目提出稳定常规工作应由产品、客户自助、CSE 或伙伴吸收，FDE 在新行业和探索性问题出现时再被召回。",
+          "sourceType": "interview"
+        }
+      ],
+      "counterEvidence": [
+        {
+          "source": "08",
+          "locator": "#/ch/08",
+          "supportType": "contradicts",
+          "note": "Kuse.ai吴显昆明确质疑：\"FDE很难成为好的商业模式\"，人力成本高、规模化难，与续约扩展的乐观叙事存在张力。"
+        },
+        {
+          "source": "05",
+          "locator": "#/ch/05",
+          "supportType": "contradicts",
+          "note": "Gartner分析师Alex Coqueiro预测2028年前70%的企业将因供应商成本与技能空心化而弃用FDE类方案，这是对续约模式最直接的反证。注意：这是分析师个人观点，非Gartner官方预测报告。"
+        }
+      ],
+      "owner": "站点编辑",
+      "reviewedAt": "2026-08-31",
+      "reviewDue": "2027-02-28",
+      "factStatus": "partial",
+      "sourceClaimLocation": "#/ch/06/6.7-建立价值度量系统以小博大"
+    },
+    {
+      "id": "CLM-S06-001",
+      "theme": "s06",
+      "text": "复制的最小单位不是项目代码，而是经过复盘的产品能力、模板、连接器、评测集、打法手册和组织学习机制。",
+      "claimType": "产品化判断",
+      "status": "reviewed",
+      "confidence": "high",
+      "editorialConclusion": "每个项目必须登记可复用资产、进入产品 RFC，并用后续客户的交付缩短和质量提升验证是否真正完成蒸馏。",
+      "applicability": "希望从少量客户项目走向平台化和规模交付的团队。",
+      "evidence": [
+        {
+          "source": "07",
+          "locator": "#/ch/07",
+          "supportType": "supports",
+          "note": "书稿讨论交付经验的产品化。",
+          "sourceType": "book"
+        },
+        {
+          "source": "r02",
+          "locator": "#/ch/r02",
+          "supportType": "supports",
+          "note": "报告明确双向蒸馏机制。",
+          "sourceType": "research"
+        },
+        {
+          "source": "r14",
+          "locator": "#/ch/r14",
+          "supportType": "supports",
+          "note": "圆桌将蒸馏提升为商业模式分界。",
+          "sourceType": "research"
+        },
+        {
+          "source": "ref-linkloud-tokyo-2026-01",
+          "locator": "#/ch/ref-linkloud-tokyo-2026-01",
+          "supportType": "limits",
+          "note": "东京沙龙提醒过度标准化可能把学习成本转嫁给客户，产品化需保留有限工作流适配。",
+          "sourceType": "interview"
+        },
+        {
+          "source": "ref-sv101-fde-deployco-2026-01",
+          "locator": "#/ch/ref-sv101-fde-deployco-2026-01",
+          "supportType": "supports",
+          "note": "Cresta 将重复前线经验沉淀为 SDK、CLI、工具包和 Skill，为产品化资产层级提供实践样本。",
+          "sourceType": "interview"
+        },
+        {
+          "source": "ref-linkstart-fde-mini-cto-2026-01",
+          "locator": "#/ch/ref-linkstart-fde-mini-cto-2026-01",
+          "supportType": "supports",
+          "note": "单一交付不是好的 FDE；重复部署应进入 Agent、Skill、工具或平台，并经过产品主线判断。",
+          "sourceType": "interview"
+        },
+        {
+          "source": "ref-linkloud-talk-fde-china-us-2026-01",
+          "locator": "#/ch/ref-linkloud-talk-fde-china-us-2026-01",
+          "supportType": "supports",
+          "note": "访谈将复用具体化为通用组件、行业包和全客户共享产品能力三个层级。",
+          "sourceType": "interview"
+        },
+        {
+          "source": "ref-crossing-rollingai-fde-2026-01",
+          "locator": "#/ch/ref-crossing-rollingai-fde-2026-01",
+          "supportType": "limits",
+          "note": "门店上下文限制一刀切标准，但本站将强观点修正为标准保底、情境优化、偏离可审计且例外继续回流资产。",
+          "sourceType": "interview"
+        },
+        {
+          "source": "ref-hardhacker-fde-cse-2026-01",
+          "locator": "#/ch/ref-hardhacker-fde-cse-2026-01",
+          "supportType": "supports",
+          "note": "讨论提出探索—固化—扩散—再探索循环，用原厂 FDE 发现共性，再由产品、CSE 和伙伴复制成熟能力。",
+          "sourceType": "interview"
+        },
+        {
+          "source": "ref-aialchemy-opc-fde-2026-01",
+          "locator": "#/ch/ref-aialchemy-opc-fde-2026-01",
+          "supportType": "supports",
+          "note": "混合软件、Agent、胶水和云端交付物的讨论支持把现场经验沉淀为受控配置、工作流、工具和主产品能力。",
+          "sourceType": "interview"
+        }
+      ],
+      "counterEvidence": [
+        {
+          "source": "ref-crossing-rollingai-fde-2026-01",
+          "locator": "#/ch/ref-crossing-rollingai-fde-2026-01",
+          "supportType": "limits",
+          "note": "门店上下文限制一刀切标准，过度产品化可能把学习成本转嫁给客户，产品化需保留有限工作流适配。"
+        }
+      ],
+      "owner": "站点编辑",
+      "reviewedAt": "2026-08-31",
+      "reviewDue": "2027-02-28",
+      "factStatus": "verified",
+      "sourceClaimLocation": "#/ch/07/7.8-产品化的策划与打磨"
+    },
+    {
+      "id": "CLM-S07-001",
+      "theme": "s07",
+      "text": "FDE 组织必须同时管理客户结果、产品回流和交付经济性，单纯用工时或项目收入考核会把团队推向服务化。",
+      "claimType": "组织与考核",
+      "status": "reviewed",
+      "confidence": "medium",
+      "editorialConclusion": "采用客户结果、产品资产、交付效率和人才成长的组合指标，并让 FDE 与产品决策机制正式连接。",
+      "applicability": "建立或重构 FDE、解决方案工程、交付研发团队的组织负责人。",
+      "evidence": [
+        {
+          "source": "01",
+          "locator": "#/ch/01",
+          "supportType": "supports",
+          "note": "书稿给出人才特征与招聘方法。",
+          "sourceType": "book"
+        },
+        {
+          "source": "r08",
+          "locator": "#/ch/r08",
+          "supportType": "supports",
+          "note": "报告提出能力与结果导向的认证考核。",
+          "sourceType": "research"
+        },
+        {
+          "source": "r14",
+          "locator": "#/ch/r14",
+          "supportType": "supports",
+          "note": "圆桌提供真实招聘筛选经验。",
+          "sourceType": "research"
+        },
+        {
+          "source": "ref-whatsnext-china-fde-2026-01",
+          "locator": "#/ch/ref-whatsnext-china-fde-2026-01",
+          "supportType": "supports",
+          "note": "中国从业者经验排序强调沟通、行业经验和 AI 认知不能被纯技术栈遮蔽。",
+          "sourceType": "interview"
+        },
+        {
+          "source": "ref-sv101-fde-deployco-2026-01",
+          "locator": "#/ch/ref-sv101-fde-deployco-2026-01",
+          "supportType": "supports",
+          "note": "团队招聘同时考察 Agent 工程、客户沟通、判断力、韧性和端到端推动能力。",
+          "sourceType": "interview"
+        },
+        {
+          "source": "ref-linkstart-fde-mini-cto-2026-01",
+          "locator": "#/ch/ref-linkstart-fde-mini-cto-2026-01",
+          "supportType": "supports",
+          "note": "mini CTO 级结果责任若缺少客户访问、产品反馈、资源调动和相应激励，会造成角色过载。",
+          "sourceType": "interview"
+        },
+        {
+          "source": "ref-linkloud-talk-fde-china-us-2026-01",
+          "locator": "#/ch/ref-linkloud-talk-fde-china-us-2026-01",
+          "supportType": "supports",
+          "note": "组织应先明确客户闭环断点和 FDE 目标，再决定人才、职责和商业核算。",
+          "sourceType": "interview"
+        },
+        {
+          "source": "ref-crossing-rollingai-fde-2026-01",
+          "locator": "#/ch/ref-crossing-rollingai-fde-2026-01",
+          "supportType": "limits",
+          "note": "Service as Software、结果分成和投后服务仍需证明归因、复用率、专有工时、现金周期与利益冲突，不能只凭结果叙事判断商业模型成立。",
+          "sourceType": "interview"
+        },
+        {
+          "source": "ref-hardhacker-fde-cse-2026-01",
+          "locator": "#/ch/ref-hardhacker-fde-cse-2026-01",
+          "supportType": "supports",
+          "note": "考核同时覆盖客户结果、生产证据、复用资产和撤场交接，避免只看工时、收入、Token 或续费。",
+          "sourceType": "interview"
+        },
+        {
+          "source": "ref-aialchemy-opc-fde-2026-01",
+          "locator": "#/ch/ref-aialchemy-opc-fde-2026-01",
+          "supportType": "supports",
+          "note": "Bug 机器人、告警扫描、自动重构和提 PR 等实践支持自动化重复动作，同时保留评审、测试、权限与工程责任。",
+          "sourceType": "interview"
+        }
+      ],
+      "counterEvidence": [
+        {
+          "source": "ref-linkstart-fde-mini-cto-2026-01",
+          "locator": "#/ch/ref-linkstart-fde-mini-cto-2026-01",
+          "supportType": "limits",
+          "note": "mini CTO级结果责任若缺少客户访问、产品反馈、资源调动和相应激励，会造成角色过载。考核体系必须与授权匹配。"
+        }
+      ],
+      "owner": "站点编辑",
+      "reviewedAt": "2026-08-31",
+      "reviewDue": "2027-02-28",
+      "factStatus": "partial",
+      "sourceClaimLocation": "#/ch/01/1.7-如何招聘-FDE"
+    },
+    {
+      "id": "CLM-S08-001",
+      "theme": "s08",
+      "text": "中国落地不能把私有化、项目制和生态伙伴当成附录变量，它们会直接改变客户选择、部署、定价、产品化和撤场方式。",
+      "claimType": "地域适用性",
+      "status": "reviewed",
+      "confidence": "medium",
+      "editorialConclusion": "在每个生命周期阶段显式记录监管要求、采购习惯、客户成熟度和伙伴边界，避免用海外默认条件直接推演。",
+      "applicability": "中国境内企业客户项目以及受数据、安全、采购和生态伙伴约束的部署。",
+      "evidence": [
+        {
+          "source": "08",
+          "locator": "#/ch/08",
+          "supportType": "supports",
+          "note": "书稿提供中国项目制案例。",
+          "sourceType": "book"
+        },
+        {
+          "source": "r06",
+          "locator": "#/ch/r06",
+          "supportType": "supports",
+          "note": "报告讨论原厂与生态伙伴分工。",
+          "sourceType": "research"
+        },
+        {
+          "source": "r14",
+          "locator": "#/ch/r14",
+          "supportType": "supports",
+          "note": "圆桌给出更谨慎的中国市场判断。",
+          "sourceType": "research"
+        },
+        {
+          "source": "ref-whatsnext-china-fde-2026-01",
+          "locator": "#/ch/ref-whatsnext-china-fde-2026-01",
+          "supportType": "supports",
+          "note": "国企项目案例补充项目制环境下的授权、结项和业务调动约束。",
+          "sourceType": "interview"
+        },
+        {
+          "source": "ref-linkstart-fde-mini-cto-2026-01",
+          "locator": "#/ch/ref-linkstart-fde-mini-cto-2026-01",
+          "supportType": "limits",
+          "note": "兼职团队和行业伙伴只有在统一平台、质量门、产品回流和撤场机制下才不至于退化为外包。",
+          "sourceType": "interview"
+        },
+        {
+          "source": "ref-linkloud-talk-fde-china-us-2026-01",
+          "locator": "#/ch/ref-linkloud-talk-fde-china-us-2026-01",
+          "supportType": "limits",
+          "note": "行业 FDE 与伙伴横向扩展需要统一版本、质量、知识产权、案例脱敏和产品反馈治理。",
+          "sourceType": "interview"
+        },
+        {
+          "source": "ref-crossing-rollingai-fde-2026-01",
+          "locator": "#/ch/ref-crossing-rollingai-fde-2026-01",
+          "supportType": "supports",
+          "note": "中国企业样本强调业务 Owner、绩效激励和现场知识会直接改变部署方式，同时需要 IT、安全、法务共同承接生产责任。",
+          "sourceType": "interview"
+        },
+        {
+          "source": "ref-hardhacker-fde-cse-2026-01",
+          "locator": "#/ch/ref-hardhacker-fde-cse-2026-01",
+          "supportType": "limits",
+          "note": "中国传统 ToB 已长期承担驻场、需求梳理和定制开发；若没有产品改权、复用改善与撤场，改名 FDE 不会改变项目制约束。",
+          "sourceType": "interview"
+        },
+        {
+          "source": "ref-aialchemy-opc-fde-2026-01",
+          "locator": "#/ch/ref-aialchemy-opc-fde-2026-01",
+          "supportType": "supports",
+          "note": "节目提出不同城市和企业的 AI 采用成熟度存在差异，支持在中国落地时分层设计安装、权限、培训、工作流与产品化路径。",
+          "sourceType": "interview"
+        }
+      ],
+      "counterEvidence": [
+        {
+          "source": "ref-whatsnext-china-fde-2026-01",
+          "locator": "#/ch/ref-whatsnext-china-fde-2026-01",
+          "supportType": "limits",
+          "note": "中国访谈提醒：FDE可能承担结果责任，却仍是乙方且没有业务调动权，需检查责任与授权是否匹配。"
+        }
+      ],
+      "owner": "站点编辑",
+      "reviewedAt": "2026-08-31",
+      "reviewDue": "2027-02-28",
+      "factStatus": "partial",
+      "sourceClaimLocation": "#/ch/08/8.4-中国案例-在-项目制-的土地上种-FDE"
+    },
+    {
+      "id": "CLM-S07-002",
+      "theme": "s07",
+      "text": "AI 落地需要明确的工作流协调责任：先让一个真实角色跑通，再把上下游人员逐步纳入；岗位名称可以变化，但目标、流程、采用和扩散必须有人负责。",
+      "claimType": "组织职责",
+      "status": "reviewed",
+      "confidence": "medium",
+      "editorialConclusion": "将 AI Director、FDPM 或相似职责视为组织模式而非固定岗位，要求其连接业务目标、工作流设计、技术团队和用户采用。",
+      "applicability": "跨多个业务角色、需要流程改造和组织采用的企业 AI／FDE 项目。",
+      "evidence": [
+        {
+          "source": "ref-linkloud-tokyo-2026-01",
+          "locator": "#/ch/ref-linkloud-tokyo-2026-01",
+          "supportType": "supports",
+          "note": "EKFLASH 的 AI Director 样本从单角色工作流出发再横向扩散。",
+          "sourceType": "interview"
+        },
+        {
+          "source": "r05",
+          "locator": "#/ch/r05",
+          "supportType": "supports",
+          "note": "腾讯报告用 FDE 与 FDPM 配对承担技术部署和业务产品协调。",
+          "sourceType": "research"
+        },
+        {
+          "source": "r08",
+          "locator": "#/ch/r08",
+          "supportType": "supports",
+          "note": "报告的能力图谱说明复杂部署需要跨业务、产品和工程分工。",
+          "sourceType": "research"
+        },
+        {
+          "source": "ref-sv101-fde-deployco-2026-01",
+          "locator": "#/ch/ref-sv101-fde-deployco-2026-01",
+          "supportType": "supports",
+          "note": "Cresta 的 FDE／FDPM 搭档为工作流、行为质量、客户协调和工程实现的职责拆分提供组织样本。",
+          "sourceType": "interview"
+        },
+        {
+          "source": "ref-linkstart-fde-mini-cto-2026-01",
+          "locator": "#/ch/ref-linkstart-fde-mini-cto-2026-01",
+          "supportType": "supports",
+          "note": "访谈用 Echo、Delta、Dev 分担问题定义、前线部署和产品沉淀，反对依赖个人超人。",
+          "sourceType": "interview"
+        },
+        {
+          "source": "ref-linkloud-talk-fde-china-us-2026-01",
+          "locator": "#/ch/ref-linkloud-talk-fde-china-us-2026-01",
+          "supportType": "supports",
+          "note": "真实 Agent 案例、编码、Evals、表达和客户判断需要联合验证，而非依赖单一超人画像。",
+          "sourceType": "interview"
+        },
+        {
+          "source": "ref-crossing-rollingai-fde-2026-01",
+          "locator": "#/ch/ref-crossing-rollingai-fde-2026-01",
+          "supportType": "supports",
+          "note": "访谈要求先识别问题类型，再拆分机器执行与人工审核、判断、规划责任，支持明确的工作流协调角色。",
+          "sourceType": "interview"
+        },
+        {
+          "source": "ref-hardhacker-fde-cse-2026-01",
+          "locator": "#/ch/ref-hardhacker-fde-cse-2026-01",
+          "supportType": "supports",
+          "note": "完整 FDE 职责更适合由跨职能小队覆盖，业务定义、工程、产品、设计与推进不应被包装成单个六边形超人。",
+          "sourceType": "interview"
+        },
+        {
+          "source": "ref-aialchemy-opc-fde-2026-01",
+          "locator": "#/ch/ref-aialchemy-opc-fde-2026-01",
+          "supportType": "supports",
+          "note": "节目认为小团队比个人包办产品、销售、交付和组织更现实，支持用 Pod、共享上下文和清晰 Owner 覆盖完整职责。",
+          "sourceType": "interview"
+        }
+      ],
+      "counterEvidence": [],
+      "owner": "站点编辑",
+      "reviewedAt": "2026-08-31",
+      "reviewDue": "2027-02-28",
+      "factStatus": "verified",
+      "sourceClaimLocation": "#/ch/r05/5.1-FDE-与-FDPM-的配对逻辑"
+    },
+    {
+      "id": "CLM-S08-002",
+      "theme": "s08",
+      "text": "区域本地化必须重做客户资格和生产门：不同市场的采购、版权、合规、部署、学习成本和伙伴结构不同，不能把一个国家的经验直接外推。",
+      "claimType": "区域适用性",
+      "status": "reviewed",
+      "confidence": "medium",
+      "editorialConclusion": "保留八个生命周期主题不变，但在各阶段增加地区变量；日本样本作为中国材料的对照，而不是替代或合并为单一东亚结论。",
+      "applicability": "跨国家复制 FDE 模式、产品和交付组织时的区域资格判断。",
+      "evidence": [
+        {
+          "source": "ref-linkloud-tokyo-2026-01",
+          "locator": "#/ch/ref-linkloud-tokyo-2026-01",
+          "supportType": "supports",
+          "note": "东京访谈呈现成本、版权审批、Onboarding 和客户学习负担等日本现场变量。",
+          "sourceType": "interview"
+        },
+        {
+          "source": "r01",
+          "locator": "#/ch/r01",
+          "supportType": "supports",
+          "note": "腾讯报告归纳中国市场的客户、采购和交付特征。",
+          "sourceType": "research"
+        },
+        {
+          "source": "r06",
+          "locator": "#/ch/r06",
+          "supportType": "supports",
+          "note": "中国实践强调原厂与区域生态伙伴的复制结构。",
+          "sourceType": "research"
+        },
+        {
+          "source": "ref-linkloud-talk-fde-china-us-2026-01",
+          "locator": "#/ch/ref-linkloud-talk-fde-china-us-2026-01",
+          "supportType": "supports",
+          "note": "澳大利亚口音与措辞案例说明区域本地化会改变评测、模型和产品要求。",
+          "sourceType": "interview"
+        },
+        {
+          "source": "ref-crossing-rollingai-fde-2026-01",
+          "locator": "#/ch/ref-crossing-rollingai-fde-2026-01",
+          "supportType": "limits",
+          "note": "访谈提供 Owner 驱动与激烈竞争下的中国样本，但对中国、海外企业和职业经理人的概括不能外推为区域普遍事实。",
+          "sourceType": "interview"
+        },
+        {
+          "source": "ref-hardhacker-fde-cse-2026-01",
+          "locator": "#/ch/ref-hardhacker-fde-cse-2026-01",
+          "supportType": "limits",
+          "note": "节目涉及中美生态但缺少区域样本和统计方法，只能提示本地交付传统与伙伴成熟度变量，不能外推区域普遍结论。",
+          "sourceType": "interview"
+        },
+        {
+          "source": "ref-aialchemy-opc-fde-2026-01",
+          "locator": "#/ch/ref-aialchemy-opc-fde-2026-01",
+          "supportType": "limits",
+          "note": "二线城市需求、下沉市场机会和模型趋同均是讨论者观察或推测，没有样本和统计方法，不能外推为中国市场规模结论。",
+          "sourceType": "interview"
+        }
+      ],
+      "counterEvidence": [
+        {
+          "source": "ref-crossing-rollingai-fde-2026-01",
+          "locator": "#/ch/ref-crossing-rollingai-fde-2026-01",
+          "supportType": "limits",
+          "note": "访谈提供Owner驱动与激烈竞争下的中国样本，但对中国、海外企业和职业经理人的概括不能外推为区域普遍事实。"
+        }
+      ],
+      "owner": "站点编辑",
+      "reviewedAt": "2026-08-31",
+      "reviewDue": "2027-02-28",
+      "factStatus": "partial",
+      "sourceClaimLocation": "#/ch/ref-linkloud-tokyo-2026-01/日本企业的采用信号从可行性转向成本"
+    },
+    {
+      "id": "CLM-S03-002",
+      "theme": "s03",
+      "text": "客户签约并不等于具备 FDE 项目资格；售前承诺、业务入口、数据规则、验收责任和客户投入必须在交付前对齐。",
+      "claimType": "客户资格与售前交接",
+      "status": "reviewed",
+      "confidence": "high",
+      "editorialConclusion": "把售前承诺—证据—责任人做成交付交接的必备记录；客户不愿开放业务、数据或规则时，应降级为探索或暂停，而不是由 FDE 无限救火。",
+      "applicability": "中国企业 AI 项目，尤其是销售、实施、培训和 FDE 多方参与的项目制交付。",
+      "evidence": [
+        {
+          "source": "ref-whatsnext-china-fde-2026-01",
+          "locator": "#/ch/ref-whatsnext-china-fde-2026-01",
+          "supportType": "supports",
+          "note": "国企项目中没有业务入口导致无法形成真实场景与价值证明。",
+          "sourceType": "interview"
+        },
+        {
+          "source": "ref-whatsnext-china-fde-2026-01",
+          "locator": "#/ch/ref-whatsnext-china-fde-2026-01",
+          "supportType": "supports",
+          "note": "访谈将售前承诺与交付救火列为中国现场的结构性问题。",
+          "sourceType": "interview"
+        },
+        {
+          "source": "03",
+          "locator": "#/ch/03",
+          "supportType": "supports",
+          "note": "书稿强调验证方案和客户承诺的前置设计。",
+          "sourceType": "book"
+        },
+        {
+          "source": "ref-sv101-fde-deployco-2026-01",
+          "locator": "#/ch/ref-sv101-fde-deployco-2026-01",
+          "supportType": "supports",
+          "note": "Cresta 样本显示重投入前先对齐目标、KPI、接口和首批场景，并用时间盒与指标控制投入。",
+          "sourceType": "interview"
+        },
+        {
+          "source": "ref-linkstart-fde-mini-cto-2026-01",
+          "locator": "#/ch/ref-linkstart-fde-mini-cto-2026-01",
+          "supportType": "supports",
+          "note": "客户教育和需求引导不能替代业务 Owner、规则、数据和边界承诺。",
+          "sourceType": "interview"
+        },
+        {
+          "source": "ref-linkloud-talk-fde-china-us-2026-01",
+          "locator": "#/ch/ref-linkloud-talk-fde-china-us-2026-01",
+          "supportType": "supports",
+          "note": "大合同不能替代签单前的 API、文档、责任和技术风险审计。",
+          "sourceType": "interview"
+        },
+        {
+          "source": "ref-crossing-rollingai-fde-2026-01",
+          "locator": "#/ch/ref-crossing-rollingai-fde-2026-01",
+          "supportType": "supports",
+          "note": "访谈把业务改变意愿、责任人和稳定验收目标放在签约金额之前，支持交付资格必须前置对齐。",
+          "sourceType": "interview"
+        },
+        {
+          "source": "ref-hardhacker-fde-cse-2026-01",
+          "locator": "#/ch/ref-hardhacker-fde-cse-2026-01",
+          "supportType": "supports",
+          "note": "讨论提醒不能用管理层关注或市场热度替代业务 Owner、数据规则、验收责任和共同投入。",
+          "sourceType": "interview"
+        },
+        {
+          "source": "ref-aialchemy-opc-fde-2026-01",
+          "locator": "#/ch/ref-aialchemy-opc-fde-2026-01",
+          "supportType": "supports",
+          "note": "“先找到谁愿意付钱”的讨论支持签约前验证预算、问题承诺与支付路径，不能用自我提效叙事替代客户资格。",
+          "sourceType": "interview"
+        }
+      ],
+      "counterEvidence": [],
+      "owner": "站点编辑",
+      "reviewedAt": "2026-08-31",
+      "reviewDue": "2027-02-28",
+      "factStatus": "verified",
+      "sourceClaimLocation": "#/ch/ref-whatsnext-china-fde-2026-01/国企项目-没有业务入口-项目会陷入死循环"
+    },
+    {
+      "id": "CLM-FACT-001",
+      "theme": "s01",
+      "text": "MIT Media Lab下属Project NANDA 2025年7月发布《The GenAI Divide》报告，称约95%的组织/试点没有产生可衡量的P&L影响，过去三年全球企业在生成式AI上投入约300-400亿美元。",
+      "claimType": "数据统计",
+      "factStatus": "verified",
+      "status": "reviewed",
+      "confidence": "high",
+      "sourceClaimLocation": "#/ch/01/1.1-为什么是-现在",
+      "editorialConclusion": "报告确实存在，数据基本准确。但需精确化：机构为MIT Media Lab Project NANDA而非独立\"NANDA实验室\"；\"95%\"指组织/试点无可衡量P&L影响而非\"项目失败\"；书稿已主动交代口径争议（六个月窗口、仅认三项财务指标、样本偏大企业）。",
+      "applicability": "企业AI投资回报率分析、FDE价值论证",
+      "evidence": [
+        {
+          "source": "ext-mit-genai-divide-2025",
+          "locator": "https://valtao.com/wp-content/uploads/2025/11/Rapport-MIT.pdf",
+          "sourceType": "official",
+          "supportType": "supports",
+          "note": "MIT报告原文PDF，2025年7月发布"
+        },
+        {
+          "source": "ext-fortune-2025-08-18",
+          "locator": "https://fortune.com/2025/08/18/mit-report-95-percent-generative-ai-pilots-at-companies-failing-cfo/",
+          "sourceType": "media",
+          "supportType": "supports",
+          "note": "Fortune报道，确认95%数字和MIT来源"
+        }
+      ],
+      "counterEvidence": [
+        {
+          "source": "ext-mit-genai-divide-2025",
+          "locator": "https://valtao.com/wp-content/uploads/2025/11/Rapport-MIT.pdf",
+          "sourceType": "official",
+          "supportType": "limits",
+          "note": "口径争议：95%基于六个月窗口、仅认三项财务指标、样本偏大企业；Project NANDA自身与企业AI有利益关系"
+        }
+      ],
+      "owner": "站点编辑",
+      "reviewedAt": "2026-09-03",
+      "reviewDue": "2027-03-01"
+    },
+    {
+      "id": "CLM-FACT-002",
+      "theme": "s01",
+      "text": "据Indeed官方统计，2025年4月全美FDE岗位643个，2026年4月增至5330个，同比增长729%。",
+      "claimType": "薪酬招聘",
+      "factStatus": "verified",
+      "status": "reviewed",
+      "confidence": "high",
+      "sourceClaimLocation": "#/ch/01/1.3-什么是-FDE",
+      "editorialConclusion": "643→5330（+729%）数据被Business Insider报道后被全球数十家媒体引用。其他机构口径：Financial Times 800%、Fast Company 1165%，均属实但基期和统计口径不同。",
+      "applicability": "FDE人才市场分析、招聘趋势",
+      "evidence": [
+        {
+          "source": "ext-latestly-2026",
+          "locator": "https://www.latestly.com/us/rise-of-forward-deployed-engineers-demand-for-ai-professionals-soars-by-over-700-in-silicon-valley-with-salaries-reaching-up-to-inr-1-7-crore-7433690.html",
+          "sourceType": "media",
+          "supportType": "supports",
+          "note": "LatestLY报道，确认643→5330和729%"
+        },
+        {
+          "source": "ext-tencent-cloud-2026",
+          "locator": "https://developer.cloud.tencent.com/article/2734369",
+          "sourceType": "media",
+          "supportType": "supports",
+          "note": "腾讯云开发者社区引用相同数据"
+        }
+      ],
+      "counterEvidence": [],
+      "owner": "站点编辑",
+      "reviewedAt": "2026-09-03",
+      "reviewDue": "2027-03-01"
+    },
+    {
+      "id": "CLM-FACT-003",
+      "theme": "s08",
+      "text": "书稿附录C列出165个案例条目，称\"165个真实可查案例\"。",
+      "claimType": "数据统计",
+      "factStatus": "partial",
+      "status": "reviewed",
+      "confidence": "medium",
+      "sourceClaimLocation": "#/ch/12/附录C-全书案例索引与资料出处",
+      "editorialConclusion": "数量准确（附录C确实编号列出165条），但\"真实可查\"需分层：约60%有官方来源支撑，约25%为单一媒体报道或单一从业者访谈，约15%为公司自述口径或匿名综合案例。附录C自身已遵循\"双源优先、单源标注\"原则，处理透明。将全部165条统称为\"真实可查\"略有夸大。",
+      "applicability": "案例库可信度评估",
+      "evidence": [
+        {
+          "source": "12",
+          "locator": "#/ch/12",
+          "sourceType": "book",
+          "supportType": "supports",
+          "note": "附录C确实列出165个编号案例，大量条目标注了\"单源\"\"待核\"\"公司自述口径\""
+        },
+        {
+          "source": "08",
+          "locator": "#/ch/08",
+          "sourceType": "book",
+          "supportType": "supports",
+          "note": "第8章完整案例集提供了案例的详细内容和来源标注"
+        }
+      ],
+      "counterEvidence": [
+        {
+          "source": "12",
+          "locator": "#/ch/12",
+          "sourceType": "book",
+          "supportType": "limits",
+          "note": "约15%的案例为匿名综合案例（如\"N公司180天实战复盘\"明确标注数字已模糊化）或单源播客引语，严格\"可查\"比例低于165"
+        }
+      ],
+      "owner": "站点编辑",
+      "reviewedAt": "2026-09-03",
+      "reviewDue": "2027-03-01"
+    },
+    {
+      "id": "CLM-FACT-004",
+      "theme": "s07",
+      "text": "据Perspective AI（getperspective.ai）2026薪酬报告，头部AI实验室中级FDE年总薪酬约38.5万美元，资深约61万美元；调查样本约1200名FDE。",
+      "claimType": "薪酬招聘",
+      "factStatus": "verified",
+      "status": "reviewed",
+      "confidence": "high",
+      "sourceClaimLocation": "#/ch/01/1.7-如何招聘-FDE",
+      "editorialConclusion": "数据准确，来源为Perspective AI（品牌名，书稿简称GetPerspective）2026薪酬报告。但需注意多源数据不一致：FDE Pulse口径约$188K，Glassdoor约$215K，差异主要来自样本构成（Perspective AI偏头部AI实验室，FDE Pulse/Glassdoor含更多传统科技公司）。",
+      "applicability": "FDE薪酬基准、招聘定价",
+      "evidence": [
+        {
+          "source": "01",
+          "locator": "#/ch/01",
+          "sourceType": "book",
+          "supportType": "supports",
+          "note": "书稿第1.7节引用了GetPerspective薪酬数据：中级$385K，资深$610K"
+        },
+        {
+          "source": "ref-sv101-fde-deployco-2026-01",
+          "locator": "#/ch/ref-sv101-fde-deployco-2026-01",
+          "sourceType": "interview",
+          "supportType": "supports",
+          "note": "Cresta团队访谈确认头部AI实验室FDE薪酬在$300K-$600K范围"
+        }
+      ],
+      "counterEvidence": [
+        {
+          "source": "ext-fde-pulse-2026",
+          "locator": "待补充",
+          "sourceType": "research",
+          "supportType": "contradicts",
+          "note": "FDE Pulse口径中位数约$188K，与Perspective AI的$385K差异巨大，主要因样本构成不同"
+        },
+        {
+          "source": "ext-glassdoor-2026",
+          "locator": "待补充",
+          "sourceType": "research",
+          "supportType": "contradicts",
+          "note": "Glassdoor Palantir FDE中位数约$215K，精确数字未能在Levels.fyi独立验证"
+        }
+      ],
+      "owner": "站点编辑",
+      "reviewedAt": "2026-09-03",
+      "reviewDue": "2027-03-01"
+    },
+    {
+      "id": "CLM-FACT-005",
+      "theme": "s07",
+      "text": "Palantir前线部署工程师年总薪酬中位数约21.5万美元。",
+      "claimType": "薪酬招聘",
+      "factStatus": "unverified",
+      "status": "reviewed",
+      "confidence": "low",
+      "sourceClaimLocation": "#/ch/01/1.7-如何招聘-FDE",
+      "editorialConclusion": "单一来源（GetPerspective/Glassdoor聚合数据），精确数字未能在Levels.fyi等公开来源独立验证。建议出版前以Levels.fyi实时数据复核。",
+      "applicability": "FDE薪酬基准",
+      "evidence": [
+        {
+          "source": "01",
+          "locator": "#/ch/01",
+          "sourceType": "book",
+          "supportType": "supports",
+          "note": "书稿第1.7节引用：Palantir FDE年总薪酬中位数约21.5万美元"
+        },
+        {
+          "source": "ref-hardhacker-fde-cse-2026-01",
+          "locator": "#/ch/ref-hardhacker-fde-cse-2026-01",
+          "sourceType": "interview",
+          "supportType": "limits",
+          "note": "访谈提到FDE薪酬范围较广，Palantir具体数字需以Levels.fyi实时数据复核"
+        }
+      ],
+      "counterEvidence": [
+        {
+          "source": "01",
+          "locator": "#/ch/01",
+          "sourceType": "book",
+          "supportType": "limits",
+          "note": "单一来源（GetPerspective/Glassdoor聚合数据），精确数字未能在Levels.fyi独立验证，建议出版前复核"
+        }
+      ],
+      "owner": "站点编辑",
+      "reviewedAt": "2026-09-03",
+      "reviewDue": "2026-12-01"
+    },
+    {
+      "id": "CLM-FACT-006",
+      "theme": "s01",
+      "text": "2026年5月11日OpenAI宣布成立OpenAI Deployment Company，初始投资超40亿美元，联合TPG等19家投资方，收购约150名部署工程师的咨询公司Tomoro；投前估值约100亿美元为媒体报道，OpenAI未官方确认。",
+      "claimType": "公司案例",
+      "factStatus": "verified",
+      "status": "reviewed",
+      "confidence": "high",
+      "sourceClaimLocation": "#/ch/01/1.3-什么是-FDE",
+      "editorialConclusion": "$40亿初始投资和19家投资方为OpenAI官方确认；$100亿投前估值为Axios/路透社/金融时报等媒体报道，OpenAI未官方确认；收购Tomoro（约150人）被多家媒体确认。",
+      "applicability": "FDE行业发展、模型公司战略",
+      "evidence": [
+        {
+          "source": "01",
+          "locator": "#/ch/01",
+          "sourceType": "book",
+          "supportType": "supports",
+          "note": "书稿第1.3节描述OpenAI部署公司：$40亿初始投资，19家投资方，收购Tomoro"
+        },
+        {
+          "source": "ref-sv101-fde-deployco-2026-01",
+          "locator": "#/ch/ref-sv101-fde-deployco-2026-01",
+          "sourceType": "interview",
+          "supportType": "supports",
+          "note": "访谈讨论了OpenAI部署公司对FDE行业的影响和$40亿规模"
+        }
+      ],
+      "counterEvidence": [
+        {
+          "source": "ext-axios-2026-05-11",
+          "locator": "待补充",
+          "sourceType": "media",
+          "supportType": "limits",
+          "note": "$100亿投前估值为媒体报道，非OpenAI官方确认"
+        }
+      ],
+      "owner": "站点编辑",
+      "reviewedAt": "2026-09-03",
+      "reviewDue": "2027-03-01"
+    },
+    {
+      "id": "CLM-FACT-007",
+      "theme": "s01",
+      "text": "Anthropic与Blackstone、Hellman & Friedman、Goldman Sachs组建企业AI服务合资公司的公告发布于2026年5月4日，早于OpenAI Deployment Company公告（5月11日）7天；该公司后命名为\"Ode with Anthropic\"，规模15亿美元。",
+      "claimType": "历史事实",
+      "factStatus": "contradicted",
+      "status": "reviewed",
+      "confidence": "high",
+      "sourceClaimLocation": "#/ch/01/1.3-什么是-FDE",
+      "editorialConclusion": "书稿第1章1.3节称OpenAI 5月11日宣布后\"几小时后，Anthropic被曝出与黑石组建对标合资公司\"，与事实不符。实际Anthropic公告于5月4日，比OpenAI早7天，时间顺序相反。该公司2026年7月15日命名为\"Ode with Anthropic\"，规模15亿美元，聚焦中型企业。已在综合主题01增加勘误说明。书稿原文修改需原作者确认。",
+      "applicability": "FDE行业发展史、模型公司部署战略",
+      "evidence": [
+        {
+          "source": "ext-anthropic-2026-05-04",
+          "locator": "https://www.anthropic.com/news/enterprise-ai-services-company",
+          "sourceType": "official",
+          "supportType": "supports",
+          "note": "Anthropic官方公告，2026年5月4日发布"
+        },
+        {
+          "source": "ext-hf-2026-05-04",
+          "locator": "https://hf.com/anthropic-partners-with-blackstone-hellman-friedman-and-goldman-sachs-to-launch-enterprise-ai-services-firm/",
+          "sourceType": "official",
+          "supportType": "supports",
+          "note": "Hellman & Friedman官方公告，确认合资方和日期"
+        }
+      ],
+      "counterEvidence": [
+        {
+          "source": "01",
+          "locator": "#/ch/01",
+          "sourceType": "book",
+          "supportType": "contradicts",
+          "note": "书稿第140行称\"几小时后\"，与官方公告日期矛盾，时间顺序相反"
+        }
+      ],
+      "owner": "站点编辑",
+      "reviewedAt": "2026-09-03",
+      "reviewDue": "2027-03-01"
+    },
+    {
+      "id": "CLM-FACT-008",
+      "theme": "s03",
+      "text": "Harvey（AI法律公司）2026年3月完成GIC+红杉领投的2亿美元融资，估值110亿美元；ARR从2025年10月的1亿美元增长到2026年3月的1.9亿美元。",
+      "claimType": "公司案例",
+      "factStatus": "verified",
+      "status": "reviewed",
+      "confidence": "high",
+      "sourceClaimLocation": "#/ch/08/8.3-案例-Harvey",
+      "editorialConclusion": "全部数据与官方/媒体来源一致。$110亿估值和$2亿融资为2026年3月官方确认；ARR $1.9亿为公司披露。",
+      "applicability": "AI法律科技、FDE模式案例",
+      "evidence": [
+        {
+          "source": "08",
+          "locator": "#/ch/08",
+          "sourceType": "book",
+          "supportType": "supports",
+          "note": "书稿第8章Harvey案例：$110亿估值，ARR $1.9亿"
+        },
+        {
+          "source": "12",
+          "locator": "#/ch/12",
+          "sourceType": "book",
+          "supportType": "supports",
+          "note": "附录C案例索引标注了Harvey融资和估值的来源"
+        }
+      ],
+      "counterEvidence": [],
+      "owner": "站点编辑",
+      "reviewedAt": "2026-09-03",
+      "reviewDue": "2027-03-01"
+    },
+    {
+      "id": "CLM-FACT-009",
+      "theme": "s05",
+      "text": "Gartner分析师Alex Coqueiro预测2028年前70%的企业将因供应商成本与技能空心化而弃用FDE类方案。",
+      "claimType": "数据统计",
+      "factStatus": "partial",
+      "status": "reviewed",
+      "confidence": "medium",
+      "sourceClaimLocation": "#/ch/05/5.1-续约的底层逻辑",
+      "editorialConclusion": "这是Gartner分析师Alex Coqueiro的个人观点/预测，非Gartner官方预测报告。书稿附录C已标注\"分析师个人观点\"，但正文引用时未强调这一限定。预测本身的准确性无法验证（属于未来预测）。",
+      "applicability": "FDE续约风险、行业趋势分析",
+      "evidence": [
+        {
+          "source": "05",
+          "locator": "#/ch/05",
+          "sourceType": "book",
+          "supportType": "supports",
+          "note": "书稿第5章引用Gartner分析师Alex Coqueiro预测：2028年前70%企业弃用FDE方案"
+        },
+        {
+          "source": "12",
+          "locator": "#/ch/12",
+          "sourceType": "book",
+          "supportType": "limits",
+          "note": "附录C已标注此为\"分析师个人观点\"，非Gartner官方预测报告"
+        }
+      ],
+      "counterEvidence": [
+        {
+          "source": "12",
+          "locator": "#/ch/12",
+          "sourceType": "book",
+          "supportType": "limits",
+          "note": "附录C已标注此为\"分析师个人观点\"，非Gartner官方预测报告；正文引用时应增加同样限定"
+        }
+      ],
+      "owner": "站点编辑",
+      "reviewedAt": "2026-09-03",
+      "reviewDue": "2027-03-01"
+    },
+    {
+      "id": "CLM-FACT-010",
+      "theme": "s04",
+      "text": "Palantir与坦帕综合医院合作的AI系统挽救了569条生命。",
+      "claimType": "公司案例",
+      "factStatus": "unverified",
+      "status": "reviewed",
+      "confidence": "low",
+      "sourceClaimLocation": "#/ch/08/8.1-案例-Palantir-坦帕综合医院",
+      "editorialConclusion": "单一来源（Palantir公司自述/媒体转述），归因方法未披露（如何定义\"挽救\"、对照组是什么、是否排除其他因素）。建议标注为\"公司自述口径，归因方法待核实\"。",
+      "applicability": "医疗AI部署案例、FDE价值论证",
+      "evidence": [
+        {
+          "source": "08",
+          "locator": "#/ch/08",
+          "sourceType": "book",
+          "supportType": "supports",
+          "note": "书稿第8章Palantir坦帕综合医院案例：AI系统挽救569条生命"
+        },
+        {
+          "source": "12",
+          "locator": "#/ch/12",
+          "sourceType": "book",
+          "supportType": "limits",
+          "note": "附录C案例索引标注了此案例来源，归因方法未披露"
+        }
+      ],
+      "counterEvidence": [
+        {
+          "source": "08",
+          "locator": "#/ch/08",
+          "sourceType": "book",
+          "supportType": "limits",
+          "note": "单一来源（Palantir公司自述/媒体转述），归因方法未披露（\"挽救生命\"的定义和对照组不明确），可能存在夸大"
+        }
+      ],
+      "owner": "站点编辑",
+      "reviewedAt": "2026-09-03",
+      "reviewDue": "2026-12-01"
+    },
+    {
+      "id": "CLM-S09-001",
+      "theme": "s09",
+      "text": "FDE合同必须明确范围变更、验收标准、IP归属和数据使用授权，否则\"对结果负责\"和\"产品化复制\"无法落地。",
+      "claimType": "方法判断",
+      "factStatus": "verified",
+      "status": "reviewed",
+      "confidence": "high",
+      "sourceClaimLocation": "#/ch/s09",
+      "editorialConclusion": "合同是FDE模式的法律基础，IP归属条款直接决定产品化复制能否实现。",
+      "applicability": "所有FDE项目的合同谈判与签署",
+      "evidence": [
+        {
+          "source": "07",
+          "locator": "#/ch/07",
+          "sourceType": "book",
+          "supportType": "supports",
+          "note": "书稿讨论产品化复制，但未涉及合同法律层面"
+        },
+        {
+          "source": "ref-sv101-fde-deployco-2026-01",
+          "locator": "#/ch/ref-sv101-fde-deployco-2026-01",
+          "sourceType": "interview",
+          "supportType": "supports",
+          "note": "访谈强调按结果收费需要合同条款支撑"
+        }
+      ],
+      "counterEvidence": [],
+      "owner": "站点编辑",
+      "reviewedAt": "2026-09-03",
+      "reviewDue": "2027-03-01"
+    },
+    {
+      "id": "CLM-S10-001",
+      "theme": "s10",
+      "text": "Evals是FDE区别于传统实施工程师的标志性技能，AI系统质量必须通过可量化的评测集和回归测试保障。",
+      "claimType": "方法判断",
+      "factStatus": "verified",
+      "status": "reviewed",
+      "confidence": "high",
+      "sourceClaimLocation": "#/ch/s10",
+      "editorialConclusion": "Evals工程化是FDE日常工作的核心技能，红线指标一票否决是生产放行的必要条件。",
+      "applicability": "AI系统的质量保障、生产放行、持续迭代",
+      "evidence": [
+        {
+          "source": "04",
+          "locator": "#/ch/04",
+          "sourceType": "book",
+          "supportType": "supports",
+          "note": "书稿讨论从Demo到生产的质量门槛"
+        },
+        {
+          "source": "ref-linkloud-talk-fde-china-us-2026-01",
+          "locator": "#/ch/ref-linkloud-talk-fde-china-us-2026-01",
+          "sourceType": "interview",
+          "supportType": "supports",
+          "note": "访谈强调通过失败样本、评测和分层修复验证AI系统质量"
+        }
+      ],
+      "counterEvidence": [],
+      "owner": "站点编辑",
+      "reviewedAt": "2026-09-03",
+      "reviewDue": "2027-03-01"
+    },
+    {
+      "id": "CLM-S11-001",
+      "theme": "s11",
+      "text": "中国FDE落地必须显式处理信创技术栈、国企采购流程、数据合规法律框架和分行业监管要求，不能用海外默认条件直接推演。",
+      "claimType": "地域适用性",
+      "factStatus": "verified",
+      "status": "reviewed",
+      "confidence": "high",
+      "sourceClaimLocation": "#/ch/s11",
+      "editorialConclusion": "中国落地的合规框架是FDE项目成功的前置条件，数据合规和信创要求直接改变技术选型和交付方式。",
+      "applicability": "中国境内企业客户项目",
+      "evidence": [
+        {
+          "source": "08",
+          "locator": "#/ch/08",
+          "sourceType": "book",
+          "supportType": "supports",
+          "note": "书稿讨论中国项目制环境对FDE的影响"
+        },
+        {
+          "source": "r06",
+          "locator": "#/ch/r06",
+          "sourceType": "research",
+          "supportType": "supports",
+          "note": "腾讯报告讨论中国区域与生态伙伴分工"
+        }
+      ],
+      "counterEvidence": [],
+      "owner": "站点编辑",
+      "reviewedAt": "2026-09-03",
+      "reviewDue": "2027-03-01"
+    },
+    {
+      "id": "CLM-S13-001",
+      "theme": "s13",
+      "text": "FDE 绩效考核必须采用双侧指标（客户结果与组织资产同时成立），不能照搬咨询业利用率或纯项目收入，薪酬激励应与产品回流、续约和长期价值挂钩。",
+      "claimType": "绩效与激励",
+      "factStatus": "verified",
+      "status": "reviewed",
+      "confidence": "medium",
+      "editorialConclusion": "采用客户结果、组织资产、交付效率和组织成长四维度 KPI，以有效利用率替代传统利用率，以非专有工时占比和交付周期下降率量化复用率，建立失败容忍制度保护探索性工作，薪酬避免纯销售提成和纯工时奖金。",
+      "applicability": "建立或重构 FDE 绩效考核、薪酬激励和职业发展体系的组织负责人；不适用于纯人力外包或标准化实施团队。",
+      "evidence": [
+        {
+          "source": "r08",
+          "locator": "#/ch/r08/8.6-认证与考核机制",
+          "supportType": "supports",
+          "note": "腾讯报告提出能力与结果导向的认证考核，支持 FDE 考核不能只用工时或利用率。"
+        },
+        {
+          "source": "ref-hardhacker-fde-cse-2026-01",
+          "locator": "#/ch/ref-hardhacker-fde-cse-2026-01/双侧考核-客户结果与复用资产同时成立",
+          "supportType": "supports",
+          "note": "硬地骇客讨论明确提出双侧考核：客户结果与复用资产同时成立，反对只看收入、Token 或续费。"
+        },
+        {
+          "source": "01",
+          "locator": "#/ch/01/1.7-如何招聘-FDE",
+          "supportType": "supports",
+          "note": "书稿给出 FDE 人才特征与招聘方法，为能力矩阵和职级体系提供基础。"
+        },
+        {
+          "source": "ref-sv101-fde-deployco-2026-01",
+          "locator": "#/ch/ref-sv101-fde-deployco-2026-01/卖结果而不是卖-Token-或人天",
+          "supportType": "supports",
+          "note": "Cresta 团队强调结果型价值，不以 Token 用量或 FDE 工时替代价值，支持薪酬与结果而非工时挂钩。"
+        },
+        {
+          "source": "ref-linkstart-fde-mini-cto-2026-01",
+          "locator": "#/ch/ref-linkstart-fde-mini-cto-2026-01/mini-CTO-责任必须匹配授权-职级与回报",
+          "supportType": "supports",
+          "note": "圆桌指出 mini CTO 级结果责任需要匹配客户访问、产品反馈、资源调动和相应激励，支持职级与薪酬对等设计。"
+        }
+      ],
+      "counterEvidence": [],
+      "owner": "站点编辑",
+      "reviewedAt": "2026-09-03",
+      "reviewDue": "2027-03-03",
+      "sourceClaimLocation": "#/ch/s13"
+    },
+    {
+      "id": "CLM-S12-001",
+      "theme": "s12",
+      "text": "FDE模式的单位经济学核心矛盾是高人力成本与可复用性的张力，毛利率是商业模式成立的生命线；续约与扩展若只能依赖增加交付人力，则商业模型并未成立。",
+      "claimType": "商业判断",
+      "factStatus": "verified",
+      "status": "reviewed",
+      "confidence": "high",
+      "sourceClaimLocation": "#/ch/s12",
+      "editorialConclusion": "FDE团队必须管理成本结构、盈亏平衡点和LTV/CAC比率，单纯用工时或项目收入考核会把团队推向服务化。中国市场客单价远低于美国，薪酬/客单价比率可能更高，盈亏平衡更难。",
+      "applicability": "FDE团队的商业可行性分析、定价策略、规模化决策",
+      "evidence": [
+        {
+          "source": "07",
+          "locator": "#/ch/07",
+          "sourceType": "book",
+          "supportType": "supports",
+          "note": "书稿第7章给出毛利率时间简史，证明产品化对毛利率的提升"
+        },
+        {
+          "source": "r07",
+          "locator": "#/ch/r07",
+          "sourceType": "research",
+          "supportType": "supports",
+          "note": "腾讯报告指出FDE模式的利润率约束"
+        }
+      ],
+      "counterEvidence": [
+        {
+          "source": "08",
+          "locator": "#/ch/08",
+          "sourceType": "book",
+          "supportType": "contradicts",
+          "note": "Kuse.ai吴显昆明确质疑：\"FDE很难成为好的商业模式\"，人力成本高、规模化难"
+        }
+      ],
+      "owner": "站点编辑",
+      "reviewedAt": "2026-09-03",
+      "reviewDue": "2027-03-01"
+    },
+    {
+      "id": "CLM-FACT-011",
+      "theme": "s08",
+      "text": "中国传统消费企业已出现 FDE 或同类 AI 落地岗位：歌力思集团（服装）设品牌 AI 支持部并配置 FDE，古茗（茶饮）设高级 AI 应用专家，万益蓝 WonderLab（益生菌）设有 00 后 AI FDE。",
+      "claimType": "公司案例",
+      "factStatus": "partial",
+      "status": "reviewed",
+      "confidence": "medium",
+      "sourceClaimLocation": "#/ch/ref-live8-traditional-fde-2026-01",
+      "editorialConclusion": "该实例来自飞书 AI 绝活大会 LIVE #8 活动资料包，属分享者自我披露、厂商社区推广语境，样本量小且偏早期采用者；岗位名称不一（FDE/AI 应用专家/AI 支持部），是否符合 FDE 完整定义需逐案核验。支持'FDE 已进入中国传统消费企业'的早期信号，但不能据此推断已普及。",
+      "applicability": "中国 FDE 落地与岗位扩散研究；客户成熟度分层中的消费品行业样本。",
+      "evidence": [
+        {
+          "source": "ref-live8-traditional-fde-2026-01",
+          "locator": "#/ch/ref-live8-traditional-fde-2026-01/分享者与行业场景-本条目核心价值",
+          "sourceType": "community-event",
+          "supportType": "supports",
+          "note": "飞书 AI 绝活大会 LIVE #8 活动资料包披露歌力思、古茗、万益蓝三家传统消费企业的岗位与分享者身份。"
+        },
+        {
+          "source": "ref-whatsnext-china-fde-2026-01",
+          "locator": "#/ch/ref-whatsnext-china-fde-2026-01/FDE-的光环与中国现场的身份落差",
+          "sourceType": "interview",
+          "supportType": "limits",
+          "note": "What's Next 访谈提醒中国 FDE 多为乙方项目制、缺少业务调动权，与传统企业岗位实例互为补充样本，不能直接推断岗位质量与定义完整度。"
+        }
+      ],
+      "counterEvidence": [
+        {
+          "source": "ref-live8-traditional-fde-2026-01",
+          "locator": "#/ch/ref-live8-traditional-fde-2026-01/精确定位与限制",
+          "sourceType": "community-event",
+          "supportType": "contradicts",
+          "note": "来源为厂商社区活动与分享者自我披露，未经第三方核验，权威等级 C；活动回放与资料未出，岗位细节（是否对结果负责、产品改权、可复用）待核验。"
+        }
+      ],
+      "owner": "站点编辑",
+      "reviewedAt": "2026-09-03",
+      "reviewDue": "2027-03-03"
+    },
+    {
+      "id": "CLM-FACT-012",
+      "theme": "s01",
+      "text": "FDE 与传统 ERP 顾问/驻场工程师的本质区别在于角色定位：FDE 是'把做产品的人提前部署到客户那里，现场做出来的东西会变成自己的产品'，从数据梳理/技术侧切入；ERP 顾问从业务端切入，把客户化定制作为外挂模块落在标准化产品之外。驻场与否不是定义性特征。",
+      "claimType": "方法判断",
+      "factStatus": "verified",
+      "status": "reviewed",
+      "confidence": "medium",
+      "sourceClaimLocation": "#/ch/ref-latepost-sap-fde-2026-01",
+      "editorialConclusion": "SAP 大中华区总裁原欣在晚点聊访谈中的直接陈述，与站点'FDE 核心边界不是驻场、成果要回流产品'的判断一致，提供大型软件厂商视角的佐证。属单一高管个人判断（权威等级 C），但与其他来源（SV101、LinkStart）对驻场/产品回流的判断相互印证。",
+      "applicability": "FDE 定义与角色边界；FDE 与传统实施/咨询的区分。",
+      "evidence": [
+        {
+          "source": "ref-latepost-sap-fde-2026-01",
+          "locator": "#/ch/ref-latepost-sap-fde-2026-01/FDE-与传统-ERP-顾问-驻场工程师的本质区别",
+          "sourceType": "podcast-transcript",
+          "supportType": "supports",
+          "note": "原欣明确区分 FDE（产品方在前线）与传统 ERP 顾问（业务端切入、落回标准产品），并指出驻场不是根本区分。"
+        },
+        {
+          "source": "ref-sv101-fde-deployco-2026-01",
+          "locator": "#/ch/ref-sv101-fde-deployco-2026-01/FDE-的双重闭环-部署结果与产品回流",
+          "sourceType": "interview",
+          "supportType": "supports",
+          "note": "SV101 访谈同样强调部署结果与产品回流双重闭环，与'产品方在前线'判断一致。"
+        }
+      ],
+      "counterEvidence": [
+        {
+          "source": "ref-latepost-sap-fde-2026-01",
+          "locator": "#/ch/ref-latepost-sap-fde-2026-01/来源与受访者",
+          "sourceType": "podcast-transcript",
+          "supportType": "contradicts",
+          "note": "为受访者个人判断（权威等级 C），且节目由 SAP 赞助播出，对'传统实施 vs FDE'的二分可能简化了现实中 FDE 与实施岗位的连续光谱。"
+        }
+      ],
+      "owner": "站点编辑",
+      "reviewedAt": "2026-09-05",
+      "reviewDue": "2027-03-05"
+    },
+    {
+      "id": "CLM-FACT-013",
+      "theme": "s08",
+      "text": "麦肯锡全球访谈（2000 多家企业）显示：约 88% 的企业会使用 AI 开展项目，但只有约 3% 认为真正获得了业务回报。",
+      "claimType": "公司案例",
+      "factStatus": "partial",
+      "status": "reviewed",
+      "confidence": "low",
+      "sourceClaimLocation": "#/ch/ref-latepost-sap-fde-2026-01",
+      "editorialConclusion": "该数据由 SAP 大中华区总裁原欣在访谈中转述（称源自麦肯锡全球访谈），未提供原始报告链接与具体口径，权威等级 C，无法独立核验。仅作为中国企业 AI 投入回报现状的背景参考，不纳入本站直接统计结论。",
+      "applicability": "中国企业 AI 落地回报现状的背景参考；FDE 进入中国市场的市场教育空间。",
+      "evidence": [
+        {
+          "source": "ref-latepost-sap-fde-2026-01",
+          "locator": "#/ch/ref-latepost-sap-fde-2026-01/中国企业迎接-AI-数据-组织-出海",
+          "sourceType": "podcast-transcript",
+          "supportType": "supports",
+          "note": "原欣转述麦肯锡全球访谈数据：88% 企业用 AI 做项目、仅 3% 认为有业务回报。"
+        },
+        {
+          "source": "08",
+          "locator": "#/ch/08",
+          "sourceType": "book",
+          "supportType": "context",
+          "note": "书稿第8章完整案例集记录的企业AI落地现状可作背景参照（书稿未直接引用88%/3%数据）。"
+        }
+      ],
+      "counterEvidence": [
+        {
+          "source": "ref-latepost-sap-fde-2026-01",
+          "locator": "#/ch/ref-latepost-sap-fde-2026-01/中国企业迎接-AI-数据-组织-出海",
+          "sourceType": "podcast-transcript",
+          "supportType": "contradicts",
+          "note": "数据为受访者转述、无原始报告与口径，无法独立核验；且原欣承认大中华区采样不全、多为片段观察。"
+        }
+      ],
+      "owner": "站点编辑",
+      "reviewedAt": "2026-09-05",
+      "reviewDue": "2027-03-05"
+    },
+    {
+      "id": "CLM-FACT-014",
+      "theme": "s08",
+      "text": "Datawhale《FDE案例100》第一册（2026）收录了24个中国大陆FDE一手落地案例，覆盖制造、法律、政务、城市规划、外贸、零售、建筑、跨境、生物科技、工程租赁等20+行业，全部为乙方小型FDE团队服务中小企业。",
+      "claimType": "行业事实",
+      "factStatus": "partial",
+      "status": "reviewed",
+      "confidence": "medium",
+      "sourceClaimLocation": "#/ch/ref-datawhale-fde100-2026-01",
+      "editorialConclusion": "案例库确实存在且内容与本站读取一致，但案例为受访者自述、部分数据脱敏（如ChillaHub案例明确说明'数字做过脱敏，量级是对的，绝对值做了处理'）、案例05-16未完整署名团队，因此'24个案例'这一事实可核验，案例内容的独立可验证性有限。",
+      "applicability": "中国大陆FDE案例分布与乙方项目制判断的佐证；填补s08案例缺口。",
+      "evidence": [
+        {
+          "source": "ref-datawhale-fde100-2026-01",
+          "locator": "#/ch/ref-datawhale-fde100-2026-01/24-个案例索引",
+          "sourceType": "case-collection",
+          "supportType": "supports",
+          "note": "案例库第一册完整收录24个案例，含行业、团队、量化效果索引。"
+        },
+        {
+          "source": "ref-whatsnext-china-fde-2026-01",
+          "locator": "#/ch/ref-whatsnext-china-fde-2026-01",
+          "sourceType": "interview",
+          "supportType": "supports",
+          "note": "What's Next访谈关于中国FDE多为乙方项目制的判断与24个案例的团队构成一致。"
+        }
+      ],
+      "counterEvidence": [
+        {
+          "source": "ref-datawhale-fde100-2026-01",
+          "locator": "#/ch/ref-datawhale-fde100-2026-01/来源与受访者",
+          "sourceType": "case-collection",
+          "supportType": "contradicts",
+          "note": "案例为受访者自述、部分数据脱敏、未独立核验；案例05-16未完整署名，无法逐案核验。"
+        }
+      ],
+      "owner": "站点编辑",
+      "reviewedAt": "2026-09-06",
+      "reviewDue": "2027-03-06"
+    },
+    {
+      "id": "CLM-FACT-015",
+      "theme": "s04",
+      "text": "Datawhale案例库显示，进入生产的中国企业AI项目普遍采用'确定性规则脚本化 + 模型做解释 + 人工校准回填'的组合，形成'AI生成、人工校准、数据回填、下次更好'的数据飞轮，而非纯端到端模型直出。",
+      "claimType": "方法判断",
+      "factStatus": "partial",
+      "status": "reviewed",
+      "confidence": "medium",
+      "sourceClaimLocation": "#/ch/ref-datawhale-fde100-2026-01",
+      "editorialConclusion": "案例17（非标制造报价：端到端直接出价失败后改为结构化+规则库匹配+人工校准）、案例19（包装审核：确定性脚本计算NRV+模型解释补录）、案例20（只读镜像+异常规则）、案例24（每个数字可溯源）一致呈现该模式，与站点s04/s10判断相互印证；但均为乙方团队自述、样本以中小企业为主。",
+      "applicability": "进入生产阶段的工程模式参考；数据飞轮与人工校准设计。",
+      "evidence": [
+        {
+          "source": "ref-datawhale-fde100-2026-01",
+          "locator": "#/ch/ref-datawhale-fde100-2026-01/24-个案例索引",
+          "sourceType": "case-collection",
+          "supportType": "supports",
+          "note": "案例17/19/20/24均呈现规则脚本化+人工校准的组合模式。"
+        },
+        {
+          "source": "ref-latepost-sap-fde-2026-01",
+          "locator": "#/ch/ref-latepost-sap-fde-2026-01/企业级-AI-落地现实与关务案例",
+          "sourceType": "podcast-transcript",
+          "supportType": "supports",
+          "note": "SAP访谈关务案例：自研agent准确率60-70%致人更忙，SAP以标准数据切片+模板介入后提升至90%+，同样说明纯端到端不可靠。"
+        }
+      ],
+      "counterEvidence": [
+        {
+          "source": "ref-datawhale-fde100-2026-01",
+          "locator": "#/ch/ref-datawhale-fde100-2026-01/来源与受访者",
+          "sourceType": "case-collection",
+          "supportType": "contradicts",
+          "note": "样本以中小企业、轻交付为主，复杂系统集成的深度工程模式是否同样适用仍缺乏案例；量化效果多为自述。"
+        }
+      ],
+      "owner": "站点编辑",
+      "reviewedAt": "2026-09-06",
+      "reviewDue": "2027-03-06"
+    },
+    {
+      "id": "CLM-FACT-016",
+      "theme": "s07",
+      "text": "Datawhale案例库显示，员工对AI的抵触（'是否会被优化'）是中国企业AI落地的一手现实，乙方FDE无权安排甲方员工，AI转型必须是一把手工程；'AI落地的最后一道关往往是组织架构的调整和转型'。",
+      "claimType": "方法判断",
+      "factStatus": "partial",
+      "status": "reviewed",
+      "confidence": "medium",
+      "sourceClaimLocation": "#/ch/ref-datawhale-fde100-2026-01",
+      "editorialConclusion": "案例17/18/19/24均一致陈述员工抵触与一把手工程必要性，与s07既有判断（组织变革比技术挑战更大）及SAP访谈的组织惯性判断相互印证；为受访者自述的普遍经验，非统计性结论。",
+      "applicability": "FDE项目的组织变革责任边界；客户资格判断（一把手是否参与）。",
+      "evidence": [
+        {
+          "source": "ref-datawhale-fde100-2026-01",
+          "locator": "#/ch/ref-datawhale-fde100-2026-01/案例库呈现的-FDE-方法论共识-Q6-交叉提炼",
+          "sourceType": "case-collection",
+          "supportType": "supports",
+          "note": "案例17/18/19/24的Q5/Q6一致呈现员工抵触、一把手工程、信任建立过程。"
+        },
+        {
+          "source": "ref-latepost-sap-fde-2026-01",
+          "locator": "#/ch/ref-latepost-sap-fde-2026-01/FDE-潮流是否持续-两股力量合并",
+          "sourceType": "podcast-transcript",
+          "supportType": "supports",
+          "note": "SAP原欣同样判断组织惯性（organizational gravity）比技术挑战更大。"
+        }
+      ],
+      "counterEvidence": [
+        {
+          "source": "ref-datawhale-fde100-2026-01",
+          "locator": "#/ch/ref-datawhale-fde100-2026-01/来源与受访者",
+          "sourceType": "case-collection",
+          "supportType": "contradicts",
+          "note": "为乙方团队单方经验陈述，样本偏创业公司客户，大型组织内部FDE场景可能不同。"
+        }
+      ],
+      "owner": "站点编辑",
+      "reviewedAt": "2026-09-06",
+      "reviewDue": "2027-03-06"
+    },
+    {
+      "id": "CLM-FACT-017",
+      "theme": "s01",
+      "text": "FDE 是能力包而非岗位：前沿部署是一个能力包，企业内部也应具备；FDE 与传统咨询本质一致，卖的是认知差（失败经验+更高审美），而非工时或单纯技术交付。",
+      "claimType": "定义与边界",
+      "factStatus": "partial",
+      "status": "reviewed",
+      "confidence": "medium",
+      "sourceClaimLocation": "#/ch/ref-nandezhengjing-fde-2026-01/FDE-是能力包-不是岗位",
+      "editorialConclusion": "咨询侧（RollingAI 阿甘）的 FDE 定义，与站点'FDE 核心边界不是驻场、卖结果不卖人天'的判断方向一致，并补充'能力包、内部也应具备'的维度；属单一从业者立场（权威 C），主流语境中 FDE 仍广泛作为岗位使用，故标 partial。",
+      "applicability": "FDE 定义与边界；FDE 与咨询/外包的区分；组织内部能力建设。",
+      "evidence": [
+        {
+          "source": "ref-nandezhengjing-fde-2026-01",
+          "locator": "#/ch/ref-nandezhengjing-fde-2026-01/FDE-是能力包-不是岗位",
+          "supportType": "supports",
+          "note": "阿甘明确前沿部署是能力包而非岗位，并称与咨询无本质区别、卖认知差。",
+          "sourceType": "podcast-transcript"
+        },
+        {
+          "source": "ref-crossing-rollingai-fde-2026-01",
+          "locator": "#/ch/ref-crossing-rollingai-fde-2026-01",
+          "supportType": "supports",
+          "note": "同嘉宾早期访谈：团队更常使用 Business Builder 而非 FDE 岗位名，与'能力包'立场一致。",
+          "sourceType": "podcast-transcript"
+        }
+      ],
+      "counterEvidence": [
+        {
+          "source": "ref-nandezhengjing-fde-2026-01",
+          "locator": "#/ch/ref-nandezhengjing-fde-2026-01/来源与受访者",
+          "supportType": "contradicts",
+          "note": "为嘉宾个人定义（权威 C）；Palantir、OpenAI 等厂商对外均以岗位（Forward Deployed Engineer）发布 JD，'能力包'属咨询侧重构，不构成统一口径。",
+          "sourceType": "podcast-transcript"
+        }
+      ],
+      "owner": "站点编辑",
+      "reviewedAt": "2026-10-21",
+      "reviewDue": "2027-04-21"
+    },
+    {
+      "id": "CLM-FACT-018",
+      "theme": "s02",
+      "text": "企业 AI 落地的最大瓶颈常不在技术，而在于问题未被定义清楚；嘉宾观察约 80%-90% 的项目问题出在问题定义阶段。",
+      "claimType": "方法判断",
+      "factStatus": "partial",
+      "status": "reviewed",
+      "confidence": "medium",
+      "sourceClaimLocation": "#/ch/ref-nandezhengjing-fde-2026-01/定义问题优先-80-90-的坑在问题定义阶段",
+      "editorialConclusion": "与书稿第 2 章'解决正确的问题'优先级的判断一致，且给出咨询侧的量化观察（80-90%）；该比例为嘉宾自述行业观察（权威 C），无统计基础，故标 partial 并保留口径。",
+      "applicability": "找到真问题；售前与项目启动阶段的问题定义方法。",
+      "evidence": [
+        {
+          "source": "ref-nandezhengjing-fde-2026-01",
+          "locator": "#/ch/ref-nandezhengjing-fde-2026-01/定义问题优先-80-90-的坑在问题定义阶段",
+          "supportType": "supports",
+          "note": "阿甘称 80%-90% 以上的最大问题在于问题定义而非技术落地。",
+          "sourceType": "podcast-transcript"
+        },
+        {
+          "source": "02",
+          "locator": "#/ch/02",
+          "supportType": "supports",
+          "note": "书稿第 2 章'解决正确的问题'主张真问题验证优先于技术方案。",
+          "sourceType": "book"
+        }
+      ],
+      "counterEvidence": [
+        {
+          "source": "ref-nandezhengjing-fde-2026-01",
+          "locator": "#/ch/ref-nandezhengjing-fde-2026-01/行业与人才",
+          "supportType": "contradicts",
+          "note": "嘉宾同时承认存在'技术本身不可行'的行业（如拒绝制造业：大模型调产线会帮倒忙），说明并非所有场景问题定义都优先，80-90% 为单一从业者经验值。",
+          "sourceType": "podcast-transcript"
+        }
+      ],
+      "owner": "站点编辑",
+      "reviewedAt": "2026-10-21",
+      "reviewDue": "2027-04-21"
+    },
+    {
+      "id": "CLM-FACT-019",
+      "theme": "s06",
+      "text": "Palantir 将 FDE 分为 Echo（业务项）与 Delta（落地项）两类，市场大部分 FDE 偏 Delta；Delta 的执行性工作正被大模型快速吞噬，偏创意部分被放大，Echo 侧沟通能力增值最快。（嘉宾转述）",
+      "claimType": "事实主张（转述）",
+      "factStatus": "partial",
+      "status": "reviewed",
+      "confidence": "medium",
+      "sourceClaimLocation": "#/ch/ref-nandezhengjing-fde-2026-01/Echo-与-Delta-对-Palantir-分类的嘉宾转述",
+      "editorialConclusion": "嘉宾对 Palantir 分类的转述（权威 C）；与书稿引用的 Palantir 官方博客《Dev versus Delta》口径不一致——官方 Delta（三角洲）是 FDE 内部代号（一个客户调动多种能力），并非'落地项'分类。因此只作为咨询侧分工设想收录，不作为 Palantir 官方岗位定义；'执行贬值、沟通/审美增值'方向与站点判断一致。",
+      "applicability": "产品化复制；FDE 岗位设计与人才分层；技能价值判断。",
+      "evidence": [
+        {
+          "source": "ref-nandezhengjing-fde-2026-01",
+          "locator": "#/ch/ref-nandezhengjing-fde-2026-01/Echo-与-Delta-对-Palantir-分类的嘉宾转述",
+          "supportType": "supports",
+          "note": "阿甘转述 Echo（业务项）/Delta（落地项）分类及 Delta 执行被大模型吞噬的判断。",
+          "sourceType": "podcast-transcript"
+        },
+        {
+          "source": "01",
+          "locator": "#/ch/01",
+          "supportType": "limits",
+          "note": "书稿第 1 章《Dev versus Delta》官方口径：Delta（三角洲）为 FDE 内部代号（一个客户调动多种能力），用于限定嘉宾转述的分类不可直接等同于官方定义。",
+          "sourceType": "book"
+        }
+      ],
+      "counterEvidence": [
+        {
+          "source": "01",
+          "locator": "#/ch/01",
+          "supportType": "contradicts",
+          "note": "书稿第 1 章引用的 Palantir 官方博客《Dev versus Delta》：Delta（三角洲）是 FDE 的内部代号，意为'一个客户，调动多种能力'，与嘉宾所述'Echo/Delta 双类型'不一致，存在记忆偏差可能。",
+          "sourceType": "book"
+        }
+      ],
+      "owner": "站点编辑",
+      "reviewedAt": "2026-10-21",
+      "reviewDue": "2027-04-21"
+    },
+    {
+      "id": "CLM-FACT-020",
+      "theme": "s08",
+      "text": "OpenAI 采用三层 FDE 架构：外层为合作咨询公司（BCG/贝恩/麦肯锡），中层为其与黑石等成立的 DeployCo（做客服等人工替代场景），内层为自有 FDE 团队（攻克金融/agency/制药/咨询等高人才密度行业）。（嘉宾转述，待核验）",
+      "claimType": "事实主张（转述）",
+      "factStatus": "unverified",
+      "status": "reviewed",
+      "confidence": "low",
+      "sourceClaimLocation": "#/ch/ref-nandezhengjing-fde-2026-01/OpenAI-三层-FDE-架构-嘉宾转述-待核验",
+      "editorialConclusion": "属嘉宾一方转述（权威 C）。站点已核验事实为 Anthropic 与 Blackstone 等组建 Ode with Anthropic（2026-05-04，15 亿美元）；嘉宾此处称'OpenAI 与黑石成立 DeployCo'，主体与既有已核验事实不一致，存在记忆混淆可能。在拿到 OpenAI/Blackstone 公告前，本站不作为已核验事实收录，仅作为'模型厂商生态分层'的一手观察线索。",
+      "applicability": "中国落地与生态观察；模型厂商/咨询/部署公司分层研究。",
+      "evidence": [
+        {
+          "source": "ref-nandezhengjing-fde-2026-01",
+          "locator": "#/ch/ref-nandezhengjing-fde-2026-01/OpenAI-三层-FDE-架构-嘉宾转述-待核验",
+          "supportType": "supports",
+          "note": "阿甘转述 OpenAI 三层 FDE 架构及 DeployCo。",
+          "sourceType": "podcast-transcript"
+        },
+        {
+          "source": "ref-sv101-fde-deployco-2026-01",
+          "locator": "#/ch/ref-sv101-fde-deployco-2026-01",
+          "supportType": "limits",
+          "note": "SV101 访谈讨论部署公司（DeployCo）生态与卖结果模式，可对照嘉宾转述的'中间层 DeployCo'，但该访谈未证实 OpenAI 内部三层架构。",
+          "sourceType": "interview"
+        }
+      ],
+      "counterEvidence": [
+        {
+          "source": "ref-latepost-sap-fde-2026-01",
+          "locator": "#/ch/ref-latepost-sap-fde-2026-01",
+          "supportType": "contradicts",
+          "note": "站点已核验（CLM-FACT-007）Anthropic 与 Blackstone 等组建 Ode with Anthropic；'OpenAI-黑石 DeployCo'主体无法由现有核验来源支撑，存在混淆。",
+          "sourceType": "podcast-transcript"
+        }
+      ],
+      "owner": "站点编辑",
+      "reviewedAt": "2026-10-21",
+      "reviewDue": "2027-04-21"
+    },
+    {
+      "id": "CLM-FACT-021",
+      "theme": "s04",
+      "text": "AI 应用从试点放大到大规模扩展时，卡点常不是能力而是意愿与流程适配：使用者（店长/员工）在自身收益、现场管理压力、绩效无变化时不采纳；扩张前需重设绩效并先用 AI 赋能流程上游（如算薪团队）。",
+      "claimType": "方法判断",
+      "factStatus": "partial",
+      "status": "reviewed",
+      "confidence": "medium",
+      "sourceClaimLocation": "#/ch/ref-nandezhengjing-fde-2026-01/AI-副店长案例-试点有效与千店扩展卡点",
+      "editorialConclusion": "轻餐饮连锁案例（嘉宾自述）的扩展卡点分析：能力×意愿两维，试点 20→200 家人效提升、200→500-1000 家卡住。单一客户案例且数字未独立核验，但'组织采用与激励是扩展瓶颈'与站点多源判断（LinkStart 组织采用、Cresta 采用）一致，故标 partial。",
+      "applicability": "进入生产与规模化；组织采用；绩效与流程适配设计。",
+      "evidence": [
+        {
+          "source": "ref-nandezhengjing-fde-2026-01",
+          "locator": "#/ch/ref-nandezhengjing-fde-2026-01/AI-副店长案例-试点有效与千店扩展卡点",
+          "supportType": "supports",
+          "note": "阿甘拆出 FDE 部署的两面：能力问题与意愿问题，扩展卡在店长不采纳与算薪流程不适配。",
+          "sourceType": "podcast-transcript"
+        },
+        {
+          "source": "ref-linkstart-fde-mini-cto-2026-01",
+          "locator": "#/ch/ref-linkstart-fde-mini-cto-2026-01",
+          "supportType": "supports",
+          "note": "LinkStart 圆桌同样强调组织采用是 FDE 落地的主要瓶颈。",
+          "sourceType": "interview"
+        }
+      ],
+      "counterEvidence": [
+        {
+          "source": "ref-nandezhengjing-fde-2026-01",
+          "locator": "#/ch/ref-nandezhengjing-fde-2026-01/AI-副店长案例-试点有效与千店扩展卡点",
+          "supportType": "contradicts",
+          "note": "'20 家→200 家→500-1000 家'等扩展数字为嘉宾自述，无独立核验；不同行业/客户成熟度下扩展瓶颈可能不同。",
+          "sourceType": "podcast-transcript"
+        }
+      ],
+      "owner": "站点编辑",
+      "reviewedAt": "2026-10-21",
+      "reviewDue": "2027-04-21"
+    },
+    {
+      "id": "CLM-FACT-022",
+      "theme": "s07",
+      "text": "知识型专家经验蒸馏的激励方案：经验每次被使用即获得报酬（版权费逻辑），可化解'怕被裁员不愿分享'；1v1 pair（AI 主动性强的人×老师傅）把组织最高标准教给 Agent；知识型专家是公司的核心资产。",
+      "claimType": "方法判断",
+      "factStatus": "unverified",
+      "status": "reviewed",
+      "confidence": "low",
+      "sourceClaimLocation": "#/ch/ref-nandezhengjing-fde-2026-01/知识型专家-从-怕被蒸馏-到-经验付费化",
+      "editorialConclusion": "嘉宾自述'正在一些企业做尝试'的方案构想（权威 C）：按使用付费激励经验分享。逻辑自洽且与站点'知识治理'方向一致，但无落地数据，'按使用付费'在薪酬与知识产权机制上尚无成熟实践支撑，故标 unverified，作为待验证的组织设计方向收录。",
+      "applicability": "组织人才与激励设计；知识管理；AI 时代的经验资产化。",
+      "evidence": [
+        {
+          "source": "ref-nandezhengjing-fde-2026-01",
+          "locator": "#/ch/ref-nandezhengjing-fde-2026-01/知识型专家-从-怕被蒸馏-到-经验付费化",
+          "supportType": "supports",
+          "note": "阿甘提出经验按使用付费的激励尝试与 pair 模式。",
+          "sourceType": "podcast-transcript"
+        },
+        {
+          "source": "ref-crossing-rollingai-fde-2026-01",
+          "locator": "#/ch/ref-crossing-rollingai-fde-2026-01",
+          "supportType": "supports",
+          "note": "同嘉宾早期访谈（十字路口）讨论组织激励与现场知识学习，与'经验资产化、知识型专家激励'方向一致。",
+          "sourceType": "podcast-transcript"
+        }
+      ],
+      "counterEvidence": [
+        {
+          "source": "ref-nandezhengjing-fde-2026-01",
+          "locator": "#/ch/ref-nandezhengjing-fde-2026-01/来源与受访者",
+          "supportType": "contradicts",
+          "note": "属早期尝试与方案构想，无落地效果数据；'每次被使用即付费'的计量、归属与定价机制未给出。",
+          "sourceType": "podcast-transcript"
+        }
+      ],
+      "owner": "站点编辑",
+      "reviewedAt": "2026-10-21",
+      "reviewDue": "2027-04-21"
+    },
+    {
+      "id": "CLM-FACT-023",
+      "theme": "s13",
+      "text": "排班精细化的绩效悖论：AI 排班优化若不能转化为使用者收益，会被拒绝采纳——店员收入变少、店长更忙且绩效不变是三大拒绝原因；人效提升需同步重设绩效并计入员工流动率等隐性成本。",
+      "claimType": "方法判断",
+      "factStatus": "partial",
+      "status": "reviewed",
+      "confidence": "medium",
+      "sourceClaimLocation": "#/ch/ref-nandezhengjing-fde-2026-01/AI-副店长案例-试点有效与千店扩展卡点",
+      "editorialConclusion": "轻餐饮案例（嘉宾自述）揭示绩效设计中的意愿卡点：AI 提升的效率若不转化为使用者收益则不被采纳。与站点'薪酬激励应避免纯工时奖金、需双侧指标'的判断一致并给出反面实例；含主播 CK 对管理冗余/流动率的异议，故标 partial。",
+      "applicability": "绩效与激励设计；AI 采纳的组织机制；零售/连锁行业落地。",
+      "evidence": [
+        {
+          "source": "ref-nandezhengjing-fde-2026-01",
+          "locator": "#/ch/ref-nandezhengjing-fde-2026-01/AI-副店长案例-试点有效与千店扩展卡点",
+          "supportType": "supports",
+          "note": "店长拒绝采纳精细化排班的三大原因（店员收入减少、店内更忙、绩效无变化），需重设门店绩效。",
+          "sourceType": "podcast-transcript"
+        },
+        {
+          "source": "ref-hardhacker-fde-cse-2026-01",
+          "locator": "#/ch/ref-hardhacker-fde-cse-2026-01",
+          "supportType": "supports",
+          "note": "硬地骇客'双侧考核'（客户结果+复用资产同时成立）支持绩效需覆盖多方利益的判断。",
+          "sourceType": "interview"
+        }
+      ],
+      "counterEvidence": [
+        {
+          "source": "ref-nandezhengjing-fde-2026-01",
+          "locator": "#/ch/ref-nandezhengjing-fde-2026-01/AI-副店长案例-试点有效与千店扩展卡点",
+          "supportType": "contradicts",
+          "note": "主播 CK 异议：追求极致人效可能异化员工、推高流动率，需按综合成本与 ESG 评估，不能只看前端人效。",
+          "sourceType": "podcast-transcript"
+        }
+      ],
+      "owner": "站点编辑",
+      "reviewedAt": "2026-10-21",
+      "reviewDue": "2027-04-21"
+    }
+  ],
+  "_comment": "证据台账，标准JSON格式。编辑时请勿使用YAML语法（如未加引号的含冒号字符串、多行|语法、锚点&/*）。v2新增字段：factStatus、sourceClaimLocation、evidence[].sourceType。",
+  "stats": {
+    "claimCount": 26,
+    "reviewedClaimCount": 26,
+    "factClaimCount": 10,
+    "claimsWithCounterEvidence": 16
+  }
+}
